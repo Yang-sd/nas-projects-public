@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "landmark-preview-v1",
+  "strategy": "conservative_upper_measured_bucket",
+  "selectionRule": "Round processed maximum side and selected face count up to the next measured bucket; reject values above the measured range.",
+  "buckets": [
+    {
+      "maxSide": 1024,
+      "faces": 1,
+      "format": "jpeg",
+      "p50Ms": 218.096,
+      "p95Ms": 218.72,
+      "peakRssBytes": 514523136,
+      "stageP95Ms": {
+        "aligning": 2.987,
+        "blending": 0.79,
+        "detecting": 57.046,
+        "harmonizing": 103.87,
+        "preparing": 47.668,
+        "saving": 7.444,
+        "startup": 0.299
+      },
+      "measured": {
+        "p50Ms": 218.096,
+        "p95Ms": 218.72,
+        "peakRssBytes": 514523136
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 1,
+      "format": "png",
+      "p50Ms": 258.072,
+      "p95Ms": 259.404,
+      "peakRssBytes": 505741312,
+      "stageP95Ms": {
+        "aligning": 2.377,
+        "blending": 0.784,
+        "detecting": 57.281,
+        "harmonizing": 104.848,
+        "preparing": 47.657,
+        "saving": 46.385,
+        "startup": 0.277
+      },
+      "measured": {
+        "p50Ms": 258.072,
+        "p95Ms": 259.404,
+        "peakRssBytes": 505741312
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 1,
+      "format": "webp",
+      "p50Ms": 291.93,
+      "p95Ms": 292.171,
+      "peakRssBytes": 517062656,
+      "stageP95Ms": {
+        "aligning": 2.378,
+        "blending": 0.796,
+        "detecting": 57.188,
+        "harmonizing": 103.419,
+        "preparing": 47.369,
+        "saving": 81.353,
+        "startup": 0.288
+      },
+      "measured": {
+        "p50Ms": 291.93,
+        "p95Ms": 292.171,
+        "peakRssBytes": 517062656
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 2,
+      "format": "jpeg",
+      "p50Ms": 268.888,
+      "p95Ms": 269.819,
+      "peakRssBytes": 541753344,
+      "stageP95Ms": {
+        "aligning": 2.987,
+        "blending": 0.79,
+        "detecting": 57.046,
+        "harmonizing": 162.291,
+        "preparing": 47.668,
+        "saving": 7.444,
+        "startup": 0.299
+      },
+      "measured": {
+        "p50Ms": 268.888,
+        "p95Ms": 269.819,
+        "peakRssBytes": 541753344
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 2,
+      "format": "png",
+      "p50Ms": 297.36,
+      "p95Ms": 299.392,
+      "peakRssBytes": 541687808,
+      "stageP95Ms": {
+        "aligning": 2.548,
+        "blending": 0.784,
+        "detecting": 57.281,
+        "harmonizing": 163.977,
+        "preparing": 47.657,
+        "saving": 46.385,
+        "startup": 0.29
+      },
+      "measured": {
+        "p50Ms": 297.36,
+        "p95Ms": 299.392,
+        "peakRssBytes": 541687808
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 2,
+      "format": "webp",
+      "p50Ms": 324.32,
+      "p95Ms": 325.275,
+      "peakRssBytes": 541835264,
+      "stageP95Ms": {
+        "aligning": 2.378,
+        "blending": 0.796,
+        "detecting": 57.188,
+        "harmonizing": 162.663,
+        "preparing": 47.369,
+        "saving": 81.353,
+        "startup": 0.288
+      },
+      "measured": {
+        "p50Ms": 324.32,
+        "p95Ms": 325.275,
+        "peakRssBytes": 541835264
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 4,
+      "format": "jpeg",
+      "p50Ms": 358.92,
+      "p95Ms": 361.853,
+      "peakRssBytes": 568066048,
+      "stageP95Ms": {
+        "aligning": 2.987,
+        "blending": 0.897,
+        "detecting": 58.554,
+        "harmonizing": 244.186,
+        "preparing": 47.668,
+        "saving": 7.835,
+        "startup": 0.299
+      },
+      "measured": {
+        "p50Ms": 358.92,
+        "p95Ms": 361.853,
+        "peakRssBytes": 568066048
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 4,
+      "format": "png",
+      "p50Ms": 398.59,
+      "p95Ms": 400.574,
+      "peakRssBytes": 567934976,
+      "stageP95Ms": {
+        "aligning": 2.548,
+        "blending": 0.989,
+        "detecting": 61.272,
+        "harmonizing": 243.484,
+        "preparing": 47.801,
+        "saving": 46.385,
+        "startup": 0.29
+      },
+      "measured": {
+        "p50Ms": 398.59,
+        "p95Ms": 400.574,
+        "peakRssBytes": 567934976
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 4,
+      "format": "webp",
+      "p50Ms": 433.388,
+      "p95Ms": 433.611,
+      "peakRssBytes": 568066048,
+      "stageP95Ms": {
+        "aligning": 2.82,
+        "blending": 0.807,
+        "detecting": 57.641,
+        "harmonizing": 241.053,
+        "preparing": 47.621,
+        "saving": 83.976,
+        "startup": 0.288
+      },
+      "measured": {
+        "p50Ms": 433.388,
+        "p95Ms": 433.611,
+        "peakRssBytes": 568066048
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 8,
+      "format": "jpeg",
+      "p50Ms": 452.063,
+      "p95Ms": 452.286,
+      "peakRssBytes": 568836096,
+      "stageP95Ms": {
+        "aligning": 2.987,
+        "blending": 0.897,
+        "detecting": 58.554,
+        "harmonizing": 343.137,
+        "preparing": 47.668,
+        "saving": 7.835,
+        "startup": 0.299
+      },
+      "measured": {
+        "p50Ms": 452.063,
+        "p95Ms": 452.286,
+        "peakRssBytes": 568836096
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 8,
+      "format": "png",
+      "p50Ms": 481.561,
+      "p95Ms": 482.206,
+      "peakRssBytes": 568836096,
+      "stageP95Ms": {
+        "aligning": 2.548,
+        "blending": 0.989,
+        "detecting": 61.272,
+        "harmonizing": 344.523,
+        "preparing": 47.801,
+        "saving": 46.385,
+        "startup": 0.29
+      },
+      "measured": {
+        "p50Ms": 481.561,
+        "p95Ms": 482.206,
+        "peakRssBytes": 568836096
+      }
+    },
+    {
+      "maxSide": 1024,
+      "faces": 8,
+      "format": "webp",
+      "p50Ms": 513.54,
+      "p95Ms": 529.77,
+      "peakRssBytes": 568852480,
+      "stageP95Ms": {
+        "aligning": 2.82,
+        "blending": 0.807,
+        "detecting": 62.308,
+        "harmonizing": 350.798,
+        "preparing": 47.621,
+        "saving": 83.976,
+        "startup": 0.309
+      },
+      "measured": {
+        "p50Ms": 513.54,
+        "p95Ms": 529.77,
+        "peakRssBytes": 568852480
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 1,
+      "format": "jpeg",
+      "p50Ms": 471.017,
+      "p95Ms": 480.406,
+      "peakRssBytes": 846823424,
+      "stageP95Ms": {
+        "aligning": 3.671,
+        "blending": 2.9,
+        "detecting": 80.139,
+        "harmonizing": 293.323,
+        "preparing": 73.241,
+        "saving": 26.843,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 471.017,
+        "p95Ms": 480.406,
+        "peakRssBytes": 846823424
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 1,
+      "format": "png",
+      "p50Ms": 624.05,
+      "p95Ms": 625.655,
+      "peakRssBytes": 846741504,
+      "stageP95Ms": {
+        "aligning": 3.874,
+        "blending": 2.96,
+        "detecting": 78.992,
+        "harmonizing": 288.462,
+        "preparing": 72.58,
+        "saving": 179.687,
+        "startup": 0.277
+      },
+      "measured": {
+        "p50Ms": 624.05,
+        "p95Ms": 625.655,
+        "peakRssBytes": 846741504
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 1,
+      "format": "webp",
+      "p50Ms": 773.184,
+      "p95Ms": 773.277,
+      "peakRssBytes": 821870592,
+      "stageP95Ms": {
+        "aligning": 3.652,
+        "blending": 2.857,
+        "detecting": 82.258,
+        "harmonizing": 289.779,
+        "preparing": 72.935,
+        "saving": 324.635,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 773.184,
+        "p95Ms": 773.277,
+        "peakRssBytes": 821870592
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 2,
+      "format": "jpeg",
+      "p50Ms": 584.141,
+      "p95Ms": 589.092,
+      "peakRssBytes": 846823424,
+      "stageP95Ms": {
+        "aligning": 3.671,
+        "blending": 2.9,
+        "detecting": 80.139,
+        "harmonizing": 431.974,
+        "preparing": 73.241,
+        "saving": 26.843,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 584.141,
+        "p95Ms": 589.092,
+        "peakRssBytes": 838778880
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 2,
+      "format": "png",
+      "p50Ms": 679.736,
+      "p95Ms": 683.931,
+      "peakRssBytes": 846741504,
+      "stageP95Ms": {
+        "aligning": 3.874,
+        "blending": 2.96,
+        "detecting": 78.992,
+        "harmonizing": 433.456,
+        "preparing": 72.58,
+        "saving": 179.687,
+        "startup": 0.29
+      },
+      "measured": {
+        "p50Ms": 679.736,
+        "p95Ms": 683.931,
+        "peakRssBytes": 838680576
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 2,
+      "format": "webp",
+      "p50Ms": 773.184,
+      "p95Ms": 775.172,
+      "peakRssBytes": 846299136,
+      "stageP95Ms": {
+        "aligning": 3.652,
+        "blending": 2.857,
+        "detecting": 82.258,
+        "harmonizing": 434.673,
+        "preparing": 72.935,
+        "saving": 324.635,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 768.209,
+        "p95Ms": 775.172,
+        "peakRssBytes": 846299136
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 4,
+      "format": "jpeg",
+      "p50Ms": 1094.441,
+      "p95Ms": 1098.186,
+      "peakRssBytes": 984727552,
+      "stageP95Ms": {
+        "aligning": 3.938,
+        "blending": 3.041,
+        "detecting": 83.696,
+        "harmonizing": 916.145,
+        "preparing": 73.241,
+        "saving": 26.843,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 1094.441,
+        "p95Ms": 1098.186,
+        "peakRssBytes": 984727552
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 4,
+      "format": "png",
+      "p50Ms": 1230.134,
+      "p95Ms": 1248.7,
+      "peakRssBytes": 984711168,
+      "stageP95Ms": {
+        "aligning": 3.874,
+        "blending": 3.077,
+        "detecting": 102.171,
+        "harmonizing": 921.107,
+        "preparing": 72.58,
+        "saving": 179.687,
+        "startup": 0.29
+      },
+      "measured": {
+        "p50Ms": 1230.134,
+        "p95Ms": 1248.7,
+        "peakRssBytes": 984711168
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 4,
+      "format": "webp",
+      "p50Ms": 1357.937,
+      "p95Ms": 1378.092,
+      "peakRssBytes": 984760320,
+      "stageP95Ms": {
+        "aligning": 3.885,
+        "blending": 3.071,
+        "detecting": 85.511,
+        "harmonizing": 928.797,
+        "preparing": 72.935,
+        "saving": 324.635,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 1357.937,
+        "p95Ms": 1378.092,
+        "peakRssBytes": 984760320
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 8,
+      "format": "jpeg",
+      "p50Ms": 1482.939,
+      "p95Ms": 1513.59,
+      "peakRssBytes": 984727552,
+      "stageP95Ms": {
+        "aligning": 3.938,
+        "blending": 3.041,
+        "detecting": 83.696,
+        "harmonizing": 1352.006,
+        "preparing": 73.241,
+        "saving": 26.843,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 1482.939,
+        "p95Ms": 1513.59,
+        "peakRssBytes": 913850368
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 8,
+      "format": "png",
+      "p50Ms": 1576.504,
+      "p95Ms": 1581.467,
+      "peakRssBytes": 984711168,
+      "stageP95Ms": {
+        "aligning": 3.874,
+        "blending": 3.077,
+        "detecting": 102.171,
+        "harmonizing": 1314.666,
+        "preparing": 72.58,
+        "saving": 179.687,
+        "startup": 0.291
+      },
+      "measured": {
+        "p50Ms": 1576.504,
+        "p95Ms": 1581.467,
+        "peakRssBytes": 913817600
+      }
+    },
+    {
+      "maxSide": 2048,
+      "faces": 8,
+      "format": "webp",
+      "p50Ms": 1686.385,
+      "p95Ms": 1697.236,
+      "peakRssBytes": 984760320,
+      "stageP95Ms": {
+        "aligning": 3.885,
+        "blending": 3.071,
+        "detecting": 85.511,
+        "harmonizing": 1320.175,
+        "preparing": 72.935,
+        "saving": 324.635,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 1686.385,
+        "p95Ms": 1697.236,
+        "peakRssBytes": 784646144
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 1,
+      "format": "jpeg",
+      "p50Ms": 7080.327,
+      "p95Ms": 7080.9,
+      "peakRssBytes": 2166063104,
+      "stageP95Ms": {
+        "aligning": 8.163,
+        "blending": 10.31,
+        "detecting": 99.155,
+        "harmonizing": 6721.723,
+        "preparing": 151.314,
+        "saving": 91.484,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 7080.327,
+        "p95Ms": 7080.9,
+        "peakRssBytes": 2166063104
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 1,
+      "format": "png",
+      "p50Ms": 7614.158,
+      "p95Ms": 7615.613,
+      "peakRssBytes": 2183168000,
+      "stageP95Ms": {
+        "aligning": 8.797,
+        "blending": 10.222,
+        "detecting": 99.215,
+        "harmonizing": 6710.924,
+        "preparing": 151.962,
+        "saving": 636.075,
+        "startup": 0.35
+      },
+      "measured": {
+        "p50Ms": 7614.158,
+        "p95Ms": 7615.613,
+        "peakRssBytes": 2183168000
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 1,
+      "format": "webp",
+      "p50Ms": 8104.74,
+      "p95Ms": 8124.63,
+      "peakRssBytes": 2185379840,
+      "stageP95Ms": {
+        "aligning": 9.455,
+        "blending": 10.224,
+        "detecting": 99.335,
+        "harmonizing": 6698.596,
+        "preparing": 152.732,
+        "saving": 1155.988,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 8104.74,
+        "p95Ms": 8124.63,
+        "peakRssBytes": 2185379840
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 2,
+      "format": "jpeg",
+      "p50Ms": 7080.327,
+      "p95Ms": 7080.9,
+      "peakRssBytes": 2166063104,
+      "stageP95Ms": {
+        "aligning": 8.163,
+        "blending": 10.31,
+        "detecting": 99.155,
+        "harmonizing": 6721.723,
+        "preparing": 151.314,
+        "saving": 91.484,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 1805.859,
+        "p95Ms": 1809.838,
+        "peakRssBytes": 1926610944
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 2,
+      "format": "png",
+      "p50Ms": 7614.158,
+      "p95Ms": 7615.613,
+      "peakRssBytes": 2183168000,
+      "stageP95Ms": {
+        "aligning": 8.797,
+        "blending": 10.222,
+        "detecting": 99.215,
+        "harmonizing": 6710.924,
+        "preparing": 151.962,
+        "saving": 636.075,
+        "startup": 0.35
+      },
+      "measured": {
+        "p50Ms": 2121.807,
+        "p95Ms": 2145.15,
+        "peakRssBytes": 2137899008
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 2,
+      "format": "webp",
+      "p50Ms": 8104.74,
+      "p95Ms": 8124.63,
+      "peakRssBytes": 2185379840,
+      "stageP95Ms": {
+        "aligning": 9.455,
+        "blending": 10.224,
+        "detecting": 99.335,
+        "harmonizing": 6698.596,
+        "preparing": 152.732,
+        "saving": 1155.988,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 2473.47,
+        "p95Ms": 2508.724,
+        "peakRssBytes": 1926610944
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 4,
+      "format": "jpeg",
+      "p50Ms": 7080.327,
+      "p95Ms": 7080.9,
+      "peakRssBytes": 3061481472,
+      "stageP95Ms": {
+        "aligning": 12.006,
+        "blending": 10.437,
+        "detecting": 100.05,
+        "harmonizing": 6721.723,
+        "preparing": 151.314,
+        "saving": 91.484,
+        "startup": 0.311
+      },
+      "measured": {
+        "p50Ms": 3909.455,
+        "p95Ms": 3910.193,
+        "peakRssBytes": 3061481472
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 4,
+      "format": "png",
+      "p50Ms": 7614.158,
+      "p95Ms": 7615.613,
+      "peakRssBytes": 3061366784,
+      "stageP95Ms": {
+        "aligning": 9.49,
+        "blending": 10.25,
+        "detecting": 102.171,
+        "harmonizing": 6710.924,
+        "preparing": 151.962,
+        "saving": 636.075,
+        "startup": 0.35
+      },
+      "measured": {
+        "p50Ms": 4341.158,
+        "p95Ms": 4347.797,
+        "peakRssBytes": 3061366784
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 4,
+      "format": "webp",
+      "p50Ms": 8104.74,
+      "p95Ms": 8124.63,
+      "peakRssBytes": 2979364864,
+      "stageP95Ms": {
+        "aligning": 10.114,
+        "blending": 11.612,
+        "detecting": 101.179,
+        "harmonizing": 6698.596,
+        "preparing": 152.732,
+        "saving": 1155.988,
+        "startup": 0.32
+      },
+      "measured": {
+        "p50Ms": 4827.488,
+        "p95Ms": 4860.731,
+        "peakRssBytes": 2979364864
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 8,
+      "format": "jpeg",
+      "p50Ms": 7080.327,
+      "p95Ms": 7080.9,
+      "peakRssBytes": 3061481472,
+      "stageP95Ms": {
+        "aligning": 12.006,
+        "blending": 10.437,
+        "detecting": 100.05,
+        "harmonizing": 6721.723,
+        "preparing": 151.314,
+        "saving": 91.484,
+        "startup": 0.326
+      },
+      "measured": {
+        "p50Ms": 5937.556,
+        "p95Ms": 5961.233,
+        "peakRssBytes": 1958494208
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 8,
+      "format": "png",
+      "p50Ms": 7614.158,
+      "p95Ms": 7615.613,
+      "peakRssBytes": 3061366784,
+      "stageP95Ms": {
+        "aligning": 9.49,
+        "blending": 10.25,
+        "detecting": 102.171,
+        "harmonizing": 6710.924,
+        "preparing": 151.962,
+        "saving": 636.075,
+        "startup": 0.35
+      },
+      "measured": {
+        "p50Ms": 6322.191,
+        "p95Ms": 6350.962,
+        "peakRssBytes": 2655584256
+      }
+    },
+    {
+      "maxSide": 4096,
+      "faces": 8,
+      "format": "webp",
+      "p50Ms": 8104.74,
+      "p95Ms": 8124.63,
+      "peakRssBytes": 2979364864,
+      "stageP95Ms": {
+        "aligning": 10.114,
+        "blending": 11.612,
+        "detecting": 101.179,
+        "harmonizing": 6698.596,
+        "preparing": 152.732,
+        "saving": 1155.988,
+        "startup": 0.372
+      },
+      "measured": {
+        "p50Ms": 6704.373,
+        "p95Ms": 6747.21,
+        "peakRssBytes": 1832878080
+      }
+    }
+  ],
+  "featureDefinition": {
+    "megapixels": "requestedMaxSide^2 / 1,000,000",
+    "faces": "explicit selected face count",
+    "formatBaseline": "png"
+  },
+  "coefficients": {
+    "interceptMs": -376.847988,
+    "megapixelsMs": 296.264878,
+    "facesMs": 74.071734,
+    "megapixelsFacesMs": 3.146049,
+    "jpegAdjustmentMs": -190.134917,
+    "webpAdjustmentMs": 192.803583
+  },
+  "diagnosticLinearFit": {
+    "rows": 36,
+    "rSquared": 0.756228,
+    "meanAbsolutePercentageError": 0.463619,
+    "maxAbsolutePercentageError": 1.820538
+  },
+  "limits": {
+    "minimumMaxSide": 1024,
+    "maximumMaxSide": 4096,
+    "minimumFaces": 1,
+    "maximumFaces": 8,
+    "formats": [
+      "jpeg",
+      "png",
+      "webp"
+    ]
+  },
+  "generatedAt": "2026-08-16T17:21:45.687263+00:00",
+  "sourceReport": "storage/data/benchmarks/scaling-matrix-m1-20260817.json",
+  "presets": {
+    "fast": {
+      "processMaxSide": 1024,
+      "maximumFaces": 4
+    },
+    "balanced": {
+      "processMaxSide": 2048,
+      "maximumFaces": 8
+    },
+    "quality": {
+      "processMaxSide": 4096,
+      "maximumFaces": 8
+    }
+  }
+}

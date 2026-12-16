@@ -1,0 +1,54 @@
+services:
+  web:
+    build:
+      context: .
+    container_name: idea-workbench
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      IDEA_DESK_UNIFIED_AUTH_ENABLED: "${IDEA_DESK_UNIFIED_AUTH_ENABLED:-true}"
+      IDEA_DESK_UNIFIED_AUTH_URL: "${IDEA_DESK_UNIFIED_AUTH_URL:-http://192.0.2.10:8091/sso/api/me}"
+      IDEA_DESK_UNIFIED_LOGIN_URL: "${IDEA_DESK_UNIFIED_LOGIN_URL:-https://gantt.example.com/sso/login}"
+      ACCOUNT_CENTER_COOKIE_NAME: "${ACCOUNT_CENTER_COOKIE_NAME:-exampleuser_session}"
+      IDEA_DESK_REQUIRE_AUTH: "${IDEA_DESK_REQUIRE_AUTH:-false}"
+      IDEA_DESK_USERNAME: "${IDEA_DESK_USERNAME:-}"
+      IDEA_DESK_PASSWORD: "${IDEA_DESK_PASSWORD:-}"
+      IDEA_DESK_PASSWORD_FILE: "${IDEA_DESK_PASSWORD_FILE:-}"
+      IDEA_DESK_V2_RELEASE_STAGE: "${IDEA_DESK_V2_RELEASE_STAGE:-dark}"
+      IDEA_DESK_V2_READ_MODELS_ENABLED: "${IDEA_DESK_V2_READ_MODELS_ENABLED:-false}"
+      IDEA_DESK_V2_WRITE_MODELS_ENABLED: "${IDEA_DESK_V2_WRITE_MODELS_ENABLED:-false}"
+      IDEA_DESK_WEEKLY_REPORT_ENABLED: "${IDEA_DESK_WEEKLY_REPORT_ENABLED:-true}"
+      IDEA_DESK_WEEKLY_MAX_ATTEMPTS: "${IDEA_DESK_WEEKLY_MAX_ATTEMPTS:-3}"
+      IDEA_DESK_WEEKLY_RETRY_SECONDS: "${IDEA_DESK_WEEKLY_RETRY_SECONDS:-300}"
+      IDEA_DESK_SMTP_SECURITY: "${IDEA_DESK_SMTP_SECURITY:-starttls}"
+      IDEA_DESK_SMTP_HOST: "${IDEA_DESK_SMTP_HOST:-}"
+      IDEA_DESK_SMTP_PORT: "${IDEA_DESK_SMTP_PORT:-}"
+      IDEA_DESK_SMTP_USERNAME: "${IDEA_DESK_SMTP_USERNAME:-}"
+      IDEA_DESK_SMTP_PASSWORD: "${IDEA_DESK_SMTP_PASSWORD:-}"
+      IDEA_DESK_SMTP_PASSWORD_FILE: "${IDEA_DESK_SMTP_PASSWORD_FILE:-}"
+      IDEA_DESK_SMTP_FROM: "${IDEA_DESK_SMTP_FROM:-}"
+      IDEA_DESK_WEEKLY_RECIPIENTS: "${IDEA_DESK_WEEKLY_RECIPIENTS:-}"
+      IDEA_DESK_SMTP_TIMEOUT_SECONDS: "${IDEA_DESK_SMTP_TIMEOUT_SECONDS:-20}"
+      IDEA_DESK_WEEKLY_AI_ENABLED: "${IDEA_DESK_WEEKLY_AI_ENABLED:-false}"
+      IDEA_DESK_AI_HUB_BASE_URL: "${IDEA_DESK_AI_HUB_BASE_URL:-http://nas-ai-task-gateway:8080}"
+      IDEA_DESK_AI_HUB_TOKEN_FILE: /run/secrets/ai_hub_token
+      IDEA_DESK_WEEKLY_AI_TIMEOUT_SECONDS: "${IDEA_DESK_WEEKLY_AI_TIMEOUT_SECONDS:-240}"
+      IDEA_DESK_WEEKLY_AI_POLL_SECONDS: "${IDEA_DESK_WEEKLY_AI_POLL_SECONDS:-2}"
+      IDEA_DESK_WRITE_RATE_LIMIT: "${IDEA_DESK_WRITE_RATE_LIMIT:-120}"
+      IDEA_DESK_UPLOAD_RATE_LIMIT: "${IDEA_DESK_UPLOAD_RATE_LIMIT:-20}"
+      IDEA_DESK_AI_COST_ALERT_USD: "${IDEA_DESK_AI_COST_ALERT_USD:-10}"
+      NO_PROXY: "localhost,127.0.0.1,nas-ai-task-gateway,gateway,172.16.0.0/12"
+      no_proxy: "localhost,127.0.0.1,nas-ai-task-gateway,gateway,172.16.0.0/12"
+    ports:
+      - "127.0.0.1:8184:8080"
+    volumes:
+      - ./data:/app/data
+      - "${IDEA_DESK_AI_HUB_TOKEN_PATH:-../nas-ai-task-hub/secrets/ai_hub_token}:/run/secrets/ai_hub_token:ro"
+    networks:
+      - default
+      - ai_client
+
+networks:
+  ai_client:
+    external: true
+    name: nas-ai-client-access

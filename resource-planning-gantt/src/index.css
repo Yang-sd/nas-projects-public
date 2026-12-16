@@ -1,0 +1,84 @@
+:root {
+  color: #162032;
+  color-scheme: light;
+  font-family: 'Avenir Next', 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB',
+    sans-serif;
+  line-height: 1.5;
+  font-synthesis: none;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at top left, rgba(85, 104, 255, 0.2), transparent 24%),
+    radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 22%),
+    linear-gradient(180deg, #eef3fb 0%, #f7f9fc 48%, #edf2fb 100%);
+}
+
+:root[data-theme='dark'] {
+  color: #e6eefc;
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at top left, rgba(85, 104, 255, 0.24), transparent 26%),
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%),
+    linear-gradient(180deg, #07101e 0%, #0b1426 48%, #111c31 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.resource-swipe-lock,
+body.resource-swipe-lock,
+body.resource-swipe-lock #root {
+  overscroll-behavior-x: none;
+}
+
+body {
+  background: transparent;
+  color: inherit;
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+strong {
+  color: #162032;
+  font-family: 'Avenir Next', 'Space Grotesk', 'PingFang SC', sans-serif;
+}
+
+:root[data-theme='dark'] h1,
+:root[data-theme='dark'] h2,
+:root[data-theme='dark'] h3,
+:root[data-theme='dark'] strong {
+  color: #f7fbff;
+}
+
+#root {
+  margin: 0;
+  max-width: none;
+  min-height: 100vh;
+  width: 100%;
+}

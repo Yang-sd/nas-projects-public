@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "capabilities": {
+    "multimodal": {"input": ["text", "image", "audio", "video"], "output": ["text", "structured_text"], "isGeneration": false},
+    "speech": {"input": ["audio", "text"], "output": ["transcript", "audio"], "isGeneration": "depends_on_task"},
+    "image": {"input": ["text", "image", "mask"], "output": ["image", "metadata"], "isGeneration": true},
+    "music": {"input": ["text", "lyrics", "audio"], "output": ["audio", "waveform"], "isGeneration": true},
+    "text": {"input": ["text"], "output": ["text", "structured_text"], "isGeneration": true},
+    "embedding": {"input": ["text", "image"], "output": ["vectors"], "isGeneration": false}
+  },
+  "rules": ["A model must explicitly advertise a capability.", "Multimodal understanding does not imply image/music generation.", "Speech transcription does not imply voice cloning or speech synthesis."]
+}

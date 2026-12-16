@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv
+.venv-mlx
+__pycache__
+*.py[cod]
+data
+comparison
+.git

@@ -1,0 +1,306 @@
+schemaVersion: 1
+baselineId: optimization-baseline-f2a1cb49ceda437d
+baselineManifest: storage/data/benchmarks/baselines/optimization-baseline-f2a1cb49ceda437d.json
+allowedDecisions:
+  - keep
+  - adjust
+  - revert
+policy:
+  performance:
+    minimumTargetStageOrTotalP95Improvement: 0.10
+  quality:
+    requiresDifficultyPassRateOrBlindReviewImprovement: true
+  exemptions:
+    - stability
+    - severe_defect
+  automaticBlockers:
+    - serious_defects_increased
+    - face_selection_below_100_percent
+    - fixed_sample_background_contamination
+    - task_success_rate_decreased
+    - memory_leak_detected
+    - errors_not_explainable
+requiredCardFields:
+  - id
+  - node
+  - hypothesis
+  - category
+  - targetStage
+  - expectedBenefit
+  - qualityRisk
+  - implementationCost
+  - metrics
+  - rollbackSwitch
+  - decision
+  - decisionReason
+  - experimentPath
+cards:
+  - id: dynamic-detector-cascade
+    node: P-170
+    hypothesis: Start at a bounded detector size and retry at higher resolution only for low-confidence or missing faces.
+    category: performance
+    targetStage: detecting
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: high
+    implementationCost: high
+    metrics: [detectingP95Ms, qualifiedMissRate, faceSelectionPassRate, peakRssBytes]
+    rollbackSwitch: DYNAMIC_DETECTOR_ENABLED
+    decision: keep
+    decisionReason: Fixed 100-case 4K matrix preserved selection and face count while reducing detection p95 by 39.47 percent.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/dynamic-detector-m1-20260817.json
+  - id: robust-landmark-alignment
+    node: P-171
+    hypothesis: Validate landmark geometry and select pose-aware templates before alignment.
+    category: quality
+    targetStage: aligning
+    expectedBenefit:
+      metric: difficultPosePassRate
+      direction: increase
+    qualityRisk: medium
+    implementationCost: high
+    metrics: [difficultPosePassRate, severeMisalignmentCount, aligningP95Ms]
+    rollbackSwitch: ROBUST_ALIGNMENT_ENABLED
+    decision: adjust
+    decisionReason: Engineering gates pass, but a labeled real profile holdout and human visible-defect review are still missing.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/landmark-robustness-m1-20260817.json
+  - id: stable-multiface-identity
+    node: P-172
+    hypothesis: Match faces by geometry and optional licensed identity features instead of detector order.
+    category: severe_defect
+    targetStage: detecting
+    expectedBenefit:
+      metric: silentWrongFaceCount
+      direction: decrease
+    qualityRisk: high
+    implementationCost: high
+    metrics: [faceSelectionPassRate, silentWrongFaceCount, matchingP95Ms]
+    rollbackSwitch: STABLE_FACE_MATCHING_ENABLED
+    decision: adjust
+    decisionReason: Geometry tracking gates pass, but licensed identity embedding and an independently reviewed real-video holdout are missing.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/face-tracking-m1-20260817.json
+  - id: adaptive-roi-harmonizing
+    node: P-173
+    hypothesis: Run expensive harmonizing inside a pose-aware bounded ROI and composite once.
+    category: performance
+    targetStage: harmonizing
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: medium
+    implementationCost: medium
+    metrics: [harmonizingP95Ms, totalP95Ms, backgroundChangedPixels, peakRssBytes]
+    rollbackSwitch: ADAPTIVE_ROI_ENABLED
+    decision: adjust
+    decisionReason: Performance and automatic pixel gates pass, but difficult hairline and occlusion review is still missing.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/adaptive-roi-m1-20260817.json
+  - id: occlusion-aware-mask
+    node: P-174
+    hypothesis: Build and cache a face-size-aware mask that preserves target foreground occluders.
+    category: quality
+    targetStage: masking
+    expectedBenefit:
+      metric: maskDifficultyPassRate
+      direction: increase
+    qualityRisk: high
+    implementationCost: high
+    metrics: [maskDifficultyPassRate, backgroundChangedPixels, maskingP95Ms, peakRssBytes]
+    rollbackSwitch: OCCLUSION_MASK_ENABLED
+    decision: adjust
+    decisionReason: Conservative ROI fallback is implemented and measured; semantic parsing and human occlusion review remain unavailable.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/occlusion-mask-m1-20260817.json
+  - id: adaptive-color-lighting
+    node: P-175
+    hypothesis: Estimate color and lighting only from trusted skin pixels inside the target ROI.
+    category: quality
+    targetStage: harmonizing
+    expectedBenefit:
+      metric: colorLightingPassRate
+      direction: increase
+    qualityRisk: medium
+    implementationCost: medium
+    metrics: [colorLightingPassRate, edgeDeltaE76, backgroundChangedPixels, harmonizingP95Ms]
+    rollbackSwitch: ADAPTIVE_COLOR_ENABLED
+    decision: adjust
+    decisionReason: Trusted-skin robust statistics and bounded detail matching are implemented; automatic metrics remain provisional until anonymous review.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/adaptive-color-m1-20260817.json
+  - id: conditional-restoration
+    node: P-176
+    hypothesis: Restore only low-resolution faces and retain the un-restored result when identity checks fail.
+    category: quality
+    targetStage: restoration
+    expectedBenefit:
+      metric: lowResolutionBlindScore
+      direction: increase
+    qualityRisk: high
+    implementationCost: high
+    metrics: [lowResolutionBlindScore, identityDriftRate, restorationP95Ms, peakRssBytes]
+    rollbackSwitch: CONDITIONAL_RESTORATION_ENABLED
+    decision: adjust
+    decisionReason: Fail-closed resolution and sharpness gating is implemented; application remains blocked until a licensed restoration model and completed identity A/B exist.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/conditional-restoration-m1-20260817.json
+  - id: temporal-tracking-smoothing
+    node: P-177
+    hypothesis: Use keyframe detection and conservative optical-flow tracking between frames, resetting on shot changes.
+    category: stability
+    targetStage: temporal
+    expectedBenefit:
+      metric: detectorFrameReduction
+      direction: increase
+    qualityRisk: high
+    implementationCost: medium
+    metrics: [detectorFrameReduction, flowConfidence, identityJumpRate, edgeFlickerRate]
+    rollbackSwitch: TEMPORAL_TRACKING_ENABLED
+    decision: adjust
+    decisionReason: Synthetic 12-frame controller gate passes with 66.67 percent detector-frame reduction and shot reset; real identity and visual-stability review remain unavailable.
+    experimentPath: closed
+    evidence: storage/data/benchmarks/temporal-controller-m1-20260819.json
+  - id: confidence-fallback-tree
+    node: P-178
+    hypothesis: Convert stage confidence into explicit pass, confirm, retry, fallback, or reject outcomes.
+    category: severe_defect
+    targetStage: decision
+    expectedBenefit:
+      metric: silentFailureCount
+      direction: decrease
+    qualityRisk: low
+    implementationCost: medium
+    metrics: [silentFailureCount, recoveryRate, failedTaskP95Ms, explainableErrorRate]
+    rollbackSwitch: CONFIDENCE_DECISION_TREE_ENABLED
+    decision: adjust
+    decisionReason: Worker now persists quality_audit traces and performs one bounded conservative retry before failing closed; licensed identity evaluation and human blind review remain unavailable.
+    experimentPath: closed
+    evidence: docs/QUALITY_DECISION_AUDIT.md
+  - id: critical-path-profiler
+    node: P-179
+    hypothesis: Rank work by measured p95 savings, quality risk, cost, and affected workload.
+    category: performance
+    targetStage: profiling
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: low
+    implementationCost: low
+    metrics: [traceCoverageRate, profiledWorkloadCount, staleRankingCount]
+    rollbackSwitch: DETAILED_PROFILING_ENABLED
+    decision: adjust
+    decisionReason: Existing trace evidence is sufficient for ordering; profiler expansion remains bounded.
+    experimentPath: not_opened
+  - id: model-session-reuse
+    node: P-180
+    hypothesis: Preload primary sessions, reuse them across tasks, and bound optional model residency.
+    category: performance
+    targetStage: startup
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: low
+    implementationCost: medium
+    metrics: [startupP95Ms, repeatedModelLoadCount, sessionCount, peakRssBytes]
+    rollbackSwitch: MODEL_SESSION_REUSE_ENABLED
+    decision: adjust
+    decisionReason: Current detector reuse is proven, but provider and high-quality sessions are unavailable.
+    experimentPath: not_opened
+  - id: single-decode-roi-pipeline
+    node: P-181
+    hypothesis: Decode, orient, convert, and resize once while using thumbnails and ROI buffers downstream.
+    category: performance
+    targetStage: preparing
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: low
+    implementationCost: medium
+    metrics: [preparingP95Ms, fullImageCopyCount, peakRssBytes, orientationPassRate]
+    rollbackSwitch: SINGLE_DECODE_PIPELINE_ENABLED
+    decision: adjust
+    decisionReason: Second-ranked measured critical path with a low quality risk.
+    experimentPath: not_opened
+  - id: multiface-batch-inference
+    node: P-182
+    hypothesis: Batch compatible face tensors and reuse source identity computation without changing face order.
+    category: performance
+    targetStage: inference
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: medium
+    implementationCost: high
+    metrics: [fourFaceP95Ms, eightFaceP95Ms, outputConsistencyRate, peakRssBytes]
+    rollbackSwitch: MULTIFACE_BATCH_ENABLED
+    decision: adjust
+    decisionReason: Blocked until the licensed high-quality model exposes batch behavior.
+    experimentPath: not_opened
+  - id: bounded-cpu-pipeline
+    node: P-183
+    hypothesis: Overlap bounded CPU pre/post-processing with inference and apply queue backpressure.
+    category: performance
+    targetStage: cpu_pipeline
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: medium
+    implementationCost: high
+    metrics: [batchThroughput, singleTaskP95Ms, peakRssBytes, outputConsistencyRate]
+    rollbackSwitch: BOUNDED_CPU_PIPELINE_ENABLED
+    decision: adjust
+    decisionReason: Concurrency above one currently fails detector correctness and must remain disabled.
+    experimentPath: not_opened
+  - id: versioned-multilevel-cache
+    node: P-184
+    hypothesis: Cache metadata, detections, alignments, embeddings, and final results with complete versioned keys.
+    category: performance
+    targetStage: cache
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: high
+    implementationCost: high
+    metrics: [cacheHitP50Ms, cacheHashPassRate, staleHitCount, sensitiveDeletionPassRate]
+    rollbackSwitch: MULTILEVEL_CACHE_ENABLED
+    decision: adjust
+    decisionReason: Final-result cache is fast and verified; sensitive intermediate caches need lifecycle design.
+    experimentPath: not_opened
+  - id: output-encoding-io
+    node: P-185
+    hypothesis: Encode final media and thumbnails once using atomic outputs and format-specific budgets.
+    category: performance
+    targetStage: saving
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: low
+    implementationCost: low
+    metrics: [savingP95Ms, outputDecodePassRate, peakDiskBytes, partialFileCount]
+    rollbackSwitch: OPTIMIZED_OUTPUT_IO_ENABLED
+    decision: adjust
+    decisionReason: Third-ranked measured critical path; output integrity gates are mandatory.
+    experimentPath: not_opened
+  - id: queue-database-latency
+    node: P-186
+    hypothesis: Shorten database transactions, reduce idle polling latency, and throttle progress writes.
+    category: performance
+    targetStage: queue
+    expectedBenefit:
+      minimumP95Improvement: 0.10
+    qualityRisk: medium
+    implementationCost: high
+    metrics: [queueStartP95Ms, duplicateClaimCount, cancellationP95Ms, databasePoolReturned]
+    rollbackSwitch: OPTIMIZED_QUEUE_CLAIM_ENABLED
+    decision: adjust
+    decisionReason: Priority aging is implemented; event wakeup and cross-database evidence are pending.
+    experimentPath: not_opened
+  - id: worker-resource-lifecycle
+    node: P-187
+    hypothesis: Predict task cost, enforce memory budgets, and recycle workers only between tasks.
+    category: stability
+    targetStage: worker_lifecycle
+    expectedBenefit:
+      metric: longRunUnexpectedFailureCount
+      direction: decrease
+    qualityRisk: medium
+    implementationCost: high
+    metrics: [steadyStateRssGrowthBytes, unexpectedFailureCount, deviceOfflineRecoveryRate]
+    rollbackSwitch: RESOURCE_LIFECYCLE_POLICY_ENABLED
+    decision: adjust
+    decisionReason: Image stability is proven; video duration and device failover evidence are missing.
+    experimentPath: not_opened

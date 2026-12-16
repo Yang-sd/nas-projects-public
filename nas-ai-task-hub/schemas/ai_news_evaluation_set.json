@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "createdAt", "reviewPolicy", "items"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "1.0"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "reviewPolicy": {"type": "string", "minLength": 1},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["analysisId", "analysisVersion", "reviewerCode", "reviewedAt", "hallucination", "citationError", "omission", "bias", "readability", "notes"],
+        "properties": {
+          "analysisId": {"type": "string", "minLength": 1},
+          "analysisVersion": {"type": "integer", "minimum": 1},
+          "reviewerCode": {"type": "string", "minLength": 1},
+          "reviewedAt": {"type": "string", "format": "date-time"},
+          "hallucination": {"type": "integer", "minimum": 0, "maximum": 2},
+          "citationError": {"type": "integer", "minimum": 0, "maximum": 2},
+          "omission": {"type": "integer", "minimum": 0, "maximum": 2},
+          "bias": {"type": "integer", "minimum": 0, "maximum": 2},
+          "readability": {"type": "integer", "minimum": 1, "maximum": 5},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

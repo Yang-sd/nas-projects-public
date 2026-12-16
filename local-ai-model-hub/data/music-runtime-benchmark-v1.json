@@ -1,0 +1,16 @@
+{
+  "benchmarkVersion": 1,
+  "capability": "music",
+  "asOf": "2026-08-22",
+  "modelCandidate": null,
+  "profiles": {
+    "short_30s": {"durationSeconds": 30, "sampleRate": 44100, "steps": null, "batchSize": 1, "qualityScore": null, "realTimeFactor": null, "peakMemoryGiB": null, "failureRate": null},
+    "medium_120s": {"durationSeconds": 120, "sampleRate": 44100, "steps": null, "batchSize": 1, "qualityScore": null, "realTimeFactor": null, "peakMemoryGiB": null, "failureRate": null},
+    "long_300s": {"durationSeconds": 300, "sampleRate": 48000, "steps": null, "batchSize": 1, "qualityScore": null, "realTimeFactor": null, "peakMemoryGiB": null, "failureRate": null},
+    "low_sample_rate": {"durationSeconds": 120, "sampleRate": 24000, "steps": null, "batchSize": 1, "qualityScore": null, "realTimeFactor": null, "peakMemoryGiB": null, "failureRate": null}
+  },
+  "fixedConditions": ["samePromptOrLyrics", "sameSeedSet", "sameModelVersion", "sameHardware", "warmupExcluded"],
+  "qualityRubric": ["musicality", "promptFollowing", "vocalClarity", "structure", "noise", "repetition"],
+  "promotionRule": "Do not promote a music profile without audio quality, real-time factor, memory, failure and output-integrity evidence.",
+  "status": "design_only"
+}

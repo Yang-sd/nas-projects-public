@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "API Studio - API Request Toolkit"
+  },
+  "extensionDescription": {
+    "message": "Debug API requests and generate stable Selenium element locators in DevTools."
+  }
+}

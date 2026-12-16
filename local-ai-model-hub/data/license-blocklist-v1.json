@@ -1,0 +1,112 @@
+{
+  "blocklistVersion": 1,
+  "generatedAt": "2026-08-21T19:49:08.179353Z",
+  "defaultDecision": "blocked",
+  "records": [
+    {
+      "candidateId": "qwen3-omni-official",
+      "displayName": "Qwen3-Omni",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://github.com/QwenLM/Qwen3-Omni"
+    },
+    {
+      "candidateId": "qwen3-asr-official",
+      "displayName": "Qwen3-ASR",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://github.com/QwenLM/Qwen3-ASR"
+    },
+    {
+      "candidateId": "qwen3-tts-official",
+      "displayName": "Qwen3-TTS",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://github.com/QwenLM/Qwen3-TTS"
+    },
+    {
+      "candidateId": "qwen3-embedding-official",
+      "displayName": "Qwen3-Embedding",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://github.com/QwenLM/Qwen3-Embedding"
+    },
+    {
+      "candidateId": "qwen3guard-official",
+      "displayName": "Qwen3Guard",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://github.com/QwenLM/Qwen3Guard"
+    },
+    {
+      "candidateId": "qwen-image-official-repo",
+      "displayName": "Qwen-Image",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen-Image"
+    },
+    {
+      "candidateId": "hunyuan-image-3-official-repo",
+      "displayName": "HunyuanImage-3.0",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-3.0"
+    },
+    {
+      "candidateId": "hunyuan-image-2-1-official-repo",
+      "displayName": "HunyuanImage-2.1",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-2.1"
+    },
+    {
+      "candidateId": "ace-step-1-5-official-repo",
+      "displayName": "ACE-Step 1.5",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/ace-step/ACE-Step-1.5"
+    },
+    {
+      "candidateId": "yue-official-repo",
+      "displayName": "YuE",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/multimodal-art-projection/YuE"
+    },
+    {
+      "candidateId": "heartmula-official-repo",
+      "displayName": "HeartMuLa",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/HeartMuLa/heartlib"
+    },
+    {
+      "candidateId": "qwen3.8-official-repo",
+      "displayName": "Qwen3.8",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen3.8"
+    },
+    {
+      "candidateId": "kimi-k3-official-repo",
+      "displayName": "Kimi K3",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/repos/MoonshotAI/Kimi-K3"
+    },
+    {
+      "candidateId": "qwen3.6-unverified",
+      "displayName": "Qwen3.6",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/orgs/QwenLM/repos?per_page=100"
+    },
+    {
+      "candidateId": "glm-5.2-unverified",
+      "displayName": "GLM-5.2",
+      "decision": "blocked",
+      "reason": "Complete license, usage and pinned weight evidence is required before formal download.",
+      "evidence": "https://api.github.com/orgs/THUDM/repos?per_page=100"
+    }
+  ]
+}

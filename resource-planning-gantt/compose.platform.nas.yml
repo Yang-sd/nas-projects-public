@@ -1,0 +1,21 @@
+# Shared-platform production overlay. Keep compose.yaml as the rollback
+# target until the MySQL -> PostgreSQL migration and regression checks pass.
+services:
+  api:
+    depends_on: []
+    environment:
+      DATABASE_URL: ${GANTT_DATABASE_URL:?set GANTT_DATABASE_URL after migration}
+      ACCOUNT_CENTER_DATABASE_URL: ${ACCOUNT_CENTER_DATABASE_URL:?set ACCOUNT_CENTER_DATABASE_URL after migration}
+      ACCOUNT_CENTER_ENABLED: "true"
+      ACCOUNT_CENTER_COOKIE_DOMAIN: .example.com
+    networks:
+      - default
+      - platform_internal
+
+  mysql:
+    profiles: [legacy]
+
+networks:
+  platform_internal:
+    external: true
+    name: nas-platform-internal

@@ -1,0 +1,89 @@
+{
+  "catalogVersion": 1,
+  "capability": "text",
+  "checkedAt": "2026-08-22T00:00:00Z",
+  "verificationRule": "Only records with status=verified and separate code/weights license evidence may be registered or downloaded into a formal model directory.",
+  "officialSearches": [
+    {
+      "candidate": "Qwen3.6",
+      "provider": "QwenLM",
+      "source": "https://api.github.com/orgs/QwenLM/repos?per_page=100",
+      "finding": "No official exact Qwen3.6 repository was present; Qwen3.8 is the closest official version observed.",
+      "status": "research_required"
+    },
+    {
+      "candidate": "Kimi K3",
+      "provider": "MoonshotAI",
+      "source": "https://github.com/MoonshotAI/Kimi-K3",
+      "finding": "Official repository exists; repository metadata reports license=Other, so weights/code commercial use is not inferred.",
+      "status": "license_review_required"
+    },
+    {
+      "candidate": "GLM-5.2",
+      "provider": "ZhipuAI/THUDM",
+      "source": "https://api.github.com/orgs/THUDM/repos?per_page=100",
+      "finding": "No official exact GLM-5.2 repository was present in the checked organization listing.",
+      "status": "research_required"
+    }
+  ],
+  "records": [
+    {
+      "id": "qwen3.8-official-repo",
+      "displayName": "Qwen3.8",
+      "requestedAlias": "adjacent_to_qwen3.6",
+      "provider": "QwenLM",
+      "version": "3.8",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/QwenLM/Qwen3.8",
+      "sourceCommit": "2ea10dc725823bf7c3e21ce8557cbe15245132ae",
+      "sourceCommitAt": "2026-08-17T05:17:40Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen3.8"
+    },
+    {
+      "id": "kimi-k3-official-repo",
+      "displayName": "Kimi K3",
+      "requestedAlias": "Kimi K3",
+      "provider": "MoonshotAI",
+      "version": "K3",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/MoonshotAI/Kimi-K3",
+      "sourceCommit": "3cb39dfd32e51c3328e2e4b4af21341247d06c43",
+      "sourceCommitAt": "2026-08-06T10:17:13Z",
+      "repositoryLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/MoonshotAI/Kimi-K3"
+    },
+    {
+      "id": "qwen3.6-unverified",
+      "displayName": "Qwen3.6",
+      "requestedAlias": "Qwen3.6",
+      "provider": "QwenLM",
+      "version": null,
+      "status": "research_required",
+      "codeSource": null,
+      "sourceCommit": null,
+      "repositoryLicense": null,
+      "weightsLicense": null,
+      "commercialUse": "blocked_until_official_source",
+      "evidence": "https://api.github.com/orgs/QwenLM/repos?per_page=100"
+    },
+    {
+      "id": "glm-5.2-unverified",
+      "displayName": "GLM-5.2",
+      "requestedAlias": "GLM-5.2",
+      "provider": "ZhipuAI/THUDM",
+      "version": null,
+      "status": "research_required",
+      "codeSource": null,
+      "sourceCommit": null,
+      "repositoryLicense": null,
+      "weightsLicense": null,
+      "commercialUse": "blocked_until_official_source",
+      "evidence": "https://api.github.com/orgs/THUDM/repos?per_page=100"
+    }
+  ]
+}

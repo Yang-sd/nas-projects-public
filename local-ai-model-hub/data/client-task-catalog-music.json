@@ -1,0 +1,71 @@
+{
+  "catalogVersion": 1,
+  "client": "music-studio",
+  "language": "zh-CN",
+  "tasks": [
+    {
+      "id": "music.lyrics_to_song",
+      "name": "歌词成歌",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "music",
+      "execution": "async_job",
+      "input": ["lyrics", "style", "instruments", "mood", "tempo", "durationSeconds", "language", "vocals"],
+      "output": ["audioArtifact", "waveformArtifact", "durationSeconds", "sampleRate", "loudness", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "promptVersion", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_application_policy",
+      "policy": ["copyrightedLyricsReview", "voiceImitationReview", "livingArtistImitationBlockedByDefault"]
+    },
+    {
+      "id": "music.instrumental",
+      "name": "纯音乐",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "music",
+      "execution": "async_job",
+      "input": ["style", "instruments", "mood", "tempo", "durationSeconds", "structure", "seed"],
+      "output": ["audioArtifact", "waveformArtifact", "durationSeconds", "sampleRate", "loudness", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_application_policy"
+    },
+    {
+      "id": "music.continue",
+      "name": "音频续写",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "music",
+      "execution": "async_job",
+      "input": ["referenceAudio", "continuationSeconds", "preserveTempo", "preserveKey", "seed"],
+      "output": ["audioArtifact", "sourceHash", "durationSeconds", "sampleRate", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "sourceHash", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "local_only_by_default",
+      "limits": ["maxInputSeconds", "supportedMimeTypes", "maxChannels"]
+    },
+    {
+      "id": "music.variant",
+      "name": "音乐变体",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "music",
+      "execution": "async_job",
+      "input": ["sourceAudio", "variationStrength", "style", "preserveMelody", "seed"],
+      "output": ["audioArtifact", "sourceHash", "durationSeconds", "sampleRate", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "sourceHash", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "local_only_by_default",
+      "limits": ["maxInputSeconds", "supportedMimeTypes", "maxFileBytes"]
+    },
+    {
+      "id": "music.export",
+      "name": "音频格式导出",
+      "serviceOwner": "music-studio",
+      "capability": null,
+      "execution": "local_sync",
+      "input": ["audioArtifact", "format", "sampleRate", "loudnessTarget", "metadata"],
+      "output": ["artifactId", "downloadUrl", "mimeType", "byteLength", "sha256", "encodingMetadata"],
+      "provenance": ["sourceArtifactId", "sourceHash", "createdAt"],
+      "retry": "safe_repeat",
+      "privacy": "local_only",
+      "limits": ["supportedFormats", "maxDurationSeconds"]
+    }
+  ]
+}

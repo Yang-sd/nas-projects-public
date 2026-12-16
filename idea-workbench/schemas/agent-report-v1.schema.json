@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ideas.example.com/schemas/agent-report-v1.schema.json",
+  "title": "Ideas 2.0 Agent Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "featureId", "briefId", "briefVersion", "contextHash", "commit", "files", "components", "skills", "tests", "visualReview", "knownIssues", "memoryCandidates", "nextActions"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "featureId": {"type": "string", "format": "uuid"},
+    "briefId": {"type": "string", "format": "uuid"},
+    "briefVersion": {"type": "integer", "minimum": 1},
+    "contextHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "minLength": 1},
+    "files": {"$ref": "#/$defs/nonEmptyStrings"},
+    "components": {"$ref": "#/$defs/versionedResources"},
+    "skills": {"$ref": "#/$defs/versionedResources"},
+    "tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lint", "typecheck", "build", "unit", "contract", "e2e", "migration", "regression"],
+      "properties": {
+        "lint": {"type": "boolean"},
+        "typecheck": {"type": "boolean"},
+        "build": {"type": "boolean"},
+        "unit": {"type": "boolean"},
+        "contract": {"type": "boolean"},
+        "e2e": {"type": "boolean"},
+        "migration": {"type": "boolean"},
+        "regression": {"type": "boolean"}
+      }
+    },
+    "visualReview": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewId", "status"],
+          "properties": {
+            "reviewId": {"type": "string", "minLength": 1},
+            "status": {"enum": ["passed", "blocked"]}
+          }
+        }
+      ]
+    },
+    "knownIssues": {"$ref": "#/$defs/nonEmptyStrings"},
+    "memoryCandidates": {"$ref": "#/$defs/nonEmptyStrings"},
+    "nextActions": {"$ref": "#/$defs/nonEmptyStrings"}
+  },
+  "$defs": {
+    "nonEmptyStrings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "versionedResources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "versionId"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "versionId": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

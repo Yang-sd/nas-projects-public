@@ -1,0 +1,4 @@
+/* The migration deliberately reuses the production token and component CSS.
+ * This keeps the first Vue slice visually compatible while templates move to
+ * components. The legacy page remains untouched and can be rolled back. */
+@import '../../web/assets/styles-20260905-0030.css';

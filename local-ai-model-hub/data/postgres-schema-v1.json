@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "tables": ["applications", "model_versions", "jobs", "job_events", "artifacts"],
+  "requiredIndexes": ["jobs_queue_idx", "jobs_app_status_idx", "job_events_job_at_idx", "artifacts_owner_state_idx"],
+  "stateChecks": {"jobs": ["queued", "loading", "running", "saving", "completed", "failed", "cancelled", "dead_letter"], "artifacts": ["temporary", "result", "archived", "quarantined", "expired", "deleted"]},
+  "deleteRule": "revoke grants -> delete bytes -> mark metadata deleted -> retain minimum tombstone",
+  "status": "draft; migration review required"
+}

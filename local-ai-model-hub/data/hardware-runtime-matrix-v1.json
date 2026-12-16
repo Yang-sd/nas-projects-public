@@ -1,0 +1,40 @@
+{
+  "matrixVersion": 1,
+  "asOf": "2026-08-22",
+  "profiles": {
+    "vram_24gb": {
+      "memoryGiB": 24,
+      "target": "single consumer GPU",
+      "text": {"quantization": "4-8bit required", "maxContext": "benchmark_required", "concurrency": 1},
+      "image": {"resolution": "<=1024 benchmark_required", "offload": "likely_required", "batch": 1},
+      "music": {"durationSeconds": "short benchmark_required", "offload": "likely_required", "concurrency": 1},
+      "status": "design_only"
+    },
+    "vram_32gb": {
+      "memoryGiB": 32,
+      "target": "workstation GPU or large unified-memory slice",
+      "text": {"quantization": "4-8bit", "maxContext": "benchmark_required", "concurrency": 1},
+      "image": {"resolution": "1024 benchmark_required", "offload": "optional", "batch": 1},
+      "music": {"durationSeconds": "benchmark_required", "offload": "optional", "concurrency": 1},
+      "status": "design_only"
+    },
+    "vram_48gb": {
+      "memoryGiB": 48,
+      "target": "professional GPU",
+      "text": {"quantization": "4-16bit", "maxContext": "benchmark_required", "concurrency": 1},
+      "image": {"resolution": "2K benchmark_required", "offload": "optional", "batch": 1},
+      "music": {"durationSeconds": "benchmark_required", "offload": "optional", "concurrency": 1},
+      "status": "design_only"
+    },
+    "vram_96gb": {
+      "memoryGiB": 96,
+      "target": "high-memory accelerator",
+      "text": {"quantization": "8-16bit", "maxContext": "benchmark_required", "concurrency": "benchmark_required"},
+      "image": {"resolution": "2K+ benchmark_required", "offload": "optional", "batch": "benchmark_required"},
+      "music": {"durationSeconds": "benchmark_required", "offload": "optional", "concurrency": "benchmark_required"},
+      "status": "design_only"
+    }
+  },
+  "requiredEvidence": ["peakMemoryGiB", "loadSeconds", "tokensPerSecondOrRealtimeFactor", "qualityScore", "failureRate", "temperature", "diskFootprint"],
+  "safety": "Do not schedule a profile until measured peak memory leaves an operator-defined headroom margin."
+}

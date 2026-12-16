@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec /usr/bin/lpstat -h 127.0.0.1:8631 -t

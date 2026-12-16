@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "public-domain-v1",
+  "cases": [
+    {
+      "id": "obama-target-biden-identity",
+      "mediaType": "image",
+      "source": {
+        "path": "storage/data/uploads/source/6ca8c437-c0f9-4332-b649-4f4d57406142.jpg",
+        "sha256": "744dd848fbb0584229169e01c4944664957c62495fb9e8af514a088ebca43e19",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+        "license": "Public domain"
+      },
+      "face": {
+        "path": "storage/data/uploads/faces/7366bf30-3f4d-46af-ad58-047beca099a9.jpg",
+        "sha256": "604f57d6387120b1230d189ee8d4f9fd2e6ad4abd9c5a26ac4763bd604ac2bba",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joe_Biden_presidential_portrait.jpg",
+        "license": "Public domain"
+      },
+      "expectedFaces": 1,
+      "difficultyTags": ["frontal", "lighting_difference", "skin_tone_difference"],
+      "hardFailures": [
+        "wrong_target_face",
+        "rectangular_or_elliptical_boundary",
+        "background_contamination",
+        "displaced_eyes_nose_or_mouth"
+      ]
+    }
+  ]
+}

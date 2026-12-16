@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "AI News API", "version": "0.3.0"},
+  "servers": [{"url": "https://news.example.com"}],
+  "components": {
+    "securitySchemes": {"adminToken": {"type": "http", "scheme": "bearer"}, "userSession": {"type": "apiKey", "in": "header", "name": "Authorization"}},
+    "parameters": {
+      "articleId": {"name": "articleId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "eventId": {"name": "eventId", "in": "path", "required": true, "schema": {"type": "string"}},
+      "cursor": {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+      "limit": {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 30}}
+    }
+  },
+  "paths": {
+    "/healthz": {"get": {"operationId": "health", "responses": {"200": {"description": "Healthy"}}}},
+    "/api/status": {"get": {"operationId": "status", "responses": {"200": {"description": "Collection and rollout status"}}}},
+    "/api/account/register": {"post": {"operationId": "registerAccount", "responses": {"201": {"description": "Minimal account created"}, "422": {"description": "Invalid or duplicate account"}}}},
+    "/api/account/login": {"post": {"operationId": "loginAccount", "responses": {"200": {"description": "Session and CSRF tokens"}, "422": {"description": "Invalid credentials"}}}},
+    "/api/me": {"get": {"operationId": "getProfile", "security": [{"userSession": []}], "responses": {"200": {"description": "Privacy-safe profile"}, "401": {"description": "Invalid session"}}}, "delete": {"operationId": "eraseAccount", "security": [{"userSession": []}], "responses": {"200": {"description": "Account and user-owned data erased"}}}},
+    "/api/me/export": {"get": {"operationId": "exportUserData", "security": [{"userSession": []}], "responses": {"200": {"description": "Profile, bookmarks, history, follows, subscriptions, feedback, and notifications"}}}},
+    "/api/me/privacy": {"post": {"operationId": "updatePrivacy", "security": [{"userSession": []}], "responses": {"200": {"description": "Privacy and notification settings saved"}}}},
+    "/api/me/subscriptions": {"post": {"operationId": "createSubscription", "security": [{"userSession": []}], "responses": {"201": {"description": "Country, topic, entity, or source subscription created"}}}},
+    "/api/me/feedback": {"post": {"operationId": "createAnalysisFeedback", "security": [{"userSession": []}], "responses": {"201": {"description": "Analysis, citation, or outdated-content feedback created"}}}},
+    "/api/copyright/complaints": {"post": {"operationId": "createCopyrightComplaint", "responses": {"201": {"description": "Rights complaint registered; response excludes complainant contact data"}, "422": {"description": "Invalid complaint"}, "429": {"description": "Rate limited"}}}},
+    "/api/articles": {"get": {"operationId": "listArticles", "parameters": [{"$ref": "#/components/parameters/cursor"}, {"$ref": "#/components/parameters/limit"}, {"name": "q", "in": "query", "schema": {"type": "string", "maxLength": 200}}, {"name": "source", "in": "query", "schema": {"type": "string"}}, {"name": "country", "in": "query", "schema": {"type": "string"}}, {"name": "region", "in": "query", "schema": {"type": "string", "enum": ["africa", "americas", "asia", "europe", "middle-east", "oceania"]}}, {"name": "language", "in": "query", "schema": {"type": "string"}}, {"name": "sourceKind", "in": "query", "schema": {"type": "string"}}, {"name": "category", "in": "query", "schema": {"type": "string"}}, {"name": "aiStatus", "in": "query", "schema": {"type": "string"}}, {"name": "from", "in": "query", "schema": {"type": "string", "format": "date-time"}}, {"name": "to", "in": "query", "schema": {"type": "string", "format": "date-time"}}, {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["newest", "oldest"]}}], "responses": {"200": {"description": "Policy-filtered, cursor-paginated articles"}, "304": {"description": "Not modified"}, "422": {"description": "Invalid query"}}}},
+    "/api/articles/{articleId}": {"get": {"operationId": "getArticle", "parameters": [{"$ref": "#/components/parameters/articleId"}], "responses": {"200": {"description": "Article with citations"}, "304": {"description": "Not modified"}, "404": {"description": "Not found"}}}},
+    "/api/analyses/{articleId}": {"get": {"operationId": "getAnalysis", "parameters": [{"$ref": "#/components/parameters/articleId"}], "responses": {"200": {"description": "AI analysis and citations"}, "404": {"description": "Not found"}}}},
+    "/api/events": {"get": {"operationId": "listEvents", "parameters": [{"$ref": "#/components/parameters/limit"}], "responses": {"200": {"description": "Event clusters"}}}},
+    "/api/events/{eventId}": {"get": {"operationId": "getEvent", "parameters": [{"$ref": "#/components/parameters/eventId"}], "responses": {"200": {"description": "Event cluster and member articles"}, "404": {"description": "Not found"}}}},
+    "/api/events/{eventId}/analyze": {"post": {"operationId": "analyzeEvent", "parameters": [{"$ref": "#/components/parameters/eventId"}], "responses": {"202": {"description": "Versioned event analysis accepted"}, "200": {"description": "Cached analysis returned"}, "422": {"description": "Evidence, quota, or budget gate rejected the request"}}}},
+    "/api/events/{eventId}/analyses": {"get": {"operationId": "listEventAnalyses", "parameters": [{"$ref": "#/components/parameters/eventId"}], "responses": {"200": {"description": "Analysis version history"}}}},
+    "/api/event-analyses/{analysisId}": {"get": {"operationId": "getEventAnalysis", "parameters": [{"name": "analysisId", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Analysis result and progress events"}, "404": {"description": "Not found"}}}},
+    "/api/sources": {"get": {"operationId": "listSources", "responses": {"200": {"description": "Observed source catalog"}}}},
+    "/api/countries": {"get": {"operationId": "listCountries", "responses": {"200": {"description": "Observed country catalog"}}}},
+    "/api/categories": {"get": {"operationId": "listCategories", "responses": {"200": {"description": "Observed category and language catalogs"}}}},
+    "/api/articles/analyze": {"post": {"operationId": "analyzeArticle", "responses": {"202": {"description": "Analysis accepted"}, "409": {"description": "Already active or complete"}, "422": {"description": "Invalid request"}}}},
+    "/api/research": {"get": {"operationId": "listResearch", "responses": {"200": {"description": "Research jobs"}}}, "post": {"operationId": "createResearch", "responses": {"202": {"description": "Research accepted"}, "422": {"description": "Invalid request"}}}},
+    "/api/evaluation": {"get": {"operationId": "evaluation", "responses": {"200": {"description": "Measured acceptance evidence"}}}},
+    "/api/admin/dashboard": {"get": {"operationId": "adminDashboard", "security": [{"adminToken": []}], "responses": {"200": {"description": "Queue, cost, model, storage, source, and run metrics"}, "401": {"description": "Unauthorized"}}}},
+    "/api/admin/sources": {"get": {"operationId": "adminSources", "security": [{"adminToken": []}], "responses": {"200": {"description": "Source policies and health"}}}, "post": {"operationId": "saveSource", "security": [{"adminToken": []}], "responses": {"200": {"description": "Source saved"}, "422": {"description": "Validation or confirmation failed"}}}},
+    "/api/admin/jobs": {"get": {"operationId": "adminJobs", "security": [{"adminToken": []}], "responses": {"200": {"description": "Collection runs and failed work"}}}},
+    "/api/admin/audit": {"get": {"operationId": "adminAudit", "security": [{"adminToken": []}], "responses": {"200": {"description": "Administrator audit records"}}}},
+    "/api/admin/complaints": {"get": {"operationId": "adminCopyrightComplaints", "security": [{"adminToken": []}], "responses": {"200": {"description": "Rights complaint queue"}}}},
+    "/api/admin/complaints/{complaintId}/review": {"post": {"operationId": "reviewCopyrightComplaint", "security": [{"adminToken": []}], "parameters": [{"name": "complaintId", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Complaint reviewed"}, "422": {"description": "Invalid state or missing confirmation"}}}},
+    "/api/admin/articles/{articleId}/remove": {"post": {"operationId": "removeArticle", "security": [{"adminToken": []}], "parameters": [{"$ref": "#/components/parameters/articleId"}], "responses": {"200": {"description": "Article removed and derived caches purged"}, "404": {"description": "Article not found"}, "422": {"description": "Removal confirmation or reason missing"}}}},
+    "/api/admin/security-events": {"get": {"operationId": "adminSecurityEvents", "security": [{"adminToken": []}], "responses": {"200": {"description": "Anonymized abnormal-access events"}}}},
+    "/api/admin/slo": {"get": {"operationId": "adminSlo", "security": [{"adminToken": []}], "responses": {"200": {"description": "Measured collection, search, and analysis SLO report"}}}}
+  }
+}

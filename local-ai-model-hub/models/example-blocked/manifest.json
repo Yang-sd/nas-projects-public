@@ -1,0 +1,11 @@
+{
+  "modelId": "example-blocked",
+  "providerId": "unverified-provider",
+  "version": "0.0.0",
+  "capabilities": ["text"],
+  "runtimeId": "unconfigured",
+  "status": "blocked",
+  "weightsSha256": null,
+  "files": [],
+  "licenseReviewId": "license-review-required"
+}

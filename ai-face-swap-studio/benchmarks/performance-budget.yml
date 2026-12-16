@@ -1,0 +1,89 @@
+schemaVersion: 1
+updatedAt: 2026-08-09
+measurementRules:
+  minimumWarmups: 1
+  minimumMeasuredRuns: 5
+  separateRunClasses:
+    - cold
+    - warm
+    - cache-hit
+  requiredMetrics:
+    - totalMs.p50
+    - totalMs.p95
+    - stageMs.p50
+    - stageMs.p95
+    - peakRssBytes
+    - outputBytes
+    - failureRate
+  qualityRule: Performance gains cannot bypass the fixed quality gate.
+
+targets:
+  m1MaxImage2kWarm:
+    pass:
+      p95MsMax: 5000
+      peakRssBytesMax: 4294967296
+      failureRateMax: 0.02
+    warning:
+      p95MsMax: 8000
+      peakRssBytesMax: 5368709120
+    reject:
+      p95MsAbove: 12000
+      peakRssBytesAbove: 6442450944
+  m1MaxImage4kWarm:
+    pass:
+      p95MsMax: 12000
+      peakRssBytesMax: 4294967296
+    warning:
+      p95MsMax: 18000
+    reject:
+      p95MsAbove: 24000
+  m1MaxColdStart:
+    pass:
+      p95MsMax: 20000
+    reject:
+      p95MsAbove: 30000
+  nasImage2kWarm:
+    pass:
+      p95MsMax: 20000
+      cpuPercentMax: 75
+      concurrencyMax: 1
+    warning:
+      p95MsMax: 30000
+      cpuPercentMax: 90
+    reject:
+      p95MsAbove: 30000
+      sustainedCpuPercentAbove: 90
+  video720pSingleFace:
+    pass:
+      framesPerSecondMin: 2
+    warning:
+      framesPerSecondMin: 1
+    reject:
+      framesPerSecondBelow: 1
+
+productBehavior:
+  pass: Enable the engine for the measured device and workload.
+  warning: Keep opt-in, show a longer estimate, and limit concurrency to one.
+  reject: Keep inference disabled on that device and route work to a capable worker.
+
+currentBaselines:
+  device: Apple M1 Max
+  datasetCase: obama-target-biden-identity
+  inputClass: single-face 1640x2048 PNG
+  runClass: warm
+  preview-v3:
+    report: storage/data/benchmarks/v2-preview.json
+    p50Ms: 587.856
+    p95Ms: 592.991
+    peakRssBytes: 387497984
+    successRate: 1.0
+  landmark-preview-v1:
+    report: storage/data/benchmarks/v2-landmark.json
+    p50Ms: 688.544
+    p95Ms: 689.525
+    peakRssBytes: 710197248
+    successRate: 1.0
+
+deploymentDecision:
+  mac: Preferred image inference device; high-quality remains license-blocked.
+  nas: Data and API only until the NAS benchmark passes latency, CPU, and stability gates.

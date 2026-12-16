@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "sourceLanguage": { "type": "string" },
+    "translatedTitle": { "type": "string" },
+    "translatedText": { "type": "string" }
+  },
+  "required": [
+    "sourceLanguage",
+    "translatedTitle",
+    "translatedText"
+  ],
+  "additionalProperties": false
+}

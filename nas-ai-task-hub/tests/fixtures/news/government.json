@@ -1,0 +1,8 @@
+{
+  "results": [
+    {"title": "New Zealand government fixture", "url": "https://8.8.8.8/nz", "published_at": "2026-08-16T08:00:00+12:00"},
+    {"title": "Singapore government fixture", "url": "https://8.8.8.8/sg", "published_at": "2026-08-16T09:00:00+08:00"},
+    {"title": "تحديث حكومي من الإمارات", "url": "https://8.8.8.8/ae", "published_at": "2026-08-16T10:00:00+04:00"},
+    {"title": "Eesti valitsuse teade", "url": "https://8.8.8.8/ee", "published_at": "2026-08-16T11:00:00+03:00"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "Application": {"required": ["applicationId", "displayName", "owner", "status", "policyId"], "status": ["active", "suspended", "revoked"]},
+    "ApiKey": {"required": ["keyId", "applicationId", "hash", "prefix", "createdAt", "status", "expiresAt", "lastUsedAt"], "status": ["active", "rotated", "revoked"], "secretRule": "store only a slow hash; show plaintext once at creation"},
+    "Quota": {"required": ["quotaId", "applicationId", "maxConcurrentJobs", "maxDailyJobs", "maxInputBytes", "maxOutputBytes"], "counterScope": "application + UTC day"},
+    "Policy": {"required": ["policyId", "capabilityAllowList", "modelAllowList", "modeAllowList", "privacy", "retention"]},
+    "Permission": {"required": ["permissionId", "subject", "resource", "actions"], "actions": ["read", "dispatch", "cancel", "download", "admin"]}
+  },
+  "rules": [
+    "An API key belongs to one Application and never grants capabilities outside its Policy.",
+    "Rotation creates a new key and revokes or schedules expiry of the old key; plaintext is never recoverable.",
+    "Quota denial is recorded with applicationId, keyId, limit, observed and decision.",
+    "Permission checks happen before model selection and before every Artifact download.",
+    "Suspended or revoked Applications cannot dispatch, claim or download."
+  ],
+  "status": "contract"
+}

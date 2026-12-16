@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "name": "public-domain-portrait-seeds-v1",
+  "source": "Wikimedia Commons API",
+  "requiredLicense": "Public domain",
+  "downloadWidth": 1600,
+  "portraits": [
+    {
+      "id": "barack-obama",
+      "name": "Barack Obama",
+      "commonsTitle": "File:President Barack Obama.jpg",
+      "agency": "The White House"
+    },
+    {
+      "id": "joe-biden",
+      "name": "Joe Biden",
+      "commonsTitle": "File:Joe Biden presidential portrait.jpg",
+      "agency": "The White House"
+    },
+    {
+      "id": "donald-trump",
+      "name": "Donald Trump",
+      "commonsTitle": "File:Donald Trump official portrait.jpg",
+      "agency": "The White House"
+    },
+    {
+      "id": "kamala-harris",
+      "name": "Kamala Harris",
+      "commonsTitle": "File:Kamala Harris Vice Presidential Portrait (cropped).jpg",
+      "agency": "The White House"
+    },
+    {
+      "id": "hillary-clinton",
+      "name": "Hillary Clinton",
+      "commonsTitle": "File:Hillary Clinton official Secretary of State portrait crop.jpg",
+      "agency": "U.S. Department of State"
+    },
+    {
+      "id": "condoleezza-rice",
+      "name": "Condoleezza Rice",
+      "commonsTitle": "File:Condoleezza Rice.jpg",
+      "agency": "U.S. Department of State"
+    },
+    {
+      "id": "janet-yellen",
+      "name": "Janet Yellen",
+      "commonsTitle": "File:Secretary Janet Yellen portrait.jpg",
+      "agency": "U.S. Department of the Treasury"
+    },
+    {
+      "id": "antony-blinken",
+      "name": "Antony Blinken",
+      "commonsTitle": "File:Antony Blinken.jpg",
+      "agency": "U.S. Department of State"
+    },
+    {
+      "id": "lloyd-austin",
+      "name": "Lloyd Austin",
+      "commonsTitle": "File:Secretary of Defense Lloyd Austin, official portrait, 2023.jpg",
+      "agency": "U.S. Department of Defense"
+    },
+    {
+      "id": "merrick-garland",
+      "name": "Merrick Garland",
+      "commonsTitle": "File:Attorney General Merrick Garland.jpg",
+      "agency": "U.S. Department of Justice"
+    }
+  ]
+}

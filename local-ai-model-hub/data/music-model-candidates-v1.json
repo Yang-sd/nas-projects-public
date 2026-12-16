@@ -1,0 +1,53 @@
+{
+  "catalogVersion": 1,
+  "capability": "music",
+  "checkedAt": "2026-08-22T00:00:00Z",
+  "verificationRule": "Repository license is recorded separately from model-weight, training-data and commercial-use evidence.",
+  "records": [
+    {
+      "id": "ace-step-1-5-official-repo",
+      "displayName": "ACE-Step 1.5",
+      "provider": "ace-step",
+      "version": "1.5",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/ace-step/ACE-Step-1.5",
+      "sourceCommit": "14c0211d5a0653b0f63e27686f4c3f151b4d8629",
+      "sourceCommitAt": "2026-08-16T04:32:26Z",
+      "repositoryLicense": "MIT",
+      "weightsLicense": "unknown",
+      "trainingDataRights": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/ace-step/ACE-Step-1.5"
+    },
+    {
+      "id": "yue-official-repo",
+      "displayName": "YuE",
+      "provider": "multimodal-art-projection",
+      "version": "repository main as of 2025-06-04",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/multimodal-art-projection/YuE",
+      "sourceCommit": "9f1394bae1d8d218fea750c1413c2d9d731c7310",
+      "sourceCommitAt": "2025-06-04T13:08:47Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "trainingDataRights": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/multimodal-art-projection/YuE"
+    },
+    {
+      "id": "heartmula-official-repo",
+      "displayName": "HeartMuLa",
+      "provider": "HeartMuLa",
+      "version": "repository main as of 2026-04-10",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/HeartMuLa/heartlib",
+      "sourceCommit": "3783bdb8441f2c298b1e64c8651173aac200361c",
+      "sourceCommitAt": "2026-04-10T03:52:08Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "trainingDataRights": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/HeartMuLa/heartlib"
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NAS AI Task Hub API",
+    "version": "1.0.0",
+    "description": "Authenticated direct model routing, asynchronous Codex/Ollama jobs, and scoped application sessions."
+  },
+  "servers": [
+    {"url": "http://nas-ai-task-gateway:8080", "description": "NAS container network"},
+    {"url": "http://127.0.0.1:8190", "description": "NAS host administration"}
+  ],
+  "security": [{"bearerAuth": []}, {"apiKeyAuth": []}],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "security": [],
+        "summary": "Process liveness",
+        "responses": {"200": {"description": "Alive"}}
+      }
+    },
+    "/readyz": {
+      "get": {
+        "security": [],
+        "summary": "Dependency readiness",
+        "responses": {"200": {"description": "Ready"}, "503": {"description": "Not ready"}}
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "Runtime, queue, usage, storage, and permission status",
+        "responses": {"200": {"description": "Status", "content": {"application/json": {"schema": {"type": "object"}}}}}
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "summary": "Persistent operational metrics",
+        "responses": {"200": {"description": "Metrics"}}
+      }
+    },
+    "/v1/apps": {
+      "post": {
+        "summary": "Register an application and issue its scoped session key",
+        "description": "Administrator-only. The plaintext application key is returned once and is never stored or shown again.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ApplicationRegistrationRequest"}}}},
+        "responses": {
+          "201": {"description": "Application registered", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ApplicationRegistrationResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "409": {"$ref": "#/components/responses/Error"},
+          "422": {"$ref": "#/components/responses/Error"}
+        }
+      },
+      "get": {
+        "summary": "List registered applications",
+        "description": "Administrator-only. API key material is never included in this response.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}],
+        "responses": {
+          "200": {"description": "Registered applications", "content": {"application/json": {"schema": {"type": "object", "required": ["applications"], "properties": {"applications": {"type": "array", "items": {"$ref": "#/components/schemas/ApplicationRecord"}}}}}}},
+          "401": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/apps/{applicationId}/rotate": {
+      "post": {
+        "summary": "Rotate an application's key",
+        "description": "Administrator-only. The old key stops working immediately; the new plaintext key is returned once.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/ApplicationId"}],
+        "responses": {
+          "200": {"description": "New application key", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ApplicationKeyRotationResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"},
+          "409": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/apps/{applicationId}/revoke": {
+      "post": {
+        "summary": "Revoke an application's key",
+        "description": "Administrator-only and irreversible for this application. Existing application-key requests fail after revocation.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/ApplicationId"}],
+        "responses": {
+          "200": {"description": "Application revoked", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ApplicationRevocationResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"},
+          "409": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "summary": "Create an application-owned AI session",
+        "description": "Requires the application's X-AI-App-Key. The session is isolated to that application and is labeled with its application metadata.",
+        "security": [{"aiAppKey": []}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionCreateRequest"}}}},
+        "responses": {
+          "201": {"description": "Session created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "422": {"$ref": "#/components/responses/Error"}
+        }
+      },
+      "get": {
+        "summary": "List sessions owned by the calling application",
+        "security": [{"aiAppKey": []}],
+        "responses": {
+          "200": {"description": "Application-owned sessions", "content": {"application/json": {"schema": {"type": "object", "required": ["sessions"], "properties": {"sessions": {"type": "array", "items": {"$ref": "#/components/schemas/Session"}}}}}}},
+          "401": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/sessions/{sessionId}": {
+      "get": {
+        "summary": "Read a session and its messages",
+        "description": "The application key must own the session identified by sessionId.",
+        "security": [{"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/SessionId"}],
+        "responses": {
+          "200": {"description": "Session and messages", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/sessions/{sessionId}/messages": {
+      "post": {
+        "summary": "Send a message in an application-owned session",
+        "description": "The request is synchronous. The Hub commits the user and assistant messages after a valid 2xx provider response; provider or malformed-response failures return an error without committing the pending user message.",
+        "security": [{"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/SessionId"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionMessageRequest"}}}},
+        "responses": {
+          "200": {"description": "Assistant response", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SessionMessageResponse"}}}},
+          "401": {"$ref": "#/components/responses/Error"},
+          "404": {"$ref": "#/components/responses/Error"},
+          "422": {"$ref": "#/components/responses/Error"},
+          "502": {"$ref": "#/components/responses/Error"}
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "List models exposed by the configured Provider",
+        "description": "Accepts the Hub service token or an active application key. Application-key calls are attributed to the registered clientId.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}, {"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/ClientId"}],
+        "responses": {"200": {"description": "Provider model list"}, "502": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/responses": {
+      "post": {
+        "summary": "OpenAI-compatible Responses request through a model alias",
+        "description": "Accepts the Hub service token or an active application key.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}, {"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/ClientId"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object"}}}},
+        "responses": {"200": {"description": "Provider response"}, "429": {"$ref": "#/components/responses/Error"}, "502": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "summary": "OpenAI-compatible Chat request through a model alias",
+        "description": "Accepts the Hub service token or an active application key.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}, {"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/ClientId"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object"}}}},
+        "responses": {"200": {"description": "Provider response"}, "429": {"$ref": "#/components/responses/Error"}, "502": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/simple-tasks": {
+      "post": {
+        "summary": "Cached and schema-validated news summary or classification",
+        "description": "Accepts the Hub service token or an active application key.",
+        "security": [{"bearerAuth": []}, {"apiKeyAuth": []}, {"aiAppKey": []}],
+        "parameters": [{"$ref": "#/components/parameters/ClientId"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleTaskRequest"}}}},
+        "responses": {"200": {"description": "Validated result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleTaskResponse"}}}}, "422": {"$ref": "#/components/responses/Error"}, "502": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/jobs": {
+      "post": {
+        "summary": "Submit an asynchronous job",
+        "parameters": [
+          {"$ref": "#/components/parameters/ClientId"},
+          {"name": "Idempotency-Key", "in": "header", "schema": {"type": "string", "maxLength": 200}},
+          {"name": "X-Agent-Token", "in": "header", "description": "Required only for agent_task", "schema": {"type": "string"}}
+        ],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/JobRequest"}}}},
+        "responses": {"202": {"description": "Created"}, "403": {"$ref": "#/components/responses/Error"}, "422": {"$ref": "#/components/responses/Error"}, "503": {"$ref": "#/components/responses/Error"}, "507": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/jobs/{jobId}": {
+      "get": {
+        "summary": "Get job state",
+        "parameters": [{"$ref": "#/components/parameters/JobId"}],
+        "responses": {"200": {"description": "Job"}, "404": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/jobs/{jobId}/result": {
+      "get": {
+        "summary": "Get terminal result and events",
+        "parameters": [{"$ref": "#/components/parameters/JobId"}],
+        "responses": {"200": {"description": "Result"}, "409": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/jobs/{jobId}/cancel": {
+      "post": {
+        "summary": "Request cancellation",
+        "parameters": [{"$ref": "#/components/parameters/JobId"}],
+        "responses": {"202": {"description": "Cancellation accepted"}}
+      }
+    },
+    "/v1/jobs/{jobId}/artifacts": {
+      "get": {
+        "summary": "List authenticated job artifacts",
+        "parameters": [{"$ref": "#/components/parameters/JobId"}],
+        "responses": {"200": {"description": "Artifact metadata"}}
+      }
+    },
+    "/v1/jobs/{jobId}/artifacts/{artifactId}": {
+      "get": {
+        "summary": "Download an authenticated artifact",
+        "parameters": [
+          {"$ref": "#/components/parameters/JobId"},
+          {"name": "artifactId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+        ],
+        "responses": {"200": {"description": "Artifact bytes"}, "404": {"$ref": "#/components/responses/Error"}}
+      }
+    },
+    "/v1/maintenance/cleanup": {
+      "post": {
+        "summary": "Delete expired cache and artifact records/files",
+        "responses": {"200": {"description": "Cleanup counts"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer"},
+      "apiKeyAuth": {"type": "apiKey", "in": "header", "name": "X-API-Key"},
+      "aiAppKey": {"type": "apiKey", "in": "header", "name": "X-AI-App-Key", "description": "Scoped application key returned once by POST /v1/apps. It is accepted by direct model, simple-task, and session routes, but not jobs or administration routes. Compatibility parsing also accepts the same aih_ key as Bearer or X-API-Key."}
+    },
+    "parameters": {
+      "ClientId": {"name": "X-Client-ID", "in": "header", "schema": {"type": "string", "default": "default", "maxLength": 64}},
+      "JobId": {"name": "jobId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}},
+      "SessionId": {"name": "sessionId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}},
+      "ApplicationId": {"name": "applicationId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}
+    },
+    "responses": {
+      "Error": {
+        "description": "Structured error",
+        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+      }
+    },
+    "schemas": {
+      "ApplicationRegistrationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "purpose"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 120, "description": "Human-readable application name."},
+          "purpose": {"type": "string", "minLength": 1, "maxLength": 500, "description": "What the application uses the Hub for."},
+          "clientId": {"type": "string", "pattern": "^[A-Za-z0-9._:-]{3,64}$", "description": "Stable caller identifier. Generated when omitted."},
+          "allowedModels": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Model aliases this application may select. Defaults to the configured aliases."}
+        }
+      },
+      "Application": {
+        "type": "object",
+        "required": ["id", "clientId", "name", "purpose", "allowedModels", "createdAt"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "clientId": {"type": "string"},
+          "name": {"type": "string"},
+          "purpose": {"type": "string"},
+          "allowedModels": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["active", "revoked"]},
+          "apiKeyHint": {"type": "string", "description": "Non-secret suffix hint only."},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "lastUsedAt": {"type": ["string", "null"], "format": "date-time"}
+        }
+      },
+      "ApplicationRecord": {
+        "type": "object",
+        "required": ["id", "client_id", "name", "purpose", "api_key_hint", "allowed_models", "status", "created_at", "updated_at"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "client_id": {"type": "string"},
+          "name": {"type": "string"},
+          "purpose": {"type": "string"},
+          "api_key_hint": {"type": "string", "description": "Non-secret suffix hint only."},
+          "allowed_models": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["active", "revoked"]},
+          "created_at": {"type": "string", "format": "date-time"},
+          "updated_at": {"type": "string", "format": "date-time"},
+          "last_used_at": {"type": ["string", "null"]},
+          "revoked_at": {"type": ["string", "null"]}
+        }
+      },
+      "ApplicationRegistrationResponse": {
+        "type": "object",
+        "required": ["application", "apiKey", "warning"],
+        "properties": {
+          "application": {"$ref": "#/components/schemas/Application"},
+          "apiKey": {"type": "string", "pattern": "^aih_", "description": "Plaintext key. Store it immediately; it is not returned again."},
+          "warning": {"type": "string"}
+        }
+      },
+      "ApplicationKeyRotationResponse": {
+        "type": "object",
+        "required": ["applicationId", "apiKey", "apiKeyHint", "warning"],
+        "properties": {
+          "applicationId": {"type": "string", "format": "uuid"},
+          "apiKey": {"type": "string", "pattern": "^aih_", "description": "Plaintext replacement key. Store it immediately; it is not returned again."},
+          "apiKeyHint": {"type": "string"},
+          "warning": {"type": "string"}
+        }
+      },
+      "ApplicationRevocationResponse": {
+        "type": "object",
+        "required": ["applicationId", "status"],
+        "properties": {
+          "applicationId": {"type": "string", "format": "uuid"},
+          "status": {"type": "string", "const": "revoked"}
+        }
+      },
+      "SessionCreateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 160},
+          "provider": {"type": "string", "enum": ["codex"], "default": "codex", "description": "Only codex is available in the current session bridge. claude is reserved for a future provider bridge."},
+          "model": {"type": "string", "default": "news-fast", "description": "Must be in the application's allowedModels list."}
+        }
+      },
+      "SessionMessageRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "content": {"type": "string", "minLength": 1},
+          "model": {"type": "string", "description": "Optional per-message model alias from the application allowlist."}
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": ["id", "name", "provider", "model", "status", "applicationId", "applicationName", "clientId", "createdAt", "updatedAt"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "name": {"type": "string"},
+          "provider": {"type": "string", "enum": ["codex"]},
+          "model": {"type": "string"},
+          "status": {"type": "string", "enum": ["active"]},
+          "applicationId": {"type": "string", "format": "uuid"},
+          "applicationName": {"type": "string"},
+          "clientId": {"type": "string"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "Message": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"type": "string", "enum": ["user", "assistant"]},
+          "content": {"type": "string"},
+          "model": {"type": "string"},
+          "requestId": {"type": "string"},
+          "createdAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "SessionHistoryMessage": {
+        "type": "object",
+        "required": ["id", "session_id", "role", "content", "created_at"],
+        "properties": {
+          "id": {"type": "string", "format": "uuid"},
+          "session_id": {"type": "string", "format": "uuid"},
+          "role": {"type": "string", "enum": ["user", "assistant"]},
+          "content": {"type": "string"},
+          "model_alias": {"type": ["string", "null"]},
+          "request_id": {"type": ["string", "null"]},
+          "created_at": {"type": "string", "format": "date-time"}
+        }
+      },
+      "SessionResponse": {
+        "type": "object",
+        "required": ["session", "messages"],
+        "properties": {
+          "session": {"$ref": "#/components/schemas/Session"},
+          "messages": {"type": "array", "items": {"$ref": "#/components/schemas/SessionHistoryMessage"}},
+          "message": {"$ref": "#/components/schemas/Message"},
+          "upstream": {"type": "object", "description": "Provider response for the send-message operation."}
+        }
+      },
+      "SessionMessageResponse": {
+        "type": "object",
+        "required": ["session", "message", "upstream"],
+        "properties": {
+          "session": {"$ref": "#/components/schemas/Session"},
+          "message": {"$ref": "#/components/schemas/Message"},
+          "upstream": {"type": "object", "description": "Provider response for the send-message operation."}
+        }
+      },
+      "SimpleTaskRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["taskType", "content"],
+        "properties": {
+          "taskType": {"type": "string", "enum": ["news_summary", "news_classification"]},
+          "content": {"type": "string", "minLength": 1},
+          "model": {"type": "string", "default": "news-fast"}
+        }
+      },
+      "SimpleTaskResponse": {
+        "type": "object",
+        "required": ["taskType", "modelAlias", "model", "cached", "durationMs", "usage", "result"],
+        "properties": {
+          "taskType": {"type": "string"},
+          "modelAlias": {"type": "string"},
+          "model": {"type": "string"},
+          "cached": {"type": "boolean"},
+          "durationMs": {"type": "integer", "minimum": 0},
+          "usage": {
+            "type": "object",
+            "required": ["inputTokens", "outputTokens", "totalTokens"],
+            "properties": {
+              "inputTokens": {"type": "integer", "minimum": 0},
+              "outputTokens": {"type": "integer", "minimum": 0},
+              "totalTokens": {"type": "integer", "minimum": 0}
+            }
+          },
+          "result": {"type": "object"}
+        }
+      },
+      "JobRequest": {
+        "type": "object",
+        "required": ["taskType", "prompt"],
+        "properties": {
+          "taskType": {"type": "string", "enum": ["news_analysis", "news_digest", "news_research", "news_translation", "document_summary", "project_report", "script_draft", "weekly_insight", "agent_task"]},
+          "prompt": {"type": "string", "minLength": 1},
+          "inputFiles": {"type": "array", "maxItems": 10, "items": {"type": "string"}},
+          "timeoutSeconds": {"type": "integer", "minimum": 30, "maximum": 7200},
+          "priority": {"type": "integer", "minimum": 0, "maximum": 9},
+          "engine": {"type": "string", "enum": ["default", "local", "cloud"]},
+          "metadata": {"type": "object"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "requestId"],
+            "properties": {
+              "code": {"type": "string"},
+              "message": {"type": "string"},
+              "requestId": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

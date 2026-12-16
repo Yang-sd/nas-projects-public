@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {"countryCode": "US", "language": "en", "format": "rss", "file": "rss.xml", "url": "https://8.8.8.8/us"},
+    {"countryCode": "CA", "language": "fr", "format": "rss", "file": "rss.xml", "url": "https://8.8.8.8/ca"},
+    {"countryCode": "GB", "language": "en", "format": "rss", "file": "rss.xml", "url": "https://8.8.8.8/gb"},
+    {"countryCode": "FR", "language": "fr", "format": "rss", "file": "rss.xml", "url": "https://8.8.8.8/fr"},
+    {"countryCode": "JP", "language": "ja", "format": "atom", "file": "atom.xml", "url": "https://8.8.8.8/jp"},
+    {"countryCode": "KR", "language": "ko", "format": "atom", "file": "atom.xml", "url": "https://8.8.8.8/kr"},
+    {"countryCode": "CN", "language": "zh", "format": "atom", "file": "atom.xml", "url": "https://8.8.8.8/cn"},
+    {"countryCode": "IL", "language": "he", "format": "atom", "file": "atom.xml", "url": "https://8.8.8.8/il"},
+    {"countryCode": "DE", "language": "de", "format": "json_feed", "file": "json-feed.json", "url": "https://8.8.8.8/de"},
+    {"countryCode": "ES", "language": "es", "format": "json_feed", "file": "json-feed.json", "url": "https://8.8.8.8/es"},
+    {"countryCode": "BR", "language": "pt", "format": "json_feed", "file": "json-feed.json", "url": "https://8.8.8.8/br"},
+    {"countryCode": "MX", "language": "es", "format": "json_feed", "file": "json-feed.json", "url": "https://8.8.8.8/mx"},
+    {"countryCode": "IN", "language": "English", "format": "gdelt", "file": "gdelt.json", "url": "https://8.8.8.8/in"},
+    {"countryCode": "AU", "language": "English", "format": "gdelt", "file": "gdelt.json", "url": "https://8.8.8.8/au"},
+    {"countryCode": "ZA", "language": "English", "format": "gdelt", "file": "gdelt.json", "url": "https://8.8.8.8/za"},
+    {"countryCode": "NG", "language": "English", "format": "gdelt", "file": "gdelt.json", "url": "https://8.8.8.8/ng"},
+    {"countryCode": "NZ", "language": "en", "format": "government_json", "file": "government.json", "url": "https://8.8.8.8/nz"},
+    {"countryCode": "SG", "language": "en", "format": "government_json", "file": "government.json", "url": "https://8.8.8.8/sg"},
+    {"countryCode": "AE", "language": "ar", "format": "government_json", "file": "government.json", "url": "https://8.8.8.8/ae"},
+    {"countryCode": "EE", "language": "et", "format": "government_json", "file": "government.json", "url": "https://8.8.8.8/ee"}
+  ]
+}

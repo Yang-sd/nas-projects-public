@@ -1,0 +1,59 @@
+{
+  "catalogVersion": 1,
+  "client": "ai-face-swap-studio",
+  "language": "zh-CN",
+  "tasks": [
+    {
+      "id": "image.text_to_image",
+      "name": "文生图",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "image",
+      "execution": "async_job",
+      "input": ["prompt", "negativePrompt", "width", "height", "steps", "guidance", "seed", "batchSize"],
+      "output": ["artifacts", "previewArtifact", "width", "height", "seed", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "promptVersion", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_application_policy",
+      "limits": ["maxPixels", "maxBatchSize", "promptLength"]
+    },
+    {
+      "id": "image.image_to_image",
+      "name": "图生图",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "image",
+      "execution": "async_job",
+      "input": ["sourceArtifact", "prompt", "denoise", "width", "height", "steps", "seed"],
+      "output": ["artifacts", "previewArtifact", "sourceHash", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "sourceHash", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "local_only_by_default",
+      "limits": ["maxPixels", "maxFileBytes", "supportedMimeTypes"]
+    },
+    {
+      "id": "image.mask_edit",
+      "name": "蒙版编辑",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "image",
+      "execution": "async_job",
+      "input": ["sourceArtifact", "maskArtifact", "prompt", "feather", "width", "height", "seed"],
+      "output": ["artifacts", "previewArtifact", "sourceHash", "maskHash", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "sourceHash", "maskHash", "requestId", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "local_only_by_default",
+      "limits": ["sameDimensions", "maskBinaryOrGrayscale", "maxPixels"]
+    },
+    {
+      "id": "image.batch_generate",
+      "name": "批量生成",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "image",
+      "execution": "async_job",
+      "input": ["items", "sharedDefaults", "batchSize", "concurrency", "failurePolicy"],
+      "output": ["items", "succeeded", "failed", "artifacts", "generationMetadata"],
+      "provenance": ["modelId", "modelVersion", "requestId", "createdAt"],
+      "retry": "per_item_idempotent",
+      "privacy": "inherit_application_policy",
+      "limits": ["maxItems", "maxPixelsPerItem", "maxConcurrentWorkers"]
+    }
+  ]
+}

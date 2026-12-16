@@ -1,0 +1,31 @@
+{
+  "architectureVersion": 1,
+  "components": {
+    "apiGateway": {
+      "owns": ["TLS/origin boundary", "request authentication", "request size/rate limits", "API versioning", "request/response translation"],
+      "mustNotOwn": ["model weights", "provider execution", "business documents"],
+      "trust": "untrusted clients terminate here"
+    },
+    "controlPlane": {
+      "owns": ["model registry", "routing decision", "job state", "leases", "policy", "audit events"],
+      "mustNotOwn": ["long-running inference process", "raw private artifact download without authorization"],
+      "trust": "operator-managed persistent state"
+    },
+    "dataPlane": {
+      "owns": ["artifact bytes", "model cache", "dataset bytes", "backup transfer"],
+      "mustNotOwn": ["routing policy", "API credentials"],
+      "trust": "path-scoped storage with hash verification"
+    },
+    "worker": {
+      "owns": ["provider runtime", "model residency", "resource snapshot", "cooperative cancellation", "result upload"],
+      "mustNotOwn": ["license approval", "global routing", "application permissions"],
+      "trust": "leased, least-privilege execution process"
+    }
+  },
+  "flows": [
+    {"name": "dispatch", "steps": ["apiGateway", "controlPlane", "worker", "dataPlane", "controlPlane", "apiGateway"]},
+    {"name": "workerCrash", "steps": ["worker", "controlPlane", "worker", "controlPlane", "apiGateway"]}
+  ],
+  "networkRule": "Workers never accept public client traffic; Gateway is the only client ingress.",
+  "status": "contract"
+}

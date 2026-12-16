@@ -1,0 +1,19 @@
+{
+  "contractVersion": 1,
+  "keys": {
+    "queue": {"pattern": "hub:queue:{capability}:{priority}", "type": "stream", "retention": "bounded by completed/dead-letter acknowledgement"},
+    "job": {"pattern": "hub:job:{jobId}", "type": "hash", "fields": ["status", "attempt", "modelVersionId", "applicationId", "updatedAt"]},
+    "lease": {"pattern": "hub:lease:{jobId}", "type": "hash", "fields": ["workerId", "tokenHash", "expiresAt", "heartbeatAt"], "ttlSeconds": 60},
+    "cancel": {"pattern": "hub:cancel:{jobId}", "type": "string", "value": "requested", "ttlSeconds": 86400},
+    "idempotency": {"pattern": "hub:idempotency:{applicationId}:{keyHash}", "type": "string", "value": "jobId", "ttlSeconds": 604800},
+    "resultIdempotency": {"pattern": "hub:result-idempotency:{jobId}:{keyHash}", "type": "string", "value": "resultHash", "ttlSeconds": 604800}
+  },
+  "atomicOperations": [
+    "claim uses a compare-and-set lease script and transitions queued -> loading",
+    "heartbeat extends expiry only when workerId and tokenHash match",
+    "reclaim checks expiry, clears lease and applies retry/dead-letter atomically",
+    "result commit stores result key and completed state with SETNX semantics",
+    "cancel sets a signal and state transition is authorized by the control plane"
+  ],
+  "status": "design_only"
+}

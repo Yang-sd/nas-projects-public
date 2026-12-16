@@ -1,0 +1,4 @@
+services:
+  ai-news:
+    environment:
+      PGOPTIONS: "-c search_path=news,public"

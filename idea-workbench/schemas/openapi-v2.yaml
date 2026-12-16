@@ -1,0 +1,250 @@
+openapi: 3.1.0
+info:
+  title: Ideas 2.0 API
+  version: 2.0.0
+  description: Workspace-scoped context, governance, delivery and QA API.
+servers:
+  - url: https://ideas.example.com
+security:
+  - basicAuth: []
+paths:
+  /api/v2/features/{featureId}/context:
+    get:
+      operationId: getFeatureContext
+      parameters: &featureReadParameters
+        - $ref: '#/components/parameters/FeatureId'
+        - $ref: '#/components/parameters/WorkspaceId'
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/context/sources:
+    get:
+      operationId: listContextSources
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/briefs:
+    get:
+      operationId: listBriefs
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+    post:
+      operationId: createBrief
+      parameters: &featureWriteParameters
+        - $ref: '#/components/parameters/FeatureId'
+        - $ref: '#/components/parameters/WorkspaceId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contextHash]
+              properties:
+                contextHash: {type: string, pattern: '^[0-9a-f]{64}$'}
+      responses:
+        '201': {$ref: '#/components/responses/JsonSuccess'}
+        '409': {$ref: '#/components/responses/JsonError'}
+  /api/v2/features/{featureId}/briefs/{briefId}:
+    get:
+      operationId: getBrief
+      parameters:
+        - $ref: '#/components/parameters/FeatureId'
+        - $ref: '#/components/parameters/BriefId'
+        - $ref: '#/components/parameters/WorkspaceId'
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/preflight:
+    get:
+      operationId: getPreflight
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+    post:
+      operationId: runPreflight
+      parameters: *featureWriteParameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [uiImpact, evidence]
+              properties:
+                uiImpact: {enum: [none, low, medium, high]}
+                evidence: {type: object}
+      responses:
+        '201': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/agent-reports:
+    get:
+      operationId: listAgentReports
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+    post:
+      operationId: submitAgentReport
+      parameters: *featureWriteParameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './agent-report-v1.schema.json'}
+      responses:
+        '201': {$ref: '#/components/responses/JsonSuccess'}
+        '409': {$ref: '#/components/responses/JsonError'}
+  /api/v2/features/{featureId}/jobs:
+    post:
+      operationId: enqueueDeliveryJob
+      parameters: *featureWriteParameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [jobType, input]
+              properties:
+                jobType: {enum: [agent, preflight, visual_qa, regression]}
+                input: {type: object}
+      responses:
+        '202': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/jobs/{jobId}:
+    get:
+      operationId: getDeliveryJob
+      parameters:
+        - $ref: '#/components/parameters/FeatureId'
+        - $ref: '#/components/parameters/JobId'
+        - $ref: '#/components/parameters/WorkspaceId'
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/visual-reviews:
+    get:
+      operationId: listVisualReviews
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+    post:
+      operationId: submitVisualReview
+      parameters: *featureWriteParameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './visual-review-v1.schema.json'}
+      responses:
+        '201': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/governance:
+    get:
+      operationId: getFeatureGovernance
+      parameters: *featureReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/features/{featureId}/registry/usage:
+    post:
+      operationId: recordRegistryUsage
+      parameters: *featureWriteParameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        '201': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/workspaces/{workspaceId}/registry/components:
+    get:
+      operationId: searchComponents
+      parameters: &workspaceReadParameters
+        - $ref: '#/components/parameters/WorkspacePathId'
+        - $ref: '#/components/parameters/WorkspaceId'
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/workspaces/{workspaceId}/registry/skills:
+    get:
+      operationId: listAllowedSkills
+      parameters: *workspaceReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/workspaces/{workspaceId}/registry/supply-chain-audit:
+    get:
+      operationId: getSupplyChainAudit
+      parameters: *workspaceReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/workspaces/{workspaceId}/trash:
+    get:
+      operationId: getWorkspaceTrash
+      parameters: *workspaceReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+  /api/v2/workspaces/{workspaceId}/audit:
+    get:
+      operationId: getWorkspaceAudit
+      parameters: *workspaceReadParameters
+      responses:
+        '200': {$ref: '#/components/responses/JsonSuccess'}
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+  parameters:
+    FeatureId:
+      name: featureId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    BriefId:
+      name: briefId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    JobId:
+      name: jobId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    WorkspacePathId:
+      name: workspaceId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    WorkspaceId:
+      name: X-Workspace-Id
+      in: header
+      required: true
+      schema: {type: string, format: uuid}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, pattern: '^[A-Za-z0-9._:-]{8,160}$'}
+  headers:
+    RequestId:
+      description: Correlation ID for this request.
+      schema: {type: string}
+  schemas:
+    Error:
+      type: object
+      required: [error, message, requestId]
+      properties:
+        error: {type: string}
+        message: {type: string}
+        requestId: {type: string}
+  responses:
+    JsonSuccess:
+      description: Successful JSON response.
+      headers:
+        X-Request-Id: {$ref: '#/components/headers/RequestId'}
+      content:
+        application/json:
+          schema: {type: object}
+    JsonError:
+      description: Contract, version or validation failure.
+      headers:
+        X-Request-Id: {$ref: '#/components/headers/RequestId'}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}

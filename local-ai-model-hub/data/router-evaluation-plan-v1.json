@@ -1,0 +1,11 @@
+{
+  "evaluationVersion": 1,
+  "asOf": "2026-08-22",
+  "cases": 100,
+  "distribution": {"text": 25, "image": 20, "music": 20, "speech": 15, "multimodal": 10, "embedding": 10},
+  "modes": ["auto", "quality", "speed", "privacy", "cost"],
+  "metrics": ["eligibleCandidateRecall", "selectedModelAccuracy", "privacyViolationRate", "deviceMismatchRate", "fallbackAccuracy", "explanationCompleteness"],
+  "errorClasses": ["capability_mismatch", "license_gate", "privacy_gate", "device_gate", "no_candidate", "fallback_misrecorded", "explanation_missing"],
+  "results": null,
+  "status": "plan_only"
+}

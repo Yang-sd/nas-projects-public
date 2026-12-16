@@ -1,0 +1,8 @@
+{
+  "articles": [
+    {"title": "India qualification fixture", "url": "https://8.8.8.8/in", "domain": "fixture.in", "seendate": "20260816T080000Z", "language": "English", "sourcecountry": "IN"},
+    {"title": "Australia qualification fixture", "url": "https://8.8.8.8/au", "domain": "fixture.au", "seendate": "20260816T090000Z", "language": "English", "sourcecountry": "AU"},
+    {"title": "South Africa qualification fixture", "url": "https://8.8.8.8/za", "domain": "fixture.za", "seendate": "20260816T100000Z", "language": "English", "sourcecountry": "ZA"},
+    {"title": "Nigeria qualification fixture", "url": "https://8.8.8.8/ng", "domain": "fixture.ng", "seendate": "20260816T110000Z", "language": "English", "sourcecountry": "NG"}
+  ]
+}

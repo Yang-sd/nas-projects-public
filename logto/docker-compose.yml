@@ -1,0 +1,52 @@
+name: unified-auth
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    profiles: [legacy]
+    restart: "no"
+    environment:
+      POSTGRES_USER: logto
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: logto
+    volumes:
+      - logto-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logto -d logto"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - auth-internal
+
+  logto:
+    image: svhd/logto:1.42.0
+    restart: unless-stopped
+    entrypoint: ["sh", "-c", "exec npm start"]
+    environment:
+      DB_URL: postgres://logto:${POSTGRES_PASSWORD}@nas-platform-postgres:5432/logto
+      TRUST_PROXY_HEADER: "1"
+      ENDPOINT: ${LOGTO_ENDPOINT}
+      ADMIN_ENDPOINT: ${LOGTO_ADMIN_ENDPOINT}
+    ports:
+      - "3001:3001"
+      - "3002:3002"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/oidc/.well-known/openid-configuration',{signal:AbortSignal.timeout(3500)}).then(async response=>{if(!response.ok || !(await response.json()).issuer)process.exit(1)}).catch(()=>process.exit(1))"]
+      start_period: 60s
+      interval: 60s
+      timeout: 6s
+      retries: 3
+    networks:
+      - auth-internal
+      - platform-internal
+
+networks:
+  auth-internal:
+    driver: bridge
+  platform-internal:
+    external: true
+    name: nas-platform-internal
+
+volumes:
+  logto-postgres:

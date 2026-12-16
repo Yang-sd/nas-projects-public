@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "Dataset": {"required": ["datasetId", "ownerApp", "version", "sampleCount", "sourceEvidence", "licenseReviewId", "sha256", "status"], "status": ["draft", "validated", "quarantined", "deleted"]},
+    "LoRA": {"required": ["loraId", "baseModelVersionId", "capability", "rank", "version", "weightsSha256", "licenseReviewId", "status"], "status": ["standby", "canary", "active", "quarantined", "deleted"]},
+    "AdapterCompatibility": {"required": ["compatibilityId", "loraId", "baseModelVersionId", "runtimeId", "devices", "precision", "contextLimit", "decision"], "decision": ["allowed", "blocked", "needs_test"]},
+    "TrainingRun": {"required": ["trainingRunId", "datasetVersionId", "baseModelVersionId", "outputLoraId", "parameters", "resourceBudget", "status", "createdAt"], "status": ["queued", "running", "succeeded", "failed", "cancelled"]}
+  },
+  "rules": [
+    "Dataset and LoRA versions are immutable; corrections create new versions.",
+    "A LoRA cannot activate unless base model, dataset and adapter licenses are reviewed.",
+    "AdapterCompatibility must be allowed for the exact runtime/device/precision before routing.",
+    "Deleting a dataset previews affected TrainingRuns and LoRAs and retains audit tombstones.",
+    "Training logs and sample content follow the owning application's privacy policy."
+  ],
+  "status": "contract"
+}

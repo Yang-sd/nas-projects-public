@@ -1,0 +1,18 @@
+schemaVersion: 1
+updatedAt: 2026-08-17
+examples:
+  wrong_target_face:
+    rule: The result changes a different person than the selected target.
+    decision: fail
+  displaced_eyes_nose_or_mouth:
+    rule: A primary facial feature is visibly displaced, duplicated, or geometrically broken.
+    decision: fail
+  rectangular_or_elliptical_boundary:
+    rule: The swapped region has an obvious geometric outline not present in the source.
+    decision: fail
+  foreground_occlusion_failure:
+    rule: Hair, glasses, a hand, or another foreground object is incorrectly moved behind the face.
+    decision: fail
+  broad_background_contamination:
+    rule: Pixels well outside the selected face are materially changed by the swap.
+    decision: fail

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+.DS_Store
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl
+logs/
+run/
+deploy/nas.env

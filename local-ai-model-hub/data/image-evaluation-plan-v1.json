@@ -1,0 +1,15 @@
+{
+  "evaluationVersion": 1,
+  "asOf": "2026-08-22",
+  "modelVersionId": null,
+  "cases": 80,
+  "suites": {
+    "chinese_text": {"cases": 20, "scores": null, "metrics": ["characterAccuracy", "layout", "promptFollowing"]},
+    "identity_consistency": {"cases": 20, "scores": null, "metrics": ["faceSimilarity", "poseRobustness", "failureRate"]},
+    "edit_following": {"cases": 20, "scores": null, "metrics": ["instructionFollowing", "maskBoundary", "unintendedChange"]},
+    "visual_quality": {"cases": 20, "scores": null, "metrics": ["aesthetic", "sharpness", "artifactRate", "colorStability"]}
+  },
+  "fixedConditions": ["samePromptAndReferenceSet", "sameSeedSet", "sameResolution", "sameSampler", "sameModelVersion", "sameSafetyPolicy"],
+  "artifacts": ["inputManifest", "outputs", "perCaseScores", "humanReview", "failureTaxonomy"],
+  "status": "plan_only"
+}

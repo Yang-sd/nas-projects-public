@@ -1,0 +1,34 @@
+schemaVersion: 1
+updatedAt: 2026-08-09
+manualScore:
+  total: 100
+  dimensions:
+    identity: 25
+    geometryPoseExpression: 20
+    maskHairOcclusion: 20
+    colorLighting: 15
+    detailNaturalness: 10
+    backgroundProtection: 10
+  passMinimum: 80
+  warningMinimum: 70
+hardFailure:
+  allowedPerCase: 0
+  types:
+    - wrong_target_face
+    - displaced_eyes_nose_or_mouth
+    - rectangular_or_elliptical_boundary
+    - foreground_occlusion_failure
+    - broad_background_contamination
+datasetGate:
+  minimumImageCases: 80
+  minimumMotionCases: 8
+  faceSelectionAccuracy: 1.0
+releaseGate:
+  eligibleTaskSuccessRateMinimum: 0.98
+  highQualityPreferredOverPreviewMinimum: 0.85
+  severeFailureRateMaximum: 0.02
+reviewProtocol:
+  blindedModelNames: true
+  randomizedOrder: true
+  repeatFractionAfter24Hours: 0.2
+  automaticMetricsAreAdvisory: true

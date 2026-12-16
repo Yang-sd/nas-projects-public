@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f4" />
+    <title>开发工作台 · Ideas 2.0</title>
+    <script src="theme.js?v=20260816"></script>
+    <script src="performance.js?v=20260816" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="governance.css?v=20260816-integrated" />
+    <script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js" async></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/#/dashboard"><span>Ideas 2.0</span><small>开发工作台</small></a>
+      <div class="topbar-actions">
+        <div class="theme-switcher" role="group" aria-label="主题">
+          <button type="button" data-theme-value="light" title="浅色主题" aria-label="浅色主题"><i data-lucide="sun"></i></button>
+          <button type="button" data-theme-value="system" title="跟随系统" aria-label="跟随系统"><i data-lucide="monitor"></i></button>
+          <button type="button" data-theme-value="dark" title="深色主题" aria-label="深色主题"><i data-lucide="moon"></i></button>
+        </div>
+        <div class="connection" id="connection" role="status" aria-live="polite"><span></span>加载中</div>
+      </div>
+    </header>
+    <main>
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">PRODUCT DEVELOPMENT OS</p>
+          <h1 id="featureTitle">Feature 工作台</h1>
+          <p id="featureCode">-</p>
+        </div>
+        <div class="page-head-actions">
+          <button class="icon-button danger-control" id="deleteFeatureButton" type="button" aria-label="删除 Feature" title="删除 Feature"><i data-lucide="trash-2"></i></button>
+          <a class="icon-button" id="backToIdea" href="/#/dashboard" aria-label="返回研发驾驶舱" title="返回研发驾驶舱"><i data-lucide="x"></i></a>
+        </div>
+      </section>
+
+      <nav class="workspace-nav" role="tablist" aria-label="开发工作台视图">
+        <button class="workspace-tab is-active" data-view="overview" role="tab" aria-selected="true" type="button"><i data-lucide="layout-dashboard"></i><span>概览</span></button>
+        <button class="workspace-tab" data-view="preflight" role="tab" aria-selected="false" type="button"><i data-lucide="list-checks"></i><span>Preflight</span></button>
+        <button class="workspace-tab" data-view="components" role="tab" aria-selected="false" type="button"><i data-lucide="blocks"></i><span>组件</span></button>
+        <button class="workspace-tab" data-view="skills" role="tab" aria-selected="false" type="button"><i data-lucide="shield-check"></i><span>Skill</span></button>
+        <button class="workspace-tab" data-view="trash" role="tab" aria-selected="false" type="button"><i data-lucide="trash-2"></i><span>垃圾箱</span></button>
+        <button class="workspace-tab" data-view="audit" role="tab" aria-selected="false" type="button"><i data-lucide="scroll-text"></i><span>审计</span></button>
+      </nav>
+
+      <div class="action-bar" aria-label="Feature 操作">
+        <button id="analyzeButton" type="button"><i data-lucide="scan-search"></i>AI 分析</button>
+        <button id="specButton" type="button"><i data-lucide="file-cog"></i>UX / Design Spec</button>
+        <button id="exploreButton" type="button"><i data-lucide="waypoints"></i>设计探索</button>
+        <button id="briefButton" type="button"><i data-lucide="sparkles"></i>生成 AI Brief</button>
+        <button id="reportButton" type="button"><i data-lucide="clipboard-check"></i>Agent Report</button>
+        <button class="icon-action" id="refreshButton" type="button" title="重新分析" aria-label="重新分析"><i data-lucide="refresh-cw"></i></button>
+      </div>
+
+      <section class="action-result" id="actionResult" hidden aria-live="polite">
+        <div><strong id="actionResultTitle"></strong><button id="closeResultButton" type="button" aria-label="关闭结果" title="关闭结果"><i data-lucide="x"></i></button></div>
+        <pre id="actionResultBody"></pre>
+      </section>
+
+      <section class="workspace-panel" data-panel="overview">
+      <div class="product-areas" aria-label="产品研发分区">
+        <span>Product Profile</span><span>Design Profile</span><span>Tech / AI Rules</span><span>Memory</span><span>Requirements</span><span>UX</span><span>Design</span><span>Engineering</span><span>QA</span>
+      </div>
+      <section class="metrics" aria-label="治理统计">
+        <div><span>待治理</span><strong id="pendingCount">-</strong></div>
+        <div><span>已确认</span><strong id="confirmedCount">-</strong></div>
+        <div><span>已拒绝</span><strong id="rejectedCount">-</strong></div>
+        <div><span>历史 Revision</span><strong id="revisionCount">-</strong></div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="治理视图">
+        <button class="tab is-active" id="pendingTab" role="tab" aria-selected="true" aria-controls="pendingPanel" type="button">待治理</button>
+        <button class="tab" id="historyTab" role="tab" aria-selected="false" aria-controls="historyPanel" type="button">历史版本</button>
+      </div>
+
+      <section id="pendingPanel" role="tabpanel" aria-labelledby="pendingTab">
+        <div class="section-head"><h2>建议队列</h2><span id="queueSummary"></span></div>
+        <div class="governance-list" id="governanceList"></div>
+      </section>
+
+      <section id="historyPanel" role="tabpanel" aria-labelledby="historyTab" hidden>
+        <div class="section-head"><h2>Revision 对比</h2><span>字段级变化</span></div>
+        <div class="compare-controls">
+          <label>基准版本<select id="leftRevision"></select></label>
+          <i data-lucide="arrow-right"></i>
+          <label>目标版本<select id="rightRevision"></select></label>
+        </div>
+        <div class="comparison" id="comparison"></div>
+        <div class="section-head history-head"><h2>完整历史</h2><span id="historySummary"></span></div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+      </section>
+
+      <section class="workspace-panel" data-panel="preflight" hidden>
+        <div class="section-head"><h2>Preflight</h2><span id="preflightSummary">尚未运行</span></div>
+        <div class="preflight-controls">
+          <label>UI Impact<select id="uiImpact"><option value="none">None</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+          <button class="primary-command" id="runPreflightButton" type="button"><i data-lucide="play"></i>运行检查</button>
+        </div>
+        <div class="check-grid" id="checkGrid"></div>
+        <div class="preflight-history" id="preflightHistory"></div>
+      </section>
+
+      <section class="workspace-panel" data-panel="components" hidden>
+        <div class="section-head"><h2>Component Library</h2><span id="componentSummary">0 个组件</span></div>
+        <div class="filter-bar"><label>搜索<input id="componentQuery" type="search" /></label><label>用途<input id="componentPurpose" type="search" /></label></div>
+        <div class="registry-list" id="componentList"></div>
+      </section>
+
+      <section class="workspace-panel" data-panel="skills" hidden>
+        <div class="section-head"><h2>Skill Registry</h2><span id="skillSummary">0 个已授权 Skill</span></div>
+        <div class="filter-bar"><label>搜索<input id="skillQuery" type="search" /></label><label>Feature 能力<input id="skillCapability" type="search" placeholder="screenshot, accessibility" /></label></div>
+        <div class="registry-list" id="skillList"></div>
+      </section>
+
+      <section class="workspace-panel" data-panel="trash" hidden>
+        <div class="section-head"><h2>垃圾箱</h2><span>保留 30 天</span></div>
+        <div class="registry-list" id="trashList"></div>
+      </section>
+
+      <section class="workspace-panel" data-panel="audit" hidden>
+        <div class="section-head"><h2>审计记录</h2><span id="auditSummary">0 条事件</span></div>
+        <div class="audit-list" id="auditList"></div>
+      </section>
+
+      <section class="error-state" id="errorState" hidden role="alert">
+        <i data-lucide="triangle-alert"></i><strong>治理数据不可用</strong><span id="errorMessage"></span>
+        <button id="retryButton" type="button">重试</button>
+      </section>
+    </main>
+    <div class="undo-snackbar" id="undoSnackbar" hidden role="status" aria-live="polite" aria-atomic="true"><span>Feature 已移入垃圾箱</span><button id="undoDeleteButton" type="button">撤销</button></div>
+    <script src="governance.js?v=20260816-integrated"></script>
+  </body>
+</html>

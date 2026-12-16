@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Qualification Atom</title>
+  <entry><title>日本の公開情報</title><link href="https://8.8.8.8/jp"/><updated>2026-08-16T08:00:00+09:00</updated><summary>日本の固定ニュースサンプル。</summary></entry>
+  <entry><title>한국 공개 소식</title><link href="https://8.8.8.8/kr"/><updated>2026-08-16T09:00:00+09:00</updated><summary>한국 고정 뉴스 샘플입니다.</summary></entry>
+  <entry><title>中国公开信息</title><link href="https://8.8.8.8/cn"/><updated>2026-08-16T10:00:00+08:00</updated><summary>中国固定新闻样例。</summary></entry>
+  <entry><title>עדכון ציבורי מישראל</title><link href="https://8.8.8.8/il"/><updated>2026-08-16T11:00:00+03:00</updated><summary>דוגמת חדשות קבועה.</summary></entry>
+</feed>

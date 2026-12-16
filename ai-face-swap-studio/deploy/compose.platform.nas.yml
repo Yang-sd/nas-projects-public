@@ -1,0 +1,19 @@
+# Shared-platform overlay. The base NAS compose remains the rollback target
+# until the face_swap migration has passed row/hash and API regression checks.
+services:
+  backend:
+    environment:
+      DATABASE_URL: ${FACE_SWAP_DATABASE_URL:?set FACE_SWAP_DATABASE_URL after migration}
+      FACE_SWAP_REDIS_URL: ${FACE_SWAP_REDIS_URL:?set FACE_SWAP_REDIS_URL after migration}
+    networks:
+      - default
+      - platform_internal
+
+  frontend:
+    networks:
+      - default
+
+networks:
+  platform_internal:
+    external: true
+    name: nas-platform-internal

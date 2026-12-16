@@ -1,0 +1,16 @@
+{
+  "benchmarkVersion": 1,
+  "capability": "image",
+  "asOf": "2026-08-22",
+  "modelCandidate": null,
+  "profiles": {
+    "fp16_local": {"quantization": "fp16", "offload": "none", "resolution": "1024", "batchSize": 1, "qualityScore": null, "secondsPerImage": null, "peakMemoryGiB": null, "failureRate": null},
+    "int8_cpu_offload": {"quantization": "int8", "offload": "cpu", "resolution": "1024", "batchSize": 1, "qualityScore": null, "secondsPerImage": null, "peakMemoryGiB": null, "failureRate": null},
+    "int4_disk_offload": {"quantization": "int4", "offload": "disk", "resolution": "1024", "batchSize": 1, "qualityScore": null, "secondsPerImage": null, "peakMemoryGiB": null, "failureRate": null},
+    "int8_batch2": {"quantization": "int8", "offload": "cpu", "resolution": "768", "batchSize": 2, "qualityScore": null, "secondsPerImage": null, "peakMemoryGiB": null, "failureRate": null}
+  },
+  "fixedConditions": ["samePromptSet", "sameSeedSet", "sameModelVersion", "sameSampler", "sameDevice", "warmupExcluded"],
+  "qualityRubric": ["promptFollowing", "identityConsistency", "edgeQuality", "textRendering", "artifactRate"],
+  "promotionRule": "Do not promote a profile without quality, latency, memory, failure and cleanup evidence.",
+  "status": "design_only"
+}

@@ -1,0 +1,15 @@
+{
+  "benchmarkVersion": 1,
+  "capability": "text",
+  "asOf": "2026-08-22",
+  "modelCandidate": null,
+  "levels": {
+    "fp16": {"bits": 16, "qualityScore": null, "tokensPerSecond": null, "peakMemoryGiB": null, "weightGiB": null, "catastrophicFailures": null},
+    "int8": {"bits": 8, "qualityScore": null, "tokensPerSecond": null, "peakMemoryGiB": null, "weightGiB": null, "catastrophicFailures": null},
+    "int4": {"bits": 4, "qualityScore": null, "tokensPerSecond": null, "peakMemoryGiB": null, "weightGiB": null, "catastrophicFailures": null}
+  },
+  "fixedConditions": ["sameModelVersion", "samePromptSet", "sameDecodingParameters", "sameContextLength", "sameDevice", "warmupExcluded"],
+  "qualityRubric": ["instructionFollowing", "ChineseLongFormCoherence", "factualConsistency", "formatCompliance"],
+  "promotionRule": "Do not promote a quantization level without quality, speed, memory, size and catastrophic-failure evidence on the same device.",
+  "status": "design_only"
+}

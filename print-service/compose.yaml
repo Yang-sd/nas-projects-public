@@ -1,0 +1,27 @@
+name: nas-print-service
+
+services:
+  cups:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nas-print-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8631:631"
+    volumes:
+      - cups-config:/etc/cups
+      - cups-spool:/var/spool/cups
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "lpstat", "-h", "127.0.0.1:631", "-r"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  cups-config:
+  cups-spool:

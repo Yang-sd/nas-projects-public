@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "taskType": { "type": "string", "const": "weekly_insight" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 1200 },
+    "achievements": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "risks": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    },
+    "nextWeekFocus": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "trends": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "taskType",
+    "summary",
+    "achievements",
+    "risks",
+    "nextWeekFocus",
+    "trends"
+  ],
+  "additionalProperties": false
+}

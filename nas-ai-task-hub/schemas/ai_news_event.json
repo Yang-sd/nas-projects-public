@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://news.example.com/schemas/ai_news_event.json",
+  "type": "object",
+  "required": ["schemaVersion", "eventId", "eventType", "occurredAt", "entity", "attempt", "idempotencyKey", "traceId", "data"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "1.0"},
+    "eventId": {"type": "string", "format": "uuid"},
+    "eventType": {"type": "string", "enum": ["fetch.requested", "fetch.completed", "fetch.failed", "parse.completed", "analysis.requested", "analysis.completed", "analysis.failed", "work.cancelled"]},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "entity": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {"type": {"type": "string", "enum": ["feed", "article", "eventCluster", "analysis"]}, "id": {"type": "string", "minLength": 1}},
+      "additionalProperties": false
+    },
+    "attempt": {"type": "integer", "minimum": 1},
+    "idempotencyKey": {"type": "string", "minLength": 8, "maxLength": 200},
+    "traceId": {"type": "string", "minLength": 8, "maxLength": 128},
+    "data": {"type": "object"}
+  },
+  "additionalProperties": false
+}

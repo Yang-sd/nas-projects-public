@@ -1,0 +1,36 @@
+{
+  "contractVersion": 1,
+  "states": {
+    "temporary": {"retention": "until job terminal + cleanup window", "download": "owner_only"},
+    "result": {"retention": "application policy", "download": "owner_or_explicit_grant"},
+    "archived": {"retention": "operator policy or backup retention", "download": "owner_or_explicit_grant"},
+    "quarantined": {"retention": "until security review", "download": "blocked"},
+    "expired": {"retention": "purge queue", "download": "blocked"},
+    "deleted": {"retention": "tombstone only", "download": "blocked"}
+  },
+  "transitions": {
+    "temporary": ["result", "quarantined", "expired", "deleted"],
+    "result": ["archived", "quarantined", "expired", "deleted"],
+    "archived": ["result", "expired", "deleted"],
+    "quarantined": ["result", "expired", "deleted"],
+    "expired": ["deleted"],
+    "deleted": []
+  },
+  "record": ["artifactId", "ownerApp", "jobId", "type", "mimeType", "byteLength", "sha256", "storageKey", "createdAt", "expiresAt", "sourceArtifactIds"],
+  "download": {
+    "authorization": "owner app or explicit operator grant checked before every request",
+    "url": "short-lived, single-artifact URL; never expose storageKey",
+    "cache": "private, no-store",
+    "range": "single HTTP byte range with 206, Content-Range and Accept-Ranges; authorization repeats for every request"
+  },
+  "deletion": {
+    "preview": "show every job/input/output reference before deletion",
+    "order": "revoke URLs -> remove bytes -> remove metadata -> retain minimal tombstone",
+    "crossApp": "do not reveal whether another app has a same-hash private artifact"
+  },
+  "backup": {
+    "include": ["metadata", "bytes", "sha256", "ownerApp", "jobId", "retention state"],
+    "restore": "verify hash before making an artifact downloadable",
+    "encrypted": "operator-managed backup encryption required"
+  }
+}

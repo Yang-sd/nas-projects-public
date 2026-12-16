@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "Job": {"required": ["jobId", "applicationId", "capability", "mode", "modelVersionId", "input", "status", "createdAt", "idempotencyKey"], "terminal": ["completed", "failed", "cancelled", "dead_letter"]},
+    "JobAttempt": {"required": ["attemptId", "jobId", "attemptNumber", "workerId", "leaseTokenHash", "startedAt", "endedAt", "status", "errorCode"], "immutable": ["attemptId", "jobId", "attemptNumber"]},
+    "JobEvent": {"required": ["eventId", "jobId", "eventType", "at", "attemptNumber", "payload"], "immutable": ["eventId", "jobId", "eventType", "at"]},
+    "Artifact": {"required": ["artifactId", "jobId", "ownerApp", "type", "mimeType", "byteLength", "sha256", "storageKey", "state"], "immutable": ["artifactId", "jobId", "sha256"]},
+    "GenerationMetadata": {"required": ["artifactId", "modelVersionId", "runtimeId", "parameters", "seed", "codeRevision", "createdAt"]}
+  },
+  "relationships": [
+    "Job has one or more JobAttempt records",
+    "Job has an ordered append-only JobEvent stream",
+    "Job produces zero or more Artifact records",
+    "Artifact references GenerationMetadata when model-generated",
+    "GenerationMetadata points to immutable ModelVersion and Runtime records"
+  ],
+  "rules": [
+    "JobEvent payload never contains API secrets or full private prompts unless policy explicitly permits it.",
+    "Attempt lease tokens are stored as hashes outside the public Job record.",
+    "Artifact hashes and GenerationMetadata are required before an artifact becomes downloadable.",
+    "Deleting a Job previews and resolves all Artifact references first."
+  ]
+}

@@ -1,0 +1,12 @@
+FROM nas-ai-task-hub-worker:sqlite-rollback
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3-pip \
+    && pip3 install --no-cache-dir --break-system-packages "psycopg[binary]==3.2.13" \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY src/ai_task_hub/database.py /app/src/ai_task_hub/database.py
+COPY src/ai_task_hub/config.py /app/src/ai_task_hub/config.py
+COPY src/ai_task_hub/service.py /app/src/ai_task_hub/service.py

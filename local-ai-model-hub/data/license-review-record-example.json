@@ -1,0 +1,13 @@
+{
+  "reviewId": "review-example-blocked",
+  "candidateId": "example-blocked",
+  "reviewer": null,
+  "reviewedAt": null,
+  "purpose": "local text inference",
+  "codeLicense": "unknown",
+  "weightsLicense": "unknown",
+  "commercialUse": "unknown",
+  "evidenceAttachments": [],
+  "decision": "blocked",
+  "notes": "Template record; replace only with authoritative evidence and named reviewer."
+}

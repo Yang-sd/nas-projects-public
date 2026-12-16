@@ -1,0 +1,147 @@
+schemaVersion: 1
+updatedAt: 2026-08-09
+viewports:
+  mobile: 390x844
+  tablet: 768x1024
+  desktop: 1280x800
+  wide: 1440x900
+themes:
+  - light
+  - dark
+globalChecks:
+  - no-horizontal-overflow
+  - no-overlap-or-clipped-controls
+  - stable-layout-during-loading
+  - keyboard-focus-visible
+  - named-icon-buttons
+  - useful-empty-and-error-recovery
+
+routes:
+  - id: route-dashboard
+    path: /dashboard
+    states: [loading, empty, ready, api-error, offline, model-unavailable]
+    automation: [component, playwright-mocked, playwright-real]
+    priority: p0
+  - id: route-face-swap
+    path: /face-swap
+    states: [loading, empty, ready, submitting, queued, processing, completed, failed, cancelled, model-unavailable]
+    automation: [worker, api, playwright-mocked, playwright-real]
+    priority: p0
+  - id: route-face-swap-task
+    path: /face-swap/tasks/:taskId
+    states: [queued, processing, completed, failed, cancelled, cache-hit, missing]
+    automation: [worker, api, playwright-real]
+    priority: p0
+  - id: route-media-swap
+    path: /media-swap
+    states: [loading, empty, ready, submitting, queued, processing, completed, failed, cancelled, unsupported-media]
+    automation: [worker, api, playwright-mocked, playwright-real]
+    priority: p1
+  - id: route-media-swap-task
+    path: /media-swap/tasks/:taskId
+    states: [queued, frames, encoding, completed, failed, cancelled, missing]
+    automation: [worker, api, playwright-real]
+    priority: p1
+  - id: route-ai-tools
+    path: /ai-tools
+    states: [loading, empty, ready, tool-disabled, api-error]
+    automation: [api, playwright-mocked, playwright-real]
+    priority: p1
+  - id: route-ai-tool
+    path: /ai-tools/:tool
+    states: [ready, no-input, processing, completed, failed, unsupported-tool]
+    automation: [api, playwright-real]
+    priority: p1
+  - id: route-my-faces
+    path: /my-faces
+    states: [loading, empty, ready, search-empty, uploading, upload-failed, deleting, api-error]
+    automation: [api, playwright-mocked, playwright-real]
+    priority: p0
+  - id: route-my-face-detail
+    path: /my-faces/:resourceId
+    states: [loading, ready, renaming, defaulting, deleting, missing, api-error]
+    automation: [api, playwright-real]
+    priority: p1
+  - id: route-my-uploads
+    path: /my-uploads
+    states: [loading, empty, ready, search-empty, uploading, partial-failure, deleting, trash, api-error]
+    automation: [api, playwright-mocked, playwright-real]
+    priority: p0
+  - id: route-my-upload-detail
+    path: /my-uploads/:resourceId
+    states: [loading, ready, deleted, restored, missing, broken-preview, api-error]
+    automation: [api, playwright-real]
+    priority: p1
+  - id: route-my-creations
+    path: /my-creations
+    states: [loading, empty, ready, search-empty, favorite, batch-selected, deleting, api-error]
+    automation: [api, playwright-mocked, playwright-real]
+    priority: p0
+  - id: route-my-creation-detail
+    path: /my-creations/:resourceId
+    states: [loading, ready, sharing, downloading, deleting, missing, broken-preview, api-error]
+    automation: [api, playwright-real]
+    priority: p1
+  - id: route-settings-output
+    path: /settings/output
+    states: [ready, dirty, saved, invalid]
+    automation: [component, playwright-mocked, playwright-real]
+    priority: p1
+  - id: route-settings-storage
+    path: /settings/storage
+    states: [loading, ready, api-error, offline]
+    automation: [api, playwright-mocked]
+    priority: p1
+  - id: route-settings-performance
+    path: /settings/performance
+    states: [loading, empty, ready, api-error, horizontal-table-scroll]
+    automation: [api, playwright-mocked, browser-visual]
+    priority: p1
+  - id: route-settings-data
+    path: /settings/data
+    states: [ready, exporting, cleaning, failed]
+    automation: [api, playwright-mocked]
+    priority: p1
+  - id: route-settings-appearance
+    path: /settings/appearance
+    states: [loading, ready, saving, failed]
+    automation: [component, api, playwright-mocked]
+    priority: p1
+  - id: route-settings-security
+    path: /settings/security
+    states: [loading, local-single-user, api-error]
+    automation: [api, playwright-mocked]
+    priority: p1
+  - id: route-shared-creation
+    path: /shared/:token
+    states: [loading, ready, revoked, missing, broken-preview]
+    automation: [api, playwright-real]
+    priority: p1
+  - id: route-not-found
+    path: /unknown
+    states: [ready]
+    automation: [playwright-real]
+    priority: p2
+
+automatedSuites:
+  frontendUnit:
+    command: pnpm test
+    currentCoverage: [button, icon-button, feedback, toast]
+  browserMocked:
+    command: pnpm test:e2e
+    currentCoverage: [all-primary-routes, settings-tabs, mode-availability, mobile-drawer, overflow]
+  backend:
+    command: .venv/bin/python -m pytest -q
+    currentCoverage: [api-contract, database, model-manager, worker, cache, media, benchmark]
+  static:
+    commands:
+      - pnpm typecheck
+      - pnpm build
+      - .venv/bin/python -m ruff check backend worker scripts tests
+
+remainingReleaseGates:
+  - real-stack upload-to-result Playwright flow with isolated storage
+  - injected offline, timeout, disk-full, and worker-restart flows
+  - tablet and wide screenshot baselines for both themes
+  - 30-minute browser and Worker memory stability
+  - NAS CPU benchmark and backup-restore rehearsal

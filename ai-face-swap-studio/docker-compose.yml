@@ -1,0 +1,28 @@
+services:
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["8080:80"]
+    depends_on: [backend]
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql+psycopg://face:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@database:5432/face_studio
+      STORAGE_ROOT: /data
+      CORS_ORIGINS: http://localhost:8080
+    volumes: ["media:/data"]
+    depends_on: [database, redis]
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["python", "-m", "worker.app.main"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://face:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@database:5432/face_studio
+      STORAGE_ROOT: /data
+    volumes: ["media:/data"]
+    depends_on: [database, redis]
+  database:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: face, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}", POSTGRES_DB: face_studio }
+    volumes: ["postgres:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+volumes: { media: {}, postgres: {} }

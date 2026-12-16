@@ -1,0 +1,50 @@
+{
+  "catalogVersion": 1,
+  "capability": "image",
+  "checkedAt": "2026-08-22T00:00:00Z",
+  "verificationRule": "Repository metadata never substitutes for separate weight-license and commercial-use evidence.",
+  "records": [
+    {
+      "id": "qwen-image-official-repo",
+      "displayName": "Qwen-Image",
+      "provider": "QwenLM",
+      "version": "repository main as of 2026-02-10",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/QwenLM/Qwen-Image",
+      "sourceCommit": "6b5e1f5cec987d404be5ac6657db3b9aacb56a89",
+      "sourceCommitAt": "2026-02-10T07:37:32Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen-Image"
+    },
+    {
+      "id": "hunyuan-image-3-official-repo",
+      "displayName": "HunyuanImage-3.0",
+      "provider": "Tencent-Hunyuan",
+      "version": "3.0",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0",
+      "sourceCommit": "6e9113a692a27a0751d82aba3b2015a876646c03",
+      "sourceCommitAt": "2026-06-23T13:09:04Z",
+      "repositoryLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-3.0"
+    },
+    {
+      "id": "hunyuan-image-2-1-official-repo",
+      "displayName": "HunyuanImage-2.1",
+      "provider": "Tencent-Hunyuan",
+      "version": "2.1",
+      "status": "license_review_required",
+      "codeSource": "https://github.com/Tencent-Hunyuan/HunyuanImage-2.1",
+      "sourceCommit": "307df8801d176740dafb67b2872c831cb9362cf9",
+      "sourceCommitAt": "2025-10-14T06:38:20Z",
+      "repositoryLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-2.1"
+    }
+  ]
+}

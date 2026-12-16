@@ -1,0 +1,19 @@
+{
+  "recommendationVersion": 1,
+  "asOf": "2026-08-22",
+  "observed": {
+    "mac": {"chip": "Apple M1 Max", "unifiedMemoryGiB": 32, "metal": "Metal 4", "role": "development/control plane"},
+    "nas": {"availableTiB": 11.69, "gpu": "not_detected", "role": "storage/control plane"}
+  },
+  "recommendations": [
+    {"profile": "development", "hardware": "current M1 Max 32 GiB", "supports": ["control-plane", "synthetic benchmarks", "one light local model after license approval"], "evidence": "hardware-baseline-mac.json", "confidence": "observed_for_hardware_only"},
+    {"profile": "single_heavy_text", "hardware": "24-48 GiB discrete GPU or measured unified-memory equivalent", "supports": ["one model resident", "bounded queue"], "requires": ["target GPU", "peak memory benchmark", "thermal and latency evidence"], "confidence": "planning_only"},
+    {"profile": "mixed_image_music", "hardware": "48-96 GiB GPU tier", "supports": ["sequential model residency", "bounded asynchronous queue"], "requires": ["provider weights", "mixed-load benchmark", "fairness and cleanup evidence"], "confidence": "planning_only"}
+  ],
+  "unsupportedCombinations": [
+    {"combination": "NAS-only image/music inference", "reason": "no usable GPU detected"},
+    {"combination": "simultaneous residency of multiple heavy models on 32 GiB Mac", "reason": "no peak-memory evidence and insufficient safe headroom"},
+    {"combination": "public multi-tenant serving from current single-user control plane", "reason": "application identity, authentication and quotas are not implemented"}
+  ],
+  "purchaseDecision": "No purchase executed; operator review required after real model benchmarks."
+}

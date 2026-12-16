@@ -1,0 +1,78 @@
+{
+  "catalogVersion": 1,
+  "checkedAt": "2026-08-22T00:00:00Z",
+  "verificationRule": "Code repository metadata is not sufficient for model-weight, training-data, voice or safety-use approval.",
+  "records": [
+    {
+      "id": "qwen3-omni-official",
+      "displayName": "Qwen3-Omni",
+      "capabilities": ["multimodal", "speech"],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "status": "license_review_required",
+      "source": "https://github.com/QwenLM/Qwen3-Omni",
+      "sourceCommit": "e4235853125589c789f06a2dd83e9f4126df5e9d",
+      "sourceCommitAt": "2026-04-23T10:58:01Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown"
+    },
+    {
+      "id": "qwen3-asr-official",
+      "displayName": "Qwen3-ASR",
+      "capabilities": ["speech"],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "status": "license_review_required",
+      "source": "https://github.com/QwenLM/Qwen3-ASR",
+      "sourceCommit": "7c6daf77a2421100f5fb066495372c00129d39ff",
+      "sourceCommitAt": "2026-06-26T08:20:17Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown"
+    },
+    {
+      "id": "qwen3-tts-official",
+      "displayName": "Qwen3-TTS",
+      "capabilities": ["speech"],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "status": "license_review_required",
+      "source": "https://github.com/QwenLM/Qwen3-TTS",
+      "sourceCommit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "sourceCommitAt": "2026-03-17T06:38:41Z",
+      "repositoryLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "voiceRights": "unknown; voice cloning requires separate consent",
+      "commercialUse": "unknown"
+    },
+    {
+      "id": "qwen3-embedding-official",
+      "displayName": "Qwen3-Embedding",
+      "capabilities": ["embedding"],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "status": "license_review_required",
+      "source": "https://github.com/QwenLM/Qwen3-Embedding",
+      "sourceCommit": "44548aa5f0a0aed1c76d64e19afe47727a325b8f",
+      "sourceCommitAt": "2025-09-30T06:10:27Z",
+      "repositoryLicense": "unknown",
+      "weightsLicense": "unknown",
+      "commercialUse": "blocked_until_license_source"
+    },
+    {
+      "id": "qwen3guard-official",
+      "displayName": "Qwen3Guard",
+      "capabilities": ["multimodal"],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "status": "license_review_required",
+      "source": "https://github.com/QwenLM/Qwen3Guard",
+      "sourceCommit": "6a52eca94b3d2aedb8aebd36baa353828d4166f1",
+      "sourceCommitAt": "2025-10-21T02:27:12Z",
+      "repositoryLicense": "unknown",
+      "weightsLicense": "unknown",
+      "commercialUse": "blocked_until_license_source"
+    }
+  ]
+}

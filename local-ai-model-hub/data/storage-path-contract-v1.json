@@ -1,0 +1,20 @@
+{
+  "contractVersion": 1,
+  "roots": {
+    "nvmeHot": "/srv/hub-hot",
+    "nasCold": "/var/services/homes/appuser/project/local-ai-model-hub/data/cold"
+  },
+  "objects": {
+    "model": {"path": "models/{modelVersionId}/{sha256}/", "hotPolicy": "resident_or_lru", "coldPolicy": "retain_until_model_deleted"},
+    "artifact": {"path": "artifacts/{ownerApp}/{sha256[0:2]}/{sha256}/{upload|results|thumbnails}/{artifactId}", "hotPolicy": "job_window", "coldPolicy": "application_retention"},
+    "dataset": {"path": "datasets/{ownerApp}/{datasetVersionId}/{sha256}/", "hotPolicy": "training_window", "coldPolicy": "dataset_retention"},
+    "temporary": {"path": "tmp/{jobId}/{random}/", "hotPolicy": "always_hot", "coldPolicy": "never_backup"}
+  },
+  "migration": {
+    "states": ["hot", "copying_to_cold", "cold", "restoring_to_hot", "failed"],
+    "integrity": "verify SHA-256 before and after every copy",
+    "deleteOrder": "revoke grants -> remove hot/cold bytes -> remove metadata -> tombstone",
+    "retry": "bounded exponential backoff; never duplicate an object path"
+  },
+  "security": ["reject absolute paths", "reject .. segments", "allowlist object type", "never expose storage root or key"]
+}

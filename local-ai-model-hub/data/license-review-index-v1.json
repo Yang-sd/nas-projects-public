@@ -1,0 +1,248 @@
+{
+  "indexVersion": 1,
+  "generatedAt": "2026-08-21T19:44:14.966325Z",
+  "failClosed": true,
+  "records": [
+    {
+      "candidateId": "qwen3-omni-official",
+      "displayName": "Qwen3-Omni",
+      "capabilities": [
+        "multimodal",
+        "speech"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/QwenLM/Qwen3-Omni",
+      "evidence": "https://github.com/QwenLM/Qwen3-Omni",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3-asr-official",
+      "displayName": "Qwen3-ASR",
+      "capabilities": [
+        "speech"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/QwenLM/Qwen3-ASR",
+      "evidence": "https://github.com/QwenLM/Qwen3-ASR",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3-tts-official",
+      "displayName": "Qwen3-TTS",
+      "capabilities": [
+        "speech"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/QwenLM/Qwen3-TTS",
+      "evidence": "https://github.com/QwenLM/Qwen3-TTS",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3-embedding-official",
+      "displayName": "Qwen3-Embedding",
+      "capabilities": [
+        "embedding"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "codeLicense": "unknown",
+      "weightsLicense": "unknown",
+      "commercialUse": "blocked_until_license_source",
+      "source": "https://github.com/QwenLM/Qwen3-Embedding",
+      "evidence": "https://github.com/QwenLM/Qwen3-Embedding",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3guard-official",
+      "displayName": "Qwen3Guard",
+      "capabilities": [
+        "multimodal"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main",
+      "codeLicense": "unknown",
+      "weightsLicense": "unknown",
+      "commercialUse": "blocked_until_license_source",
+      "source": "https://github.com/QwenLM/Qwen3Guard",
+      "evidence": "https://github.com/QwenLM/Qwen3Guard",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen-image-official-repo",
+      "displayName": "Qwen-Image",
+      "capabilities": [
+        "image"
+      ],
+      "provider": "QwenLM",
+      "version": "repository main as of 2026-02-10",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/QwenLM/Qwen-Image",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen-Image",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "hunyuan-image-3-official-repo",
+      "displayName": "HunyuanImage-3.0",
+      "capabilities": [
+        "image"
+      ],
+      "provider": "Tencent-Hunyuan",
+      "version": "3.0",
+      "codeLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-3.0",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "hunyuan-image-2-1-official-repo",
+      "displayName": "HunyuanImage-2.1",
+      "capabilities": [
+        "image"
+      ],
+      "provider": "Tencent-Hunyuan",
+      "version": "2.1",
+      "codeLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanImage-2.1",
+      "evidence": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-2.1",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "ace-step-1-5-official-repo",
+      "displayName": "ACE-Step 1.5",
+      "capabilities": [
+        "music"
+      ],
+      "provider": "ace-step",
+      "version": "1.5",
+      "codeLicense": "MIT",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/ace-step/ACE-Step-1.5",
+      "evidence": "https://api.github.com/repos/ace-step/ACE-Step-1.5",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "yue-official-repo",
+      "displayName": "YuE",
+      "capabilities": [
+        "music"
+      ],
+      "provider": "multimodal-art-projection",
+      "version": "repository main as of 2025-06-04",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/multimodal-art-projection/YuE",
+      "evidence": "https://api.github.com/repos/multimodal-art-projection/YuE",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "heartmula-official-repo",
+      "displayName": "HeartMuLa",
+      "capabilities": [
+        "music"
+      ],
+      "provider": "HeartMuLa",
+      "version": "repository main as of 2026-04-10",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/HeartMuLa/heartlib",
+      "evidence": "https://api.github.com/repos/HeartMuLa/heartlib",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3.8-official-repo",
+      "displayName": "Qwen3.8",
+      "capabilities": [
+        "text"
+      ],
+      "provider": "QwenLM",
+      "version": "3.8",
+      "codeLicense": "Apache-2.0",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/QwenLM/Qwen3.8",
+      "evidence": "https://api.github.com/repos/QwenLM/Qwen3.8",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "kimi-k3-official-repo",
+      "displayName": "Kimi K3",
+      "capabilities": [
+        "text"
+      ],
+      "provider": "MoonshotAI",
+      "version": "K3",
+      "codeLicense": "Other",
+      "weightsLicense": "unknown",
+      "commercialUse": "unknown",
+      "source": "https://github.com/MoonshotAI/Kimi-K3",
+      "evidence": "https://api.github.com/repos/MoonshotAI/Kimi-K3",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "qwen3.6-unverified",
+      "displayName": "Qwen3.6",
+      "capabilities": [
+        "text"
+      ],
+      "provider": "QwenLM",
+      "version": null,
+      "codeLicense": null,
+      "weightsLicense": null,
+      "commercialUse": "blocked_until_official_source",
+      "source": null,
+      "evidence": "https://api.github.com/orgs/QwenLM/repos?per_page=100",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    },
+    {
+      "candidateId": "glm-5.2-unverified",
+      "displayName": "GLM-5.2",
+      "capabilities": [
+        "text"
+      ],
+      "provider": "ZhipuAI/THUDM",
+      "version": null,
+      "codeLicense": null,
+      "weightsLicense": null,
+      "commercialUse": "blocked_until_official_source",
+      "source": null,
+      "evidence": "https://api.github.com/orgs/THUDM/repos?per_page=100",
+      "decision": "blocked",
+      "reason": "Separate weight-license and commercial-use evidence is incomplete; do not download or register."
+    }
+  ]
+}

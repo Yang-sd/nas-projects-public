@@ -1,0 +1,16 @@
+{
+  "evaluationVersion": 1,
+  "asOf": "2026-08-22",
+  "modelVersionId": null,
+  "cases": 60,
+  "suites": {
+    "musicality": {"cases": 12, "score": null},
+    "prompt_following": {"cases": 12, "score": null},
+    "vocal_clarity": {"cases": 12, "score": null},
+    "structure": {"cases": 12, "score": null},
+    "noise_and_repetition": {"cases": 12, "score": null}
+  },
+  "fixedConditions": ["sameLyricsOrPromptSet", "sameSeedSet", "sameModelVersion", "sameDurationAndSampleRate", "samePolicyGate"],
+  "artifacts": ["audioOutputs", "waveforms", "perCaseScores", "humanReview", "failureTaxonomy"],
+  "status": "plan_only"
+}

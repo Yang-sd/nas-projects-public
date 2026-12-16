@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["articleId", "source", "url", "quote", "segmentId"],
+      "properties": {
+        "articleId": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "quote": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "segmentId": {"type": "string", "minLength": 3}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "confidence", "citations"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["reported_fact", "source_view", "model_inference", "unverified"]},
+        "text": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "occurredAt": {"type": "string", "format": "date-time"},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "canonicalName", "aliases", "citations"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "enum": ["person", "organization", "place", "currency", "date"]},
+        "canonicalName": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "taskType", "analysisVersion", "eventId", "summary", "coreFacts", "background", "timeline", "impact", "viewpointDifferences", "uncertainties", "entities", "sourceAgreement", "degraded", "degradationReasons"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "1.0"},
+    "taskType": {"type": "string", "const": "news_analysis"},
+    "analysisVersion": {"type": "integer", "minimum": 1},
+    "eventId": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "coreFacts": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "background": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "timeline": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "impact": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "viewpointDifferences": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "uncertainties": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "sourceAgreement": {"type": "string", "enum": ["corroborated", "mixed", "conflicting", "insufficient"]},
+    "degraded": {"type": "boolean"},
+    "degradationReasons": {"type": "array", "items": {"type": "string"}}
+  }
+}

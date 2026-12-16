@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+docs/*
+!docs/migrations/
+!docs/migrations/**
+secrets/
+tests/

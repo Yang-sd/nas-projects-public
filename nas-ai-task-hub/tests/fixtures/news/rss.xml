@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Qualification RSS</title>
+  <item><title>United States fixture</title><link>https://8.8.8.8/us</link><pubDate>Sun, 16 Aug 2026 08:00:00 GMT</pubDate><description>Public update from the United States.</description></item>
+  <item><title>Mise a jour du Canada</title><link>https://8.8.8.8/ca</link><pubDate>Sun, 16 Aug 2026 09:00:00 GMT</pubDate><description>Actualite publique du Canada.</description></item>
+  <item><title>United Kingdom fixture</title><link>https://8.8.8.8/gb</link><pubDate>Sun, 16 Aug 2026 10:00:00 GMT</pubDate><description>Public update from the United Kingdom.</description></item>
+  <item><title>Mise a jour de la France</title><link>https://8.8.8.8/fr</link><pubDate>Sun, 16 Aug 2026 11:00:00 GMT</pubDate><description>Actualite publique de la France.</description></item>
+</channel></rss>

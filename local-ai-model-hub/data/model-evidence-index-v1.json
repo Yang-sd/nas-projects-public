@@ -1,0 +1,285 @@
+{
+  "evidenceVersion": 1,
+  "generatedAt": "2026-08-21T19:47:31.231210Z",
+  "requiredBeforeDownload": [
+    "releaseDate",
+    "weightsSha256",
+    "fileManifest",
+    "reviewer",
+    "reviewedAt"
+  ],
+  "failClosed": true,
+  "records": [
+    {
+      "candidateId": "qwen3-omni-official",
+      "displayName": "Qwen3-Omni",
+      "capabilities": [
+        "multimodal",
+        "speech"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3-Omni",
+      "sourceCommit": "e4235853125589c789f06a2dd83e9f4126df5e9d",
+      "sourceCommitAt": "2026-04-23T10:58:01Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://github.com/QwenLM/Qwen3-Omni",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3-asr-official",
+      "displayName": "Qwen3-ASR",
+      "capabilities": [
+        "speech"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3-ASR",
+      "sourceCommit": "7c6daf77a2421100f5fb066495372c00129d39ff",
+      "sourceCommitAt": "2026-06-26T08:20:17Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://github.com/QwenLM/Qwen3-ASR",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3-tts-official",
+      "displayName": "Qwen3-TTS",
+      "capabilities": [
+        "speech"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3-TTS",
+      "sourceCommit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "sourceCommitAt": "2026-03-17T06:38:41Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://github.com/QwenLM/Qwen3-TTS",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3-embedding-official",
+      "displayName": "Qwen3-Embedding",
+      "capabilities": [
+        "embedding"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3-Embedding",
+      "sourceCommit": "44548aa5f0a0aed1c76d64e19afe47727a325b8f",
+      "sourceCommitAt": "2025-09-30T06:10:27Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://github.com/QwenLM/Qwen3-Embedding",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3guard-official",
+      "displayName": "Qwen3Guard",
+      "capabilities": [
+        "multimodal"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3Guard",
+      "sourceCommit": "6a52eca94b3d2aedb8aebd36baa353828d4166f1",
+      "sourceCommitAt": "2025-10-21T02:27:12Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://github.com/QwenLM/Qwen3Guard",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen-image-official-repo",
+      "displayName": "Qwen-Image",
+      "capabilities": [
+        "image"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen-Image",
+      "sourceCommit": "6b5e1f5cec987d404be5ac6657db3b9aacb56a89",
+      "sourceCommitAt": "2026-02-10T07:37:32Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/QwenLM/Qwen-Image",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "hunyuan-image-3-official-repo",
+      "displayName": "HunyuanImage-3.0",
+      "capabilities": [
+        "image"
+      ],
+      "officialSource": "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0",
+      "sourceCommit": "6e9113a692a27a0751d82aba3b2015a876646c03",
+      "sourceCommitAt": "2026-06-23T13:09:04Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-3.0",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "hunyuan-image-2-1-official-repo",
+      "displayName": "HunyuanImage-2.1",
+      "capabilities": [
+        "image"
+      ],
+      "officialSource": "https://github.com/Tencent-Hunyuan/HunyuanImage-2.1",
+      "sourceCommit": "307df8801d176740dafb67b2872c831cb9362cf9",
+      "sourceCommitAt": "2025-10-14T06:38:20Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanImage-2.1",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "ace-step-1-5-official-repo",
+      "displayName": "ACE-Step 1.5",
+      "capabilities": [
+        "music"
+      ],
+      "officialSource": "https://github.com/ace-step/ACE-Step-1.5",
+      "sourceCommit": "14c0211d5a0653b0f63e27686f4c3f151b4d8629",
+      "sourceCommitAt": "2026-08-16T04:32:26Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/ace-step/ACE-Step-1.5",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "yue-official-repo",
+      "displayName": "YuE",
+      "capabilities": [
+        "music"
+      ],
+      "officialSource": "https://github.com/multimodal-art-projection/YuE",
+      "sourceCommit": "9f1394bae1d8d218fea750c1413c2d9d731c7310",
+      "sourceCommitAt": "2025-06-04T13:08:47Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/multimodal-art-projection/YuE",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "heartmula-official-repo",
+      "displayName": "HeartMuLa",
+      "capabilities": [
+        "music"
+      ],
+      "officialSource": "https://github.com/HeartMuLa/heartlib",
+      "sourceCommit": "3783bdb8441f2c298b1e64c8651173aac200361c",
+      "sourceCommitAt": "2026-04-10T03:52:08Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/HeartMuLa/heartlib",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3.8-official-repo",
+      "displayName": "Qwen3.8",
+      "capabilities": [
+        "text"
+      ],
+      "officialSource": "https://github.com/QwenLM/Qwen3.8",
+      "sourceCommit": "2ea10dc725823bf7c3e21ce8557cbe15245132ae",
+      "sourceCommitAt": "2026-08-17T05:17:40Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/QwenLM/Qwen3.8",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "kimi-k3-official-repo",
+      "displayName": "Kimi K3",
+      "capabilities": [
+        "text"
+      ],
+      "officialSource": "https://github.com/MoonshotAI/Kimi-K3",
+      "sourceCommit": "3cb39dfd32e51c3328e2e4b4af21341247d06c43",
+      "sourceCommitAt": "2026-08-06T10:17:13Z",
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/repos/MoonshotAI/Kimi-K3",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "qwen3.6-unverified",
+      "displayName": "Qwen3.6",
+      "capabilities": [
+        "text"
+      ],
+      "officialSource": "https://api.github.com/orgs/QwenLM/repos?per_page=100",
+      "sourceCommit": null,
+      "sourceCommitAt": null,
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/orgs/QwenLM/repos?per_page=100",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    },
+    {
+      "candidateId": "glm-5.2-unverified",
+      "displayName": "GLM-5.2",
+      "capabilities": [
+        "text"
+      ],
+      "officialSource": "https://api.github.com/orgs/THUDM/repos?per_page=100",
+      "sourceCommit": null,
+      "sourceCommitAt": null,
+      "releaseDate": null,
+      "weightsSha256": null,
+      "fileManifest": null,
+      "evidenceAttachment": "https://api.github.com/orgs/THUDM/repos?per_page=100",
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": "blocked",
+      "reason": "Release date, weight hash and file manifest require a pinned official weight artifact."
+    }
+  ]
+}

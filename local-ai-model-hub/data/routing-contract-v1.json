@@ -1,0 +1,9 @@
+{
+  "contractVersion": 1,
+  "routing": {
+    "explicitModel": "optional modelId; still requires enabled, rollout>0, reviewed license, capability and device fit",
+    "modes": ["auto", "quality", "speed", "privacy", "cost"],
+    "privacy": "explicit or automatic selection must be local-only",
+    "explanation": "routeExplanation records whether selection was explicit or scored"
+  }
+}

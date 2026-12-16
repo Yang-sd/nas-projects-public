@@ -1,0 +1,22 @@
+{
+  "benchmark": "T-038 synthetic storage read",
+  "fixture": {
+    "sizeMiB": 32,
+    "kind": "zero/byte fixture; not model weights"
+  },
+  "localRead": {
+    "bytes": 33554432,
+    "seconds": 0.0049,
+    "mebibytesPerSecond": 6475.822
+  },
+  "nasRead": {
+    "bytes": 33554432,
+    "seconds": 0.3015,
+    "mebibytesPerSecond": 106.133,
+    "exitCode": 0
+  },
+  "limitations": [
+    "Reads are filesystem-local on each host; this is not a sustained network or model-weight benchmark.",
+    "Page cache, disk tier and NAS snapshots can change results; repeat on pinned weight files before capacity decisions."
+  ]
+}

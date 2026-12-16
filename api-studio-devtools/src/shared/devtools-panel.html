@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Studio 面板</title>
+<link rel="stylesheet" href="devtools-panel.css">
+</head>
+<body>
+<div id="app">
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <div class="tab-left">
+      <span class="brand">🔌 API Studio</span>
+      <button class="theme-toggle" id="themeToggleBtn" type="button" title="切换主题">
+        <span class="theme-toggle-icon" id="themeToggleIcon">◐</span>
+        <span class="theme-toggle-text" id="themeToggleText">自动</span>
+      </button>
+    </div>
+    <div class="tab-nav">
+      <button class="tab active" data-tab="network">Network</button>
+      <button class="tab" data-tab="replay">Replay</button>
+      <button class="tab" data-tab="mock">Mock <span class="tab-hit-badge" id="totalHitsCount"></span><span class="tab-status-dot" id="mockTabStatusDot" title="Mock 总开关已启用" data-i18n-title="status.mockOn"></span></button>
+      <button class="tab" data-tab="beacon">Beacon <span class="tab-hit-badge" id="beaconCountBadge"></span></button>
+      <button class="tab" data-tab="cookies">Cookies</button>
+      <button class="tab" data-tab="locator" data-i18n="tab.locator">Locator</button>
+      <button class="tab" data-tab="qr" data-i18n="tab.qr">QR</button>
+      <button class="tab" data-tab="loadtest" data-i18n="tab.loadtest">Load Test</button>
+    </div>
+  </div>
+
+  <!-- ============ Mock Tab ============ -->
+  <div class="tab-content" id="tabMock">
+    <div class="mock-toolbar">
+      <div class="mock-toolbar-left">
+        <label class="mock-checkbox" title="全选/取消全选" data-i18n-title="common.selectAll"><input type="checkbox" id="toggleAllCb"></label>
+        <button class="batch-bar" id="batchDeleteBtn" data-i18n="mock.batchDelete">🗑 批量删除</button>
+        <button class="btn btn-primary" id="mockAddBtn" data-i18n="mock.newRule">+ 新建规则</button>
+        <div class="group-select-wrap">
+          <button class="group-drop-btn" id="groupDropBtn" type="button">▼</button>
+          <input class="group-input" id="groupInput" placeholder="搜索分组..." data-i18n-placeholder="mock.searchGroup" value="默认分组" autocomplete="off">
+          <div class="group-dropdown" id="groupDropdown"></div>
+        </div>
+        <button class="btn btn-text btn-sm" id="addGroupBtn" data-i18n="mock.newGroup">+ 新建分组</button>
+      </div>
+      
+      <div class="mock-toolbar-right">
+        <div class="master-toggle" title="全局启用/禁用所有 Mock 规则" data-i18n-title="mock.masterTitle">
+          <label class="toggle toggle-lg">
+            <input type="checkbox" id="masterToggle" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-text" id="masterToggleText">开启</span>
+          </label>
+        </div>
+        <button class="btn btn-sm" id="clearHitsBtn" data-i18n="mock.clearHits">清空计数</button>
+        <span class="mock-stats" id="mockStats">共 0 条规则，0 条启用</span>
+      </div>
+    </div>
+    <div class="mock-list" id="mockList">
+      <div class="empty-state" id="mockEmpty">
+        <p data-i18n="mock.emptyTitle">📋 暂无规则</p>
+        <p class="hint" data-i18n="mock.emptyHint">点击上方按钮或从 Network 标签页导入</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Network Tab ============ -->
+  <div class="tab-content active" id="tabNetwork">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-sm capture-toggle" id="captureToggleBtn" type="button" aria-pressed="true" title="暂停抓包">
+          <span class="capture-indicator" aria-hidden="true"></span>
+          <span id="captureToggleText">暂停抓包</span>
+        </button>
+        <span class="badge" id="countBadge">0 个请求</span>
+        <input class="net-search" id="networkSearchInput" type="text" placeholder="过滤路径..." data-i18n-placeholder="network.filterPath" autocomplete="off">
+      </div>
+      <div class="toolbar-right">
+        <label class="capture-scope-label" for="captureScopeSelect" data-i18n="network.captureScopeLabel">捕获</label>
+        <select class="capture-scope" id="captureScopeSelect" title="选择需要捕获的资源范围">
+          <option value="api">API / Beacon</option>
+          <option value="all">全部资源</option>
+        </select>
+        <button class="btn btn-sm" id="clearBtn" data-i18n="common.clear">清空</button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-chip active" data-type="all" data-i18n="network.filterAll">全部</span>
+      <span class="filter-chip" data-type="fetch">Fetch/XHR</span>
+      <span class="filter-chip" data-type="js">JS</span>
+      <span class="filter-chip" data-type="css">CSS</span>
+      <span class="filter-chip" data-type="image" data-i18n="network.filterImage">图片</span>
+      <span class="filter-chip" data-type="font" data-i18n="network.filterFont">字体</span>
+      <span class="filter-chip" data-type="document" data-i18n="network.filterDocument">文档</span>
+      <span class="filter-chip" data-type="other" data-i18n="network.filterOther">其他</span>
+    </div>
+
+    <div class="find-overlay" id="findOverlay">
+      <input class="find-overlay-input" type="text" placeholder="在页面中查找..." data-i18n-placeholder="common.searchPage" autocomplete="off" spellcheck="false">
+      <span class="find-overlay-count" id="findOverlayCount">0/0</span>
+      <button class="find-overlay-btn" id="findOverlayPrev" title="上一个" data-i18n-title="common.prev">▲</button>
+      <button class="find-overlay-btn" id="findOverlayNext" title="下一个" data-i18n-title="common.next">▼</button>
+      <button class="find-overlay-btn find-overlay-close" id="findOverlayClose" title="重置" data-i18n-title="common.reset" data-i18n="common.reset">重置</button>
+    </div>
+
+	    <div class="layout">
+	      <!-- Request list -->
+	      <div class="list-panel">
+        <div class="table-scroll">
+          <table class="req-table">
+            <thead>
+              <tr>
+                <th class="col-id">#</th>
+                <th class="col-method">Method</th>
+                <th class="col-url">Path</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="requestBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <p data-i18n="network.emptyTitle">暂无捕获的请求</p>
+            <p class="hint" data-i18n="network.emptyHint">刷新页面即可开始捕获网络请求</p>
+          </div>
+	        </div>
+	      </div>
+      <div class="panel-divider" id="panelDivider" role="separator" aria-orientation="vertical" title="拖动调整左右面板宽度" data-i18n-title="network.resizeHint"></div>
+	
+	      <!-- Detail panel -->
+	      <div class="detail-panel">
+        <div class="detail-empty" id="detailEmpty">
+          <p data-i18n="network.selectRequest">选择左侧请求查看详情</p>
+          <p class="hint" data-i18n="network.importHint">点击 <span class="imp-btn-sample">导入</span> 可快速导入到 Replay / Mock / Beacon / Cookies</p>
+        </div>
+        <div class="detail-content" id="detailContent" style="display:none">
+          <div class="detail-header">
+            <h3 data-i18n="network.detailTitle">请求详情</h3>
+            <div class="detail-header-actions">
+              <button class="btn btn-secondary btn-import-target" id="importReplayBtn" data-i18n="replay.import">导入 Replay</button>
+              <button class="btn btn-secondary btn-import-target" id="importMockBtn" data-i18n="mock.import">导入 Mock</button>
+              <button class="btn btn-secondary btn-import-target" id="importBeaconBtn" data-i18n="beacon.import">导入 Beacon</button>
+              <button class="btn btn-secondary btn-import-target" id="importCookiesBtn" data-i18n="cookies.import">导入 Cookies</button>
+            </div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-row detail-row-url">
+              <span class="label" data-i18n="common.url">URL</span>
+              <div class="value url-detail-block">
+                <div class="url-detail-line mono" id="detailUrlOrigin"></div>
+                <div class="url-detail-line mono" id="detailUrlPath"></div>
+                <div class="url-detail-line mono url-detail-query" id="detailUrlQuery" title=""></div>
+                <span id="detailUrlFull" style="display:none"></span>
+              </div>
+              <button class="btn btn-sm btn-secondary url-copy-btn" id="copyDetailUrlBtn" data-i18n="common.copy">复制</button>
+            </div>
+            <div class="detail-row"><span class="label" data-i18n="common.method">Method</span><span class="value" id="detailMethod"></span></div>
+            <div class="detail-row"><span class="label" data-i18n="common.time">Time</span><span class="value" id="detailTime"></span></div>
+            <div class="detail-row"><span class="label" data-i18n="common.status">Status</span><span class="value" id="detailStatus"></span></div>
+            <div class="detail-row"><span class="label" data-i18n="common.contentType">Content-Type</span><span class="value" id="detailContentType"></span></div>
+          </div>
+          <div class="detail-section detail-collapsible">
+            <button class="detail-section-toggle" type="button" data-detail-toggle aria-expanded="true">
+              <span class="section-title" data-i18n="network.reqHeaders">请求 Headers</span>
+              <span class="detail-section-caret">▾</span>
+            </button>
+            <div class="detail-section-body">
+              <pre class="code-block detail-resizable" id="detailReqHeaders"></pre>
+            </div>
+          </div>
+          <div class="detail-section detail-collapsible">
+            <button class="detail-section-toggle" type="button" data-detail-toggle aria-expanded="true">
+              <span class="section-title" data-i18n="network.reqBody">请求体</span>
+              <span class="detail-section-caret">▾</span>
+            </button>
+            <div class="detail-section-body">
+              <div class="code-block request-body-panel detail-resizable" id="detailReqBody">无</div>
+            </div>
+          </div>
+          <div class="detail-section detail-collapsible">
+            <button class="detail-section-toggle" type="button" data-detail-toggle aria-expanded="true">
+              <span class="section-title" data-i18n="network.resHeaders">响应 Headers</span>
+              <span class="detail-section-caret">▾</span>
+            </button>
+            <div class="detail-section-body">
+              <pre class="code-block detail-resizable" id="detailResHeaders"></pre>
+            </div>
+          </div>
+          <div class="detail-section detail-collapsible">
+            <button class="detail-section-toggle" type="button" data-detail-toggle aria-expanded="true">
+              <span class="section-title" data-i18n="network.resBody">响应体</span>
+              <span class="detail-section-caret">▾</span>
+            </button>
+            <div class="detail-section-body">
+              <div class="code-block response-body-panel detail-resizable" id="detailResBody" data-i18n="common.loading">加载中...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Beacon Tab ============ -->
+  <div class="tab-content" id="tabBeacon">
+    <div class="config-shell beacon-shell">
+      <div class="config-toolbar">
+        <div class="config-toolbar-left beacon-toolbar-left">
+          <input class="form-input beacon-input-lg" id="beaconPathInput" type="text" placeholder="监控路径关键字，例如 /track 或 /report" data-i18n-placeholder="beacon.pathPlaceholder">
+          <button class="btn btn-sm beacon-condition-toggle" id="toggleBeaconConditionsBtn" type="button" data-i18n="beacon.editConditions">编辑条件</button>
+          <div class="beacon-condition-summary" id="beaconConditionSummary" data-i18n="beacon.noConditions">未设置关注条件</div>
+          <div class="beacon-conditions collapsed" id="beaconConditions"></div>
+          <button class="btn btn-sm beacon-add-condition" id="addBeaconConditionBtn" type="button" data-i18n="beacon.addCondition">+ 添加条件</button>
+        </div>
+        <div class="config-toolbar-right">
+          <label class="toggle beacon-toggle" title="开启后会持续根据当前条件筛选命中的请求" data-i18n-title="beacon.toggleTitle">
+            <input type="checkbox" id="beaconEnabled" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <button class="btn btn-sm" id="clearBeaconBtn" data-i18n="beacon.clearHits">清空命中</button>
+        </div>
+      </div>
+      <div class="config-layout beacon-layout">
+        <aside class="config-list-panel">
+          <div class="config-list" id="beaconList">
+            <div class="empty-state" id="beaconEmpty">
+              <p data-i18n="beacon.emptyTitle">暂无命中的埋点请求</p>
+              <p class="hint" data-i18n="beacon.emptyHint">输入路径关键字后，会持续筛选当前捕获到的请求</p>
+            </div>
+          </div>
+        </aside>
+        <section class="config-detail-panel beacon-detail-panel">
+          <div class="detail-empty" id="beaconDetailEmpty">
+            <p data-i18n="beacon.selectHit">选择左侧命中项查看详情</p>
+            <p class="hint" data-i18n="beacon.selectHint">适合盯某一路径的上报请求，再检查其中字段是否包含目标值</p>
+          </div>
+          <div class="detail-content" id="beaconDetailContent" style="display:none">
+            <div class="detail-header">
+              <h3 data-i18n="beacon.detailTitle">埋点详情</h3>
+              <div class="detail-header-actions">
+                <button class="btn btn-secondary btn-sm" id="copyBeaconUrlBtn" data-i18n="beacon.copyUrl">复制 URL</button>
+                <button class="btn btn-secondary btn-sm" id="copyBeaconPayloadBtn" data-i18n="beacon.copyPayload">复制上报数据</button>
+              </div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-row"><span class="label" data-i18n="common.path">Path</span><span class="value mono" id="beaconDetailPath"></span></div>
+              <div class="detail-row"><span class="label" data-i18n="common.method">Method</span><span class="value" id="beaconDetailMethod"></span></div>
+              <div class="detail-row"><span class="label" data-i18n="common.time">Time</span><span class="value" id="beaconDetailTime"></span></div>
+              <div class="detail-row"><span class="label" data-i18n="beacon.fieldHit">字段命中</span><span class="value" id="beaconDetailField"></span></div>
+            </div>
+            <div class="detail-section">
+              <div class="section-title" data-i18n="beacon.fieldValues">关注字段值</div>
+              <pre class="code-block" id="beaconDetailFieldValues">无</pre>
+            </div>
+            <div class="detail-section">
+              <div class="section-title" data-i18n="beacon.parsedPayload">解析后的上报数据</div>
+              <pre class="code-block beacon-payload-block" id="beaconDetailPayload">无</pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Cookies Tab ============ -->
+  <div class="tab-content" id="tabCookies">
+    <div class="cookies-layout">
+      <aside class="cookies-list-panel">
+        <div class="cookies-toolbar">
+          <span class="badge" id="cookiesCountBadge">0 组 Cookies</span>
+          <button class="btn btn-sm" id="clearCookiesBtn" data-i18n="common.clear">清空</button>
+        </div>
+        <div class="cookies-list" id="cookiesList">
+          <div class="empty-state" id="cookiesEmpty">
+            <p data-i18n="cookies.emptyTitle">暂无 Cookies</p>
+            <p class="hint" data-i18n="cookies.emptyHint">从 Network 请求详情导入后会显示在这里</p>
+          </div>
+        </div>
+      </aside>
+      <div class="cookies-detail-panel">
+        <div class="detail-empty" id="cookiesDetailEmpty">
+          <p data-i18n="cookies.selectTitle">选择左侧 Cookies 查看详情</p>
+          <p class="hint" data-i18n="cookies.selectHint">可以单独复制请求 Cookies 或 Set-Cookie</p>
+        </div>
+        <div class="detail-content" id="cookiesDetailContent" style="display:none">
+          <div class="detail-header">
+            <h3 data-i18n="cookies.detailTitle">Cookies 详情</h3>
+            <div class="detail-header-actions">
+              <button class="btn btn-secondary btn-sm" id="copyCookiesHeaderBtn" data-i18n="cookies.copyCookies">复制 Cookies</button>
+              <button class="btn btn-secondary btn-sm" id="copyCookiesSetBtn" data-i18n="cookies.copySetCookie">复制 Set-Cookie</button>
+              <button class="btn btn-secondary btn-sm" id="deleteCookiesEntryBtn" data-i18n="common.delete">删除</button>
+            </div>
+          </div>
+          <div class="detail-section">
+            <div class="detail-row"><span class="label" data-i18n="common.path">Path</span><span class="value mono" id="cookiesDetailPath"></span></div>
+            <div class="detail-row"><span class="label" data-i18n="common.method">Method</span><span class="value" id="cookiesDetailMethod"></span></div>
+            <div class="detail-row"><span class="label" data-i18n="common.time">Time</span><span class="value" id="cookiesDetailTime"></span></div>
+          </div>
+          <div class="detail-section">
+            <div class="section-title" data-i18n="cookies.reqCookies">请求 Cookies</div>
+            <pre class="code-block" id="cookiesDetailReq" data-i18n="common.empty">无</pre>
+          </div>
+          <div class="detail-section">
+            <div class="section-title">Set-Cookie</div>
+            <pre class="code-block" id="cookiesDetailSet" data-i18n="common.empty">无</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Replay Tab ============ -->
+  <div class="tab-content" id="tabReplay">
+    <div class="replay-tab-shell">
+      <div class="replay-tab-empty" id="replayEmpty">
+        <p data-i18n="replay.emptyTitle">从 Network 里选择一个请求开始调试</p>
+        <p class="hint" data-i18n="replay.emptyHint">点击请求详情右上角的“导入 Replay”即可带入</p>
+      </div>
+      <div class="replay-tab-content" id="replayContent" style="display:none">
+        <div class="replay-workspace">
+          <aside class="replay-history-panel">
+            <div class="replay-history-header">
+              <label class="mock-checkbox replay-history-checkall" title="全选/取消全选" data-i18n-title="common.selectAll">
+                <input type="checkbox" id="replayHistoryToggleAll">
+              </label>
+              <div class="group-select-wrap replay-group-select-wrap">
+                <button class="group-drop-btn" id="replayGroupDropBtn" type="button">▼</button>
+                <input class="group-input" id="replayGroupInput" placeholder="搜索分组..." data-i18n-placeholder="replay.searchGroup" value="默认分组" autocomplete="off">
+                <div class="group-dropdown" id="replayGroupDropdown"></div>
+              </div>
+              <button class="btn btn-text btn-sm" id="addReplayGroupBtn" type="button" data-i18n="replay.newGroup">+ 新建分组</button>
+              <button class="btn btn-secondary btn-sm replay-history-batch-btn" id="replayBatchDeleteBtn" data-i18n="replay.deleteSelected">删除选中</button>
+            </div>
+            <input class="replay-history-search" id="replayHistorySearchInput" type="text" placeholder="按保存名称快速检索..." data-i18n-placeholder="replay.searchSaved" autocomplete="off">
+            <div class="replay-history-list" id="replayHistoryList">
+              <div class="replay-history-empty" data-i18n="replay.noSaved">还没有保存的请求</div>
+            </div>
+          </aside>
+          <div class="replay-panel-divider" id="replayPanelDivider" role="separator" aria-orientation="vertical" title="拖动调整左右区域宽度" data-i18n-title="replay.resizeHint"></div>
+          <div class="replay-main-panel">
+            <div class="replay-main-sticky">
+              <div class="find-overlay replay-find-overlay" id="replayFindOverlay">
+                <input class="find-overlay-input" id="replayFindInput" type="text" placeholder="在页面中查找..." data-i18n-placeholder="common.searchPage" autocomplete="off" spellcheck="false">
+                <span class="find-overlay-count" id="replayFindCount">0/0</span>
+                <button class="find-overlay-btn" id="replayFindPrev" title="上一个" data-i18n-title="common.prev">▲</button>
+                <button class="find-overlay-btn" id="replayFindNext" title="下一个" data-i18n-title="common.next">▼</button>
+                <button class="find-overlay-btn find-overlay-close" id="replayFindClose" title="重置" data-i18n-title="common.reset" data-i18n="common.reset">重置</button>
+              </div>
+            </div>
+            <div class="replay-main-scroll">
+              <div class="replay-editor-card">
+                <div class="replay-grid">
+                  <div class="replay-input-row">
+                    <div class="replay-method-wrap">
+                      <label class="form-label" for="replayMethod">Method</label>
+                      <select class="form-select" id="replayMethod">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                        <option value="PATCH">PATCH</option>
+                        <option value="HEAD">HEAD</option>
+                        <option value="OPTIONS">OPTIONS</option>
+                      </select>
+                    </div>
+                    <div class="replay-url-wrap">
+                      <div class="replay-url-head">
+                        <label class="form-label" for="replayUrl">URL</label>
+                        <div class="replay-action-wrap">
+                          <button class="btn btn-secondary" id="saveReplayBtn" data-i18n="replay.saveRequest">保存请求</button>
+                          <button class="btn btn-primary" id="sendReplayBtn" data-i18n="replay.sendRequest">发送请求</button>
+                        </div>
+                      </div>
+                      <input type="text" class="form-input" id="replayUrl" placeholder="http://localhost:8080/api/tasks">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label class="form-label" for="replayHeaders" data-i18n="replay.reqHeaders">请求 Headers</label>
+                  <textarea class="form-textarea replay-textarea" id="replayHeaders" rows="6" placeholder="Content-Type: application/json&#10;Authorization: Bearer ..."></textarea>
+                </div>
+                <div class="form-row replay-body-row">
+                  <div class="replay-body-head">
+                    <label class="form-label" for="replayBody" data-i18n="replay.reqBody">请求体</label>
+                    <div class="replay-body-actions">
+                      <button class="btn btn-secondary btn-sm" id="formatReplayJsonBtn" data-i18n="replay.formatJson">格式化 JSON</button>
+                      <button class="btn btn-secondary btn-sm" id="minifyReplayJsonBtn" data-i18n="replay.minifyJson">压缩 JSON</button>
+                    </div>
+                  </div>
+                  <div class="replay-body-type-row">
+                    <label class="form-label replay-body-type-label" for="replayBodyType" data-i18n="replay.bodyType">请求体类型</label>
+                    <select class="form-select replay-body-type-select" id="replayBodyType">
+                      <option value="raw">原始 / JSON</option>
+                      <option value="urlencoded">表单 URL Encoded</option>
+                      <option value="multipart">文件上传 FormData</option>
+                    </select>
+                    <span class="replay-body-type-tip" id="replayBodyTypeTip">适合 JSON、XML、纯文本等原始请求体。</span>
+                  </div>
+                  <textarea class="form-textarea replay-textarea replay-body-textarea replay-body-panel" id="replayBody" rows="8" placeholder='{"name":"demo"}' data-replay-body-panel="raw"></textarea>
+                  <div class="replay-form-editor replay-body-panel" id="replayUrlEncodedEditor" data-replay-body-panel="urlencoded" hidden>
+                    <div class="replay-form-editor-head">
+                      <span data-i18n="replay.urlencodedHead">字段会按 application/x-www-form-urlencoded 发送</span>
+                      <button class="btn btn-secondary btn-sm" id="addReplayUrlEncodedRowBtn" type="button" data-i18n="replay.addField">+ 添加字段</button>
+                    </div>
+                    <div class="replay-form-rows" id="replayUrlEncodedRows"></div>
+                  </div>
+                  <div class="replay-form-editor replay-body-panel" id="replayMultipartEditor" data-replay-body-panel="multipart" hidden>
+                    <div class="replay-form-editor-head">
+                      <span data-i18n="replay.multipartHead">字段会按 multipart/form-data 发送，文件需要选择本地文件</span>
+                      <button class="btn btn-secondary btn-sm" id="addReplayMultipartRowBtn" type="button" data-i18n="replay.addField">+ 添加字段</button>
+                    </div>
+                    <div class="replay-form-rows" id="replayMultipartRows"></div>
+                  </div>
+                </div>
+                <div class="detail-actions replay-actions">
+                  <span class="replay-status" id="replayStatus"></span>
+                </div>
+              </div>
+              <div class="replay-result-card">
+                <div class="detail-section">
+                  <div class="section-title" data-i18n="replay.responseResult">响应结果</div>
+                  <div class="detail-row"><span class="label" data-i18n="common.status">Status</span><span class="value" id="replayResultStatus">-</span></div>
+                  <div class="detail-row"><span class="label" data-i18n="common.time">Time</span><span class="value" id="replayResultTime">-</span></div>
+                  <div class="detail-row"><span class="label" data-i18n="common.contentType">Content-Type</span><span class="value" id="replayResultContentType">-</span></div>
+                </div>
+                <div class="detail-section">
+                  <div class="section-title" data-i18n="replay.responseHeaders">响应 Headers</div>
+                  <pre class="code-block" id="replayResultHeaders" data-i18n="common.notSent">(尚未发送)</pre>
+                </div>
+                <div class="detail-section">
+                  <div class="section-title" data-i18n="replay.responseBody">响应体</div>
+                  <pre class="code-block replay-response-body" id="replayResultBody" data-i18n="common.notSent">(尚未发送)</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Locator Tab ============ -->
+  <div class="tab-content" id="tabLocator">
+    <div class="locator-shell">
+      <div class="locator-toolbar">
+        <div class="locator-toolbar-left">
+          <button class="btn btn-primary locator-pick-btn" id="locatorPickBtn" type="button">
+            <span class="locator-pick-icon" aria-hidden="true">⌖</span>
+            <span id="locatorPickText" data-i18n="locator.start">拾取元素</span>
+          </button>
+          <span class="locator-status-dot" id="locatorStatusDot" aria-hidden="true"></span>
+          <span class="locator-status" id="locatorStatus" data-i18n="locator.ready">点击拾取后，到页面中选择输入框、按钮或其他元素。</span>
+        </div>
+        <div class="locator-toolbar-right">
+          <label class="locator-continuous" title="开启后可连续选择多个元素" data-i18n-title="locator.continuousTitle">
+            <input type="checkbox" id="locatorContinuous">
+            <span data-i18n="locator.continuous">连续拾取</span>
+          </label>
+          <button class="btn btn-sm" id="locatorClearBtn" type="button" data-i18n="common.clear">清空</button>
+        </div>
+      </div>
+      <div class="locator-tools">
+        <div class="locator-search-wrap">
+          <span class="locator-search-icon" aria-hidden="true">⌕</span>
+          <input class="form-input locator-search" id="locatorSearchInput" type="search" placeholder="搜索元素、页面或定位" data-i18n-placeholder="locator.searchPlaceholder">
+        </div>
+        <span class="locator-count" id="locatorCount">0</span>
+        <select class="form-select form-select-sm locator-language" id="locatorLanguageSelect" title="Selenium 代码语言" data-i18n-title="locator.languageTitle">
+          <option value="python">Selenium · Python</option>
+          <option value="java">Selenium · Java</option>
+          <option value="javascript">Selenium · JavaScript</option>
+        </select>
+      </div>
+      <div class="locator-note" data-i18n="locator.policy">只生成经过唯一性验证的稳定定位；不会生成 nth-child、绝对数字 XPath 或屏幕坐标。</div>
+      <div class="locator-table-scroll">
+        <table class="locator-table">
+          <thead>
+            <tr>
+              <th class="locator-col-element" data-i18n="locator.element">元素</th>
+              <th class="locator-col-recommended" data-i18n="locator.recommended">定位推荐</th>
+              <th class="locator-col-context" data-i18n="locator.context">上下文</th>
+              <th class="locator-col-actions" data-i18n="locator.actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="locatorTableBody"></tbody>
+        </table>
+        <div class="empty-state locator-empty" id="locatorEmpty">
+          <p id="locatorEmptyTitle" data-i18n="locator.emptyTitle">还没有拾取元素</p>
+          <p class="hint" id="locatorEmptyHint" data-i18n="locator.emptyHint">点击“拾取元素”，然后在被调试页面中点击目标控件。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QR Tab ============ -->
+  <div class="tab-content" id="tabQr">
+    <div class="qr-shell">
+      <section class="qr-card qr-input-card">
+        <div class="qr-card-head">
+          <div>
+            <h3 data-i18n="qr.title">二维码生成</h3>
+            <p data-i18n="qr.subtitle">输入网址、文本、Deep Link 或口令，插件会在本地生成二维码。</p>
+          </div>
+          <span class="badge" id="qrMeta">0 / 2953 bytes</span>
+        </div>
+        <label class="form-label" for="qrInput" data-i18n="qr.content">内容</label>
+        <textarea class="form-textarea qr-textarea" id="qrInput" rows="4" placeholder="https://example.com" data-i18n-placeholder="qr.placeholder"></textarea>
+        <div class="qr-actions">
+          <button class="btn btn-secondary" id="qrUseSelectedUrlBtn" type="button" data-i18n="qr.useSelectedUrl">使用当前请求 URL</button>
+          <button class="btn btn-secondary" id="qrClearBtn" type="button" data-i18n="common.clear">清空</button>
+        </div>
+        <div class="qr-status" id="qrStatus" data-i18n="qr.emptyHint">输入内容后会自动生成二维码。</div>
+      </section>
+
+      <section class="qr-card qr-preview-card">
+        <div class="qr-card-head qr-preview-head">
+          <div>
+            <h3 data-i18n="qr.preview">扫码预览</h3>
+            <p data-i18n="qr.privacy">本地生成，不会把内容发送到第三方接口。</p>
+          </div>
+          <div class="qr-actions qr-preview-actions">
+            <button class="btn btn-secondary" id="qrCopyBtn" type="button" data-i18n="qr.copyPng">复制 PNG</button>
+            <button class="btn btn-primary" id="qrDownloadBtn" type="button" data-i18n="qr.downloadPng">下载 PNG</button>
+          </div>
+        </div>
+        <div class="qr-canvas-wrap">
+          <canvas id="qrCanvas" width="320" height="320" aria-label="QR Code"></canvas>
+          <div class="qr-empty" id="qrEmpty" data-i18n="qr.emptyPreview">等待输入内容</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ Load Test Tab ============ -->
+  <div class="tab-content" id="tabLoadtest">
+    <div class="loadtest-shell">
+      <section class="loadtest-config">
+        <div class="loadtest-section-head">
+          <div>
+            <h3 data-i18n="loadtest.title">接口压测</h3>
+            <p data-i18n="loadtest.subtitle">仅向你有权限测试的接口发送请求。</p>
+          </div>
+          <button class="btn btn-secondary" id="loadtestImportBtn" type="button" data-i18n="loadtest.importSelected">导入当前请求</button>
+        </div>
+
+        <div class="loadtest-url-row">
+          <select class="form-select loadtest-method" id="loadtestMethod" aria-label="Method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+            <option>HEAD</option>
+            <option>OPTIONS</option>
+          </select>
+          <input class="form-input" id="loadtestUrl" type="url" placeholder="https://api.example.com/v1/health" data-i18n-placeholder="loadtest.urlPlaceholder" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="loadtest-form-grid">
+          <div class="loadtest-field loadtest-field-wide">
+            <label class="form-label" for="loadtestHeaders" data-i18n="loadtest.headers">Headers JSON</label>
+            <textarea class="form-textarea loadtest-code-input" id="loadtestHeaders" rows="6" spellcheck="false" placeholder='{"Authorization":"Bearer token"}' data-i18n-placeholder="loadtest.headersPlaceholder"></textarea>
+          </div>
+          <div class="loadtest-field loadtest-field-wide">
+            <label class="form-label" for="loadtestBody" data-i18n="loadtest.body">请求体</label>
+            <textarea class="form-textarea loadtest-code-input" id="loadtestBody" rows="6" spellcheck="false" placeholder='{"name":"demo"}' data-i18n-placeholder="loadtest.bodyPlaceholder"></textarea>
+          </div>
+          <div class="loadtest-field">
+            <label class="form-label" for="loadtestConcurrency" data-i18n="loadtest.concurrency">并发数</label>
+            <input class="form-input" id="loadtestConcurrency" type="number" min="1" max="50" step="1" value="5">
+          </div>
+          <div class="loadtest-field">
+            <label class="form-label" for="loadtestTotal" data-i18n="loadtest.total">总请求数</label>
+            <input class="form-input" id="loadtestTotal" type="number" min="1" max="5000" step="1" value="20">
+          </div>
+          <div class="loadtest-field">
+            <label class="form-label" for="loadtestTimeout" data-i18n="loadtest.timeout">超时 (ms)</label>
+            <input class="form-input" id="loadtestTimeout" type="number" min="100" max="120000" step="100" value="10000">
+          </div>
+        </div>
+
+        <div class="loadtest-actions">
+          <button class="btn btn-primary" id="loadtestStartBtn" type="button" data-i18n="loadtest.start">开始压测</button>
+          <button class="btn btn-danger" id="loadtestStopBtn" type="button" disabled data-i18n="loadtest.stop">停止</button>
+          <span class="loadtest-run-status" id="loadtestRunStatus" data-state="idle" data-i18n="loadtest.ready">等待开始</span>
+        </div>
+      </section>
+
+      <section class="loadtest-results">
+        <div class="loadtest-progress-head">
+          <span data-i18n="loadtest.progress">进度</span>
+          <strong id="loadtestProgressText">0 / 0</strong>
+        </div>
+        <div class="loadtest-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="loadtest-progress-bar" id="loadtestProgressBar"></div>
+        </div>
+
+        <div class="loadtest-metrics">
+          <div class="loadtest-metric"><span data-i18n="loadtest.success">成功</span><strong id="loadtestSuccess">0</strong></div>
+          <div class="loadtest-metric"><span data-i18n="loadtest.failed">失败</span><strong id="loadtestFailed">0</strong></div>
+          <div class="loadtest-metric"><span data-i18n="loadtest.successRate">成功率</span><strong id="loadtestSuccessRate">0%</strong></div>
+          <div class="loadtest-metric"><span>RPS</span><strong id="loadtestRps">0</strong></div>
+          <div class="loadtest-metric"><span data-i18n="loadtest.average">平均延迟</span><strong id="loadtestAverage">0 ms</strong></div>
+          <div class="loadtest-metric"><span>P95</span><strong id="loadtestP95">0 ms</strong></div>
+          <div class="loadtest-metric"><span data-i18n="loadtest.minimum">最小延迟</span><strong id="loadtestMinimum">0 ms</strong></div>
+          <div class="loadtest-metric"><span data-i18n="loadtest.maximum">最大延迟</span><strong id="loadtestMaximum">0 ms</strong></div>
+        </div>
+
+        <div class="loadtest-result-grid">
+          <div class="loadtest-result-panel">
+            <h4 data-i18n="loadtest.statusCodes">HTTP 状态码</h4>
+            <div class="loadtest-result-list" id="loadtestStatusCodes"><span class="loadtest-empty-value">-</span></div>
+          </div>
+          <div class="loadtest-result-panel">
+            <h4 data-i18n="loadtest.recentErrors">最近错误</h4>
+            <div class="loadtest-result-list" id="loadtestErrors"><span class="loadtest-empty-value">-</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="contextMenu">
+    <div class="ctx-item"><span class="ctx-icon">✦</span> <span data-i18n="mock.importTo">导入到 Mock</span></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+  <div class="time-tooltip" id="timeTooltip" style="display:none"></div>
+  <div class="import-menu floating" id="floatingImportMenu" style="display:none">
+    <button class="import-menu-item" data-import-target="replay" data-i18n="replay.import">导入 Replay</button>
+    <button class="import-menu-item" data-import-target="mock" data-i18n="mock.import">导入 Mock</button>
+    <button class="import-menu-item" data-import-target="beacon" data-i18n="beacon.import">导入 Beacon</button>
+    <button class="import-menu-item" data-import-target="cookies" data-i18n="cookies.import">导入 Cookies</button>
+  </div>
+
+  <!-- Modal (shared) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" data-i18n="mock.modalNew">新建规则</h2>
+        <button class="modal-close" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="form-label" data-i18n="mock.ruleName">规则名称</label>
+          <input type="text" class="form-input" id="ruleName" placeholder="例如：用户信息接口" data-i18n-placeholder="mock.ruleNamePlaceholder">
+        </div>
+        <div class="form-row">
+          <label class="form-label" data-i18n="mock.urlPath">URL 路径</label>
+          <input type="text" class="form-input" id="urlPattern" placeholder="/api/user/info">
+        </div>
+        <div class="form-row">
+          <label class="form-label" data-i18n="mock.responseBody">响应体</label>
+          <textarea class="form-textarea" id="responseBody" rows="14" placeholder='{"data": "mock数据"}'></textarea>
+          <div class="textarea-actions">
+            <div class="find-bar">
+              <input type="text" class="find-input" id="findInput" placeholder="搜索..." data-i18n-placeholder="common.search">
+              <span class="find-result" id="findResult"></span>
+              <button class="find-btn" id="findPrevBtn" title="上一个" data-i18n-title="common.prev">▲</button>
+              <button class="find-btn" id="findNextBtn" title="下一个" data-i18n-title="common.next">▼</button>
+            </div>
+            <button class="btn btn-text" id="formatJsonBtn" data-i18n="replay.formatJson">格式化 JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelModalBtn" data-i18n="common.cancel">取消</button>
+        <button class="btn btn-danger" id="deleteRuleBtn" style="display:none" data-i18n="common.delete">删除</button>
+        <button class="btn btn-primary" id="saveRuleBtn" data-i18n="common.save">保存</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="compat.js"></script>
+<script src="qr-code.js"></script>
+<script src="locator-engine.js"></script>
+<script src="selenium-codegen.js"></script>
+<script src="devtools-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>API Studio locator performance smoke</title>
+<main id="fixture"></main>
+<pre id="result">running</pre>
+<script src="../src/shared/locator-engine.js"></script>
+<script>
+  (function () {
+    var fixture = document.getElementById('fixture');
+    var fragment = document.createDocumentFragment();
+    for (var index = 0; index < 2000; index += 1) {
+      var row = document.createElement('div');
+      row.className = 'result-row';
+      row.setAttribute('data-row-id', String(index));
+      var link = document.createElement('a');
+      link.href = '/record?id=' + index;
+      link.textContent = 'Record';
+      var badge = document.createElement('sup');
+      badge.className = 'result-badge';
+      badge.textContent = String(index % 10);
+      row.appendChild(link);
+      row.appendChild(badge);
+      fragment.appendChild(row);
+    }
+    fixture.appendChild(fragment);
+    var target = fixture.querySelector('[data-row-id="1500"] .result-badge');
+    var samples = [];
+    var result = null;
+    for (var sample = 0; sample < 50; sample += 1) {
+      var started = performance.now();
+      result = globalThis.ApiStudioLocatorEngine.inspect(target);
+      samples.push(performance.now() - started);
+    }
+    var total = samples.reduce(function (sum, value) { return sum + value; }, 0);
+    var report = {
+      fixtureRows: 2000,
+      iterations: samples.length,
+      averageMs: Number((total / samples.length).toFixed(3)),
+      maxMs: Number(Math.max.apply(Math, samples).toFixed(3)),
+      unique: result.unique,
+      candidateCount: result.alternatives.length,
+      recommendedType: result.recommendedType
+    };
+    if (!report.unique || report.candidateCount < 1) {
+      report.error = 'locator_not_unique';
+    }
+    document.getElementById('result').textContent = JSON.stringify(report);
+  }());
+</script>

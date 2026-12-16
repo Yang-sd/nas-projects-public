@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "Provider": {"required": ["providerId", "name", "kind", "sourceUrl"], "immutable": ["providerId"]},
+    "Capability": {"values": ["text", "image", "music", "speech", "multimodal", "embedding"]},
+    "Runtime": {"required": ["runtimeId", "providerId", "backend", "supportedDevices", "version"], "immutable": ["runtimeId", "version"]},
+    "ModelVersion": {"required": ["modelId", "providerId", "version", "capabilities", "runtimeId", "weightsSha256", "licenseReviewId"], "immutable": ["modelId", "version", "weightsSha256", "licenseReviewId"]},
+    "ModelRegistryEntry": {"required": ["modelId", "versions", "defaultVersion", "lifecycle", "rolloutPercent"], "lifecycle": ["standby", "canary", "active", "rolled_back", "quarantined"]}
+  },
+  "relationships": [
+    "Provider owns Runtime",
+    "Provider publishes ModelVersion",
+    "ModelVersion advertises one or more Capability values",
+    "ModelVersion runs on Runtime and records exact version/hash",
+    "ModelRegistryEntry points to immutable ModelVersion records"
+  ],
+  "rules": [
+    "A model version cannot be edited in place; register a new version for changes.",
+    "Unreviewed license or missing weight hash cannot be active or routed.",
+    "Deleting a version requires no non-terminal Job reference."
+  ]
+}

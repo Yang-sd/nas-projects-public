@@ -1,0 +1,14 @@
+{
+  "decisionVersion": 1,
+  "asOf": "2026-08-22",
+  "policy": "No candidate is selected until license gate, pinned-weight evidence and capability benchmark all pass.",
+  "capabilities": {
+    "text": {"preferred": null, "backup": null, "challenger": null, "candidates": ["qwen3.8-official-repo", "kimi-k3-official-repo", "qwen3.6-unverified", "glm-5.2-unverified"]},
+    "image": {"preferred": null, "backup": null, "challenger": null, "candidates": ["qwen-image-official-repo", "hunyuan-image-3-official-repo", "hunyuan-image-2-1-official-repo"]},
+    "music": {"preferred": null, "backup": null, "challenger": null, "candidates": ["ace-step-1-5-official-repo", "yue-official-repo", "heartmula-official-repo"]},
+    "multimodal": {"preferred": null, "backup": null, "challenger": null, "candidates": ["qwen3-omni-official", "qwen3guard-official"]},
+    "speech": {"preferred": null, "backup": null, "challenger": null, "candidates": ["qwen3-asr-official", "qwen3-tts-official"]},
+    "embedding": {"preferred": null, "backup": null, "challenger": null, "candidates": ["qwen3-embedding-official"]}
+  },
+  "promotionGates": ["license_allowed", "weights_sha256_pinned", "representative_quality_benchmark", "target_device_latency_and_memory", "rollback_candidate"]
+}

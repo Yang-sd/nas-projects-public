@@ -1,0 +1,351 @@
+name: nas-ai-task-hub
+
+x-default-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: nas-ai-ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 5m
+      OLLAMA_MAX_LOADED_MODELS: 1
+      OLLAMA_NUM_PARALLEL: 1
+      OLLAMA_MAX_QUEUE: 4
+      OLLAMA_NO_CLOUD: "true"
+    volumes:
+      - ./data/ollama:/root/.ollama
+    expose:
+      - "11434"
+    networks:
+      - runtime_internal
+    mem_limit: 8g
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list >/dev/null"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  cc-switch:
+    build:
+      context: .
+      dockerfile: docker/cc-switch/Dockerfile
+      args:
+        CC_SWITCH_VERSION: "5.10.1"
+        CC_SWITCH_SHA256: "be6836eb42cf6747b3830b15d87902fc6a1331c35263aa7590ed0a37a4430790"
+    container_name: nas-ai-cc-switch
+    restart: unless-stopped
+    environment:
+      CC_SWITCH_PROVIDER_ID: ${CC_SWITCH_PROVIDER_ID:-primary}
+      CC_SWITCH_PROVIDER_NAME: ${CC_SWITCH_PROVIDER_NAME:-Primary Provider}
+      CC_SWITCH_PROVIDER_BASE_URL: ${CC_SWITCH_PROVIDER_BASE_URL:-https://api.openai.com/v1}
+      CC_SWITCH_PROVIDER_MODEL: ${CC_SWITCH_PROVIDER_MODEL:-gpt-5.4}
+      CC_SWITCH_PROVIDER_API_FORMAT: ${CC_SWITCH_PROVIDER_API_FORMAT:-responses}
+      CC_SWITCH_PROVIDER_API_KEY_FILE: /run/secrets/provider_api_key
+      CC_SWITCH_LISTEN_ADDRESS: 0.0.0.0
+      CC_SWITCH_LISTEN_PORT: 15722
+    secrets:
+      - provider_api_key
+    volumes:
+      - ./data/cc-switch:/var/lib/cc-switch
+      - ./data/codex-control:/var/lib/codex
+    networks:
+      - runtime_internal
+      - provider_egress
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-qO-", "http://127.0.0.1:15722/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  worker:
+    image: nas-ai-task-hub-worker:pg-compat
+    build:
+      context: .
+      dockerfile: docker/worker/Dockerfile.pg-compat
+    container_name: nas-ai-codex-worker
+    restart: unless-stopped
+    depends_on:
+      cc-switch:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    environment:
+      AI_HUB_HOST: 0.0.0.0
+      AI_HUB_PORT: 8080
+      AI_HUB_TOKEN_FILE: /run/secrets/ai_hub_token
+      AI_HUB_AGENT_TOKEN_FILE: /run/secrets/ai_hub_agent_token
+      AI_HUB_DATA_ROOT: /data
+      AI_HUB_EXECUTOR: ${AI_HUB_EXECUTOR:-codex}
+      AI_HUB_ENV: ${AI_HUB_ENV:-production}
+      AI_HUB_DATABASE_BACKEND: ${AI_HUB_DATABASE_BACKEND:-postgresql}
+      AI_HUB_DATABASE_URL: ${AI_HUB_DATABASE_URL:-}
+      CC_SWITCH_BASE_URL: http://cc-switch:15722
+      CC_SWITCH_CODEX_BASE_URL: http://cc-switch:15722/v1
+      CC_SWITCH_INTERNAL_TOKEN: cc-switch-internal
+      CODEX_MODEL: ${CC_SWITCH_PROVIDER_MODEL:-gpt-5.4}
+      CODEX_REASONING_EFFORT: ${CODEX_REASONING_EFFORT:-medium}
+      CODEX_SAFE_SANDBOX: ${CODEX_SAFE_SANDBOX:-read-only}
+      CODEX_AGENT_SANDBOX: ${CODEX_AGENT_SANDBOX:-danger-full-access}
+      CODEX_APPROVAL_POLICY: ${CODEX_APPROVAL_POLICY:-never}
+      AI_HUB_PROMPT_ROOT: /app/prompts
+      AI_HUB_PROMPT_VERSION: ${AI_HUB_PROMPT_VERSION:-v1}
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-8192}
+      OLLAMA_MAX_DOCUMENT_CHARS: ${OLLAMA_MAX_DOCUMENT_CHARS:-40000}
+      JOB_MAX_QUEUE: ${JOB_MAX_QUEUE:-20}
+      JOB_TIMEOUT_SECONDS: ${JOB_TIMEOUT_SECONDS:-900}
+      JOB_MAX_TIMEOUT_SECONDS: ${JOB_MAX_TIMEOUT_SECONDS:-1800}
+      JOB_CANCELLATION_GRACE_SECONDS: ${JOB_CANCELLATION_GRACE_SECONDS:-5}
+      JOB_WORKER_POLL_MILLISECONDS: ${JOB_WORKER_POLL_MILLISECONDS:-250}
+      JOB_MAX_ATTEMPTS: ${JOB_MAX_ATTEMPTS:-2}
+      JOB_RETRY_BACKOFF_SECONDS: ${JOB_RETRY_BACKOFF_SECONDS:-2}
+      AI_HUB_RATE_LIMIT_PER_MINUTE: ${AI_HUB_RATE_LIMIT_PER_MINUTE:-60}
+      AI_HUB_MAX_REQUEST_BYTES: ${AI_HUB_MAX_REQUEST_BYTES:-1048576}
+      AI_HUB_MAX_PROMPT_CHARS: ${AI_HUB_MAX_PROMPT_CHARS:-100000}
+      AI_HUB_MAX_INPUT_FILE_BYTES: ${AI_HUB_MAX_INPUT_FILE_BYTES:-10485760}
+      AI_HUB_ARTIFACT_RETENTION_DAYS: ${AI_HUB_ARTIFACT_RETENTION_DAYS:-30}
+      AI_HUB_MINIMUM_FREE_BYTES: ${AI_HUB_MINIMUM_FREE_BYTES:-2147483648}
+      AI_HUB_MODEL_ALIASES_JSON: ${AI_HUB_MODEL_ALIASES_JSON:-}
+      CC_SWITCH_FALLBACK_BASE_URL: ${CC_SWITCH_FALLBACK_BASE_URL:-}
+      DIRECT_MAX_ATTEMPTS: ${DIRECT_MAX_ATTEMPTS:-2}
+      DIRECT_TIMEOUT_SECONDS: ${DIRECT_TIMEOUT_SECONDS:-180}
+      DIRECT_CACHE_TTL_SECONDS: ${DIRECT_CACHE_TTL_SECONDS:-3600}
+      ALIAS_DAILY_TOKEN_LIMIT: ${ALIAS_DAILY_TOKEN_LIMIT:-1000000}
+      ALIAS_MONTHLY_TOKEN_LIMIT: ${ALIAS_MONTHLY_TOKEN_LIMIT:-20000000}
+      CLIENT_DAILY_TOKEN_LIMIT: ${CLIENT_DAILY_TOKEN_LIMIT:-2000000}
+      AI_HUB_ENABLE_DASHBOARD: ${AI_HUB_ENABLE_DASHBOARD:-true}
+    secrets:
+      - ai_hub_token
+      - ai_hub_agent_token
+    volumes:
+      - ./data/worker:/data
+    expose:
+      - "8080"
+    networks:
+      - runtime_internal
+      - agent_egress
+      - platform_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+      - /home/worker/.codex:size=8m,uid=10001,gid=10001,mode=0700
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETGID
+      - SETUID
+    mem_limit: 2g
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2).read()"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 20s
+
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/gateway/Dockerfile
+    container_name: nas-ai-task-gateway
+    restart: unless-stopped
+    depends_on:
+      worker:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AI_HUB_HOST_PORT:-8190}:8080"
+    networks:
+      - client_access
+      - runtime_internal
+    read_only: true
+    cap_drop:
+      - ALL
+    mem_limit: 64m
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+
+  ai-news-redis:
+    image: redis:7.4-alpine
+    container_name: nas-ai-news-redis
+    profiles:
+      - production-scale
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --save
+      - "60"
+      - "1000"
+      - --maxmemory
+      - 192mb
+      - --maxmemory-policy
+      - noeviction
+    volumes:
+      - ./data/ai-news-redis:/data
+    expose:
+      - "6379"
+    networks:
+      - news_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  ai-news:
+    build:
+      context: ..
+      dockerfile: nas-ai-task-hub/docker/ai-news/Dockerfile
+    container_name: nas-ai-news
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_healthy
+    environment:
+      AI_HUB_BASE_URL: http://nas-ai-task-gateway:8080
+      AI_HUB_TOKEN_SOURCE_FILE: /run/secrets/ai_hub_token
+      AI_HUB_TOKEN_FILE: /tmp/ai_hub_token
+      AI_NEWS_HOST: 0.0.0.0
+      AI_NEWS_PORT: 8091
+      AI_NEWS_UNIFIED_AUTH_ENABLED: "${AI_NEWS_UNIFIED_AUTH_ENABLED:-true}"
+      AI_NEWS_UNIFIED_AUTH_URL: "${AI_NEWS_UNIFIED_AUTH_URL:-http://192.0.2.10:8091/sso/api/me}"
+      AI_NEWS_UNIFIED_LOGIN_URL: "${AI_NEWS_UNIFIED_LOGIN_URL:-https://gantt.example.com/sso/login}"
+      ACCOUNT_CENTER_COOKIE_NAME: "${ACCOUNT_CENTER_COOKIE_NAME:-exampleuser_session}"
+      AI_NEWS_DATABASE_URL: "${AI_NEWS_DATABASE_URL:?set AI_NEWS_DATABASE_URL to the shared PostgreSQL DSN}"
+      AI_NEWS_ADMIN_TOKEN_FILE: /run/secrets/ai_news_admin_token
+      AI_NEWS_FAST_ENGINE: ${AI_NEWS_FAST_ENGINE:-local}
+      AI_NEWS_DEEP_ENGINE: ${AI_NEWS_DEEP_ENGINE:-cloud}
+      AI_NEWS_FAST_TIMEOUT_SECONDS: ${AI_NEWS_FAST_TIMEOUT_SECONDS:-240}
+      AI_NEWS_FEEDS: ${AI_NEWS_FEEDS:-}
+      AI_NEWS_FULL_TEXT_ONLY: ${AI_NEWS_FULL_TEXT_ONLY:-true}
+      AI_NEWS_FEED_INTERVAL_SECONDS: ${AI_NEWS_FEED_INTERVAL_SECONDS:-600}
+      AI_NEWS_FEED_INTERVALS_JSON: "${AI_NEWS_FEED_INTERVALS_JSON:-{}}"
+      AI_NEWS_AUTO_COLLECT: ${AI_NEWS_AUTO_COLLECT:-false}
+      AI_NEWS_COLLECTION_RETRY_ATTEMPTS: ${AI_NEWS_COLLECTION_RETRY_ATTEMPTS:-3}
+      AI_NEWS_COLLECTION_RETRY_DELAY_SECONDS: ${AI_NEWS_COLLECTION_RETRY_DELAY_SECONDS:-1}
+      AI_NEWS_ROLLOUT_PERCENT: ${AI_NEWS_ROLLOUT_PERCENT:-20}
+      AI_NEWS_SOURCE_ROLLOUT_PERCENT: ${AI_NEWS_SOURCE_ROLLOUT_PERCENT:-100}
+      AI_NEWS_MAX_FEED_ARTICLES: ${AI_NEWS_MAX_FEED_ARTICLES:-30}
+      AI_NEWS_MAX_BATCH_ARTICLES: ${AI_NEWS_MAX_BATCH_ARTICLES:-12}
+      AI_NEWS_MAX_ARTICLE_CHARS: ${AI_NEWS_MAX_ARTICLE_CHARS:-120000}
+      AI_NEWS_MAX_ARTICLE_BYTES: ${AI_NEWS_MAX_ARTICLE_BYTES:-5000000}
+      AI_NEWS_FETCH_ARTICLE_BODIES: ${AI_NEWS_FETCH_ARTICLE_BODIES:-true}
+      AI_NEWS_BODY_BACKFILL_PER_RUN: ${AI_NEWS_BODY_BACKFILL_PER_RUN:-20}
+      AI_NEWS_TRANSLATION_ENGINE: ${AI_NEWS_TRANSLATION_ENGINE:-local}
+      AI_NEWS_TRANSLATION_TIMEOUT_SECONDS: ${AI_NEWS_TRANSLATION_TIMEOUT_SECONDS:-900}
+      AI_NEWS_TRANSLATION_CHUNK_CHARS: ${AI_NEWS_TRANSLATION_CHUNK_CHARS:-1600}
+      AI_NEWS_TRANSLATION_REVIEW: ${AI_NEWS_TRANSLATION_REVIEW:-true}
+      AI_NEWS_AUTO_TRANSLATE: ${AI_NEWS_AUTO_TRANSLATE:-true}
+      AI_NEWS_AUTO_TRANSLATE_INTERVAL_SECONDS: ${AI_NEWS_AUTO_TRANSLATE_INTERVAL_SECONDS:-30}
+      AI_NEWS_AUTO_TRANSLATE_BATCH_SIZE: ${AI_NEWS_AUTO_TRANSLATE_BATCH_SIZE:-1}
+      AI_NEWS_RETENTION_DAYS: ${AI_NEWS_RETENTION_DAYS:-90}
+      AI_NEWS_RETENTION_INTERVAL_SECONDS: ${AI_NEWS_RETENTION_INTERVAL_SECONDS:-86400}
+      AI_NEWS_FETCH_ARTICLE_IMAGES: ${AI_NEWS_FETCH_ARTICLE_IMAGES:-true}
+      AI_NEWS_IMAGE_BACKFILL_PER_RUN: ${AI_NEWS_IMAGE_BACKFILL_PER_RUN:-12}
+      AI_NEWS_INPUT_COST_PER_MILLION: ${AI_NEWS_INPUT_COST_PER_MILLION:-0}
+      AI_NEWS_OUTPUT_COST_PER_MILLION: ${AI_NEWS_OUTPUT_COST_PER_MILLION:-0}
+      AI_NEWS_MINIMUM_GRAY_DAYS: ${AI_NEWS_MINIMUM_GRAY_DAYS:-7}
+      AI_NEWS_MINIMUM_SUCCESS_RATE: ${AI_NEWS_MINIMUM_SUCCESS_RATE:-0.9}
+      AI_NEWS_MINIMUM_REVIEW_SCORE: ${AI_NEWS_MINIMUM_REVIEW_SCORE:-3.5}
+      AI_NEWS_ANALYSIS_DAILY_LIMIT: ${AI_NEWS_ANALYSIS_DAILY_LIMIT:-20}
+      AI_NEWS_ANALYSIS_USER_DAILY_LIMIT: ${AI_NEWS_ANALYSIS_USER_DAILY_LIMIT:-5}
+      AI_NEWS_ANALYSIS_MINIMUM_SOURCES: ${AI_NEWS_ANALYSIS_MINIMUM_SOURCES:-2}
+      AI_NEWS_ANALYSIS_MINIMUM_CHARS: ${AI_NEWS_ANALYSIS_MINIMUM_CHARS:-500}
+      AI_NEWS_ANALYSIS_TIMEOUT_SECONDS: ${AI_NEWS_ANALYSIS_TIMEOUT_SECONDS:-900}
+      AI_NEWS_ANALYSIS_FALLBACK_ENGINE: ${AI_NEWS_ANALYSIS_FALLBACK_ENGINE:-local}
+      AI_NEWS_POSTGRES_SEARCH_DSN: ${AI_NEWS_POSTGRES_SEARCH_DSN:-}
+      AI_NEWS_POSTGRES_CONNECT_TIMEOUT_SECONDS: ${AI_NEWS_POSTGRES_CONNECT_TIMEOUT_SECONDS:-5}
+    secrets:
+      - ai_hub_token
+      - ai_news_admin_token
+    volumes:
+      - ./data/ai-news:/data
+    ports:
+      - "${AI_NEWS_BIND_ADDRESS:-0.0.0.0}:${AI_NEWS_HOST_PORT:-8191}:8091"
+    networks:
+      - client_access
+      - news_egress
+      - news_internal
+      - platform_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETGID
+      - SETUID
+    mem_limit: 256m
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/healthz', timeout=2).read()"]
+      interval: 20s
+      timeout: 4s
+      retries: 5
+      start_period: 10s
+
+networks:
+  client_access:
+    name: nas-ai-client-access
+  runtime_internal:
+    internal: true
+  provider_egress:
+  agent_egress:
+  news_egress:
+  news_internal:
+    internal: true
+  platform_internal:
+    external: true
+    name: nas-platform-internal
+
+secrets:
+  ai_hub_token:
+    file: ./secrets/ai_hub_token
+  ai_news_admin_token:
+    file: ./secrets/ai_news_admin_token
+  provider_api_key:
+    file: ./secrets/provider_api_key
+  ai_hub_agent_token:
+    file: ./secrets/ai_hub_agent_token

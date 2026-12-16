@@ -1,0 +1,67 @@
+{
+  "catalogVersion": 1,
+  "client": "ai-novel-studio",
+  "language": "zh-CN",
+  "tasks": [
+    {
+      "id": "novel.story_plan",
+      "name": "故事规划",
+      "serviceOwner": "ai-novel-studio",
+      "capability": "text",
+      "execution": "async_job",
+      "input": ["premise", "storyBible", "targetWords", "chapterCount", "constraints"],
+      "output": ["outline", "chapterBeats", "characterArcs", "openQuestions"],
+      "provenance": ["modelId", "promptVersion", "inputRevision", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_project_policy"
+    },
+    {
+      "id": "novel.chapter_continue",
+      "name": "章节续写",
+      "serviceOwner": "ai-novel-studio",
+      "capability": "text",
+      "execution": "async_job",
+      "input": ["storyBible", "recentChapters", "chapterSummary", "targetWords", "styleGuide", "constraints"],
+      "output": ["draftContent", "summary", "continuityNotes"],
+      "provenance": ["modelId", "promptVersion", "inputRevision", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_project_policy"
+    },
+    {
+      "id": "novel.proofread",
+      "name": "章节审校",
+      "serviceOwner": "ai-novel-studio",
+      "capability": "text",
+      "execution": "async_job",
+      "input": ["chapterRevision", "storyBible", "styleGuide", "rubric"],
+      "output": ["findings", "severityCounts", "suggestedRevision", "unresolvedQuestions"],
+      "provenance": ["modelId", "promptVersion", "inputRevision", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "inherit_project_policy"
+    },
+    {
+      "id": "novel.embedding",
+      "name": "Embedding 索引",
+      "serviceOwner": "local-ai-model-hub",
+      "capability": "embedding",
+      "execution": "async_job",
+      "input": ["documents", "chunking", "normalization", "embeddingModel"],
+      "output": ["vectors", "dimensions", "documentHashes", "modelId"],
+      "provenance": ["modelId", "modelVersion", "inputRevision", "createdAt"],
+      "retry": "idempotent",
+      "privacy": "local_only_by_default"
+    },
+    {
+      "id": "novel.export",
+      "name": "项目导出",
+      "serviceOwner": "ai-novel-studio",
+      "capability": null,
+      "execution": "local_sync",
+      "input": ["projectId", "format", "includeRevisionHistory", "includeStoryBible"],
+      "output": ["artifactId", "downloadUrl", "sha256", "mimeType", "byteLength"],
+      "provenance": ["projectVersion", "createdAt"],
+      "retry": "safe_repeat",
+      "privacy": "local_only"
+    }
+  ]
+}

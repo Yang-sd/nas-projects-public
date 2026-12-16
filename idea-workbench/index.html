@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f5" />
+    <title>Ideas 2.0 · Product Development OS</title>
+    <script src="theme.js?v=20260816"></script>
+    <script src="performance.js?v=20260816" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js" async></script>
+    <link rel="stylesheet" href="styles.css?v=20261101-project-docs" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+          <div>
+            <div class="brand-name">Ideas 2.0</div>
+            <div class="brand-caption">PRODUCT DEVELOPMENT OS</div>
+          </div>
+          <button class="icon-button mobile-close" id="closeSidebar" type="button" aria-label="关闭菜单">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <button class="capture-button" id="openCapture" type="button">
+          <i data-lucide="plus"></i>
+          <span>记录一个想法</span>
+          <kbd>N</kbd>
+        </button>
+
+        <nav class="side-nav" aria-label="想法分类">
+          <div class="nav-label">工作区</div>
+          <a class="nav-item is-active" data-view="all" href="#/all">
+            <span class="nav-icon"><i data-lucide="inbox"></i></span>
+            <span>全部想法</span>
+            <span class="nav-count" data-count="all">0</span>
+          </a>
+          <a class="nav-item" data-view="inbox" href="#/inbox">
+            <span class="nav-icon"><i data-lucide="lightbulb"></i></span>
+            <span>收件箱</span>
+            <span class="nav-count" data-count="inbox">0</span>
+          </a>
+          <a class="nav-item" data-view="try" href="#/try">
+            <span class="nav-icon"><i data-lucide="flask-conical"></i></span>
+            <span>准备尝试</span>
+            <span class="nav-count" data-count="try">0</span>
+          </a>
+          <a class="nav-item" data-view="later" href="#/later">
+            <span class="nav-icon"><i data-lucide="archive"></i></span>
+            <span>以后再说</span>
+            <span class="nav-count" data-count="later">0</span>
+          </a>
+          <a class="nav-item" data-view="done" href="#/done">
+            <span class="nav-icon"><i data-lucide="circle-check"></i></span>
+            <span>已完成</span>
+            <span class="nav-count" data-count="done">0</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-label">研发</div>
+        <a class="nav-item" data-view="dashboard" href="#/dashboard">
+          <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span>
+          <span>研发驾驶舱</span>
+          <span class="nav-count" data-count="projects">0</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-label">节奏</div>
+        <a class="nav-item" data-view="weekly" href="#/weekly">
+          <span class="nav-icon"><i data-lucide="calendar-days"></i></span>
+          <span>本周复盘</span>
+          <span class="nav-dot"></span>
+        </a>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-footer">
+          <div class="privacy-note"><i data-lucide="database"></i><span>数据保存在 NAS</span></div>
+          <div class="sidebar-actions">
+            <button class="plain-action" id="exportData" type="button"><i data-lucide="download"></i>导出</button>
+            <button class="plain-action" id="importDataButton" type="button"><i data-lucide="upload"></i>导入</button>
+            <input id="importData" type="file" accept="application/json" hidden />
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="openSidebar" type="button" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb"><span>我的工作区</span><i data-lucide="chevron-right"></i><strong id="breadcrumbTitle">全部想法</strong></div>
+          <div class="topbar-actions">
+            <div class="global-theme-switcher" role="group" aria-label="主题">
+              <button type="button" data-theme-value="light" aria-label="浅色主题" data-tooltip="浅色主题"><i data-lucide="sun"></i></button>
+              <button type="button" data-theme-value="system" aria-label="跟随系统" data-tooltip="跟随系统"><i data-lucide="monitor"></i></button>
+              <button type="button" data-theme-value="dark" aria-label="深色主题" data-tooltip="深色主题"><i data-lucide="moon"></i></button>
+            </div>
+            <div class="save-status"><span class="save-dot"></span><span id="saveStatus">连接 NAS 中...</span></div>
+            <button class="icon-button" id="helpButton" type="button" data-tooltip="查看快捷键" aria-label="查看快捷键"><i data-lucide="circle-help"></i></button>
+            <div class="avatar" aria-label="你的工作区">Y</div>
+          </div>
+        </header>
+
+        <div class="workspace" id="pageContent" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="captureModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="captureTitle">
+        <div class="modal-head">
+          <div><p class="eyebrow">QUICK CAPTURE</p><h2 id="captureTitle">接住一个想法</h2></div>
+          <button class="icon-button" id="closeCapture" type="button" aria-label="关闭"><i data-lucide="x"></i></button>
+        </div>
+        <p class="modal-intro">先写下来，不用想得很完整。你可以在之后的整理里补充。</p>
+        <form id="captureForm">
+          <label class="field-label" for="captureTitleInput">一句话说清楚它 <span>*</span></label>
+          <input class="text-input input-large" id="captureTitleInput" name="title" required maxlength="80" placeholder="例如：做一个帮我拆下一步的小工具" />
+          <label class="field-label" for="captureProblemInput">它想解决什么问题？</label>
+          <textarea class="text-input" id="captureProblemInput" name="problem" rows="3" maxlength="260" placeholder="谁遇到了什么不方便？"></textarea>
+          <div class="form-row">
+            <div><label class="field-label" for="captureStatusInput">先放到</label><select class="text-input" id="captureStatusInput" name="status"><option value="inbox">收件箱</option><option value="try">准备尝试</option><option value="later">以后再说</option></select></div>
+            <div><label class="field-label" for="captureTagInput">标签 <span class="optional">可选</span></label><input class="text-input" id="captureTagInput" name="tags" placeholder="产品, 学习" /></div>
+          </div>
+          <div class="capture-next"><i data-lucide="move-right"></i><div><strong>下一步以后再补</strong><span>现在只需要让它不再从脑海里消失。</span></div></div>
+          <div class="modal-actions"><button class="button ghost-button" id="cancelCapture" type="button">先不记录</button><button class="button primary-button" type="submit"><i data-lucide="save"></i>放进我的工作区</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="shortcutsModal" hidden>
+      <section class="modal shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+        <div class="modal-head"><div><p class="eyebrow">SHORTCUTS</p><h2 id="shortcutsTitle">让记录更顺手</h2></div><button class="icon-button" id="closeShortcuts" type="button" aria-label="关闭"><i data-lucide="x"></i></button></div>
+        <div class="shortcut-row"><kbd>N</kbd><span>记录一个新想法</span></div>
+        <div class="shortcut-row"><kbd>/</kbd><span>聚焦搜索框</span></div>
+        <div class="shortcut-row"><kbd>Esc</kbd><span>关闭弹窗</span></div>
+        <div class="shortcut-row"><kbd>⌘ / Ctrl</kbd><span>快速保存当前详情</span></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="projectDocsModal" hidden>
+      <section class="modal project-docs-modal" role="dialog" aria-modal="true" aria-labelledby="projectDocsTitle">
+        <div class="modal-head">
+          <div><p class="eyebrow">PROJECT KNOWLEDGE</p><h2 id="projectDocsTitle">项目文档</h2><p class="project-docs-name" id="projectDocsName"></p></div>
+          <button class="icon-button" id="closeProjectDocs" type="button" aria-label="关闭"><i data-lucide="x"></i></button>
+        </div>
+        <form id="projectDocsForm">
+          <div class="project-docs-grid">
+            <div class="project-doc-field project-doc-architecture-field"><label class="field-label" for="projectDocArchitecture">系统架构</label><textarea class="text-input" id="projectDocArchitecture" data-project-doc="architecture" rows="5" maxlength="12000" placeholder="应用分层、主要模块、数据流和关键技术"></textarea><div class="project-doc-diagram" id="projectDocArchitecturePreview"></div><div class="project-doc-diagram-actions"><label class="button compact-button ghost-button"><i data-lucide="image-plus"></i>上传架构图<input id="projectDocArchitectureImage" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden /></label><button class="icon-button danger-icon" id="removeProjectDocArchitecture" type="button" aria-label="删除系统架构图" data-tooltip="删除系统架构图"><i data-lucide="trash-2"></i></button><span id="projectDocArchitectureImageStatus" aria-live="polite"></span></div></div>
+            <div class="project-doc-field"><label class="field-label" for="projectDocStructure">目录与文件职责</label><textarea class="text-input" id="projectDocStructure" data-project-doc="structure" rows="5" maxlength="12000" placeholder="目录/文件路径，以及各自负责的功能"></textarea></div>
+            <div class="project-doc-field"><label class="field-label" for="projectDocApi">接口与任务</label><textarea class="text-input" id="projectDocApi" data-project-doc="api" rows="5" maxlength="12000" placeholder="主要 API、输入输出、定时任务和事件流"></textarea></div>
+            <div class="project-doc-field"><label class="field-label" for="projectDocDatabase">数据库</label><textarea class="text-input" id="projectDocDatabase" data-project-doc="database" rows="5" maxlength="12000" placeholder="数据库类型、核心表/集合、关系、迁移与备份"></textarea></div>
+            <div class="project-doc-field"><label class="field-label" for="projectDocServices">中间件与外部服务</label><textarea class="text-input" id="projectDocServices" data-project-doc="services" rows="5" maxlength="12000" placeholder="缓存、队列、对象存储、第三方服务及用途"></textarea></div>
+            <div class="project-doc-field"><label class="field-label" for="projectDocDeployment">运行与部署</label><textarea class="text-input" id="projectDocDeployment" data-project-doc="deployment" rows="5" maxlength="12000" placeholder="运行方式、环境配置、部署入口和运维注意事项"></textarea></div>
+            <div class="project-doc-field project-doc-field-wide"><label class="field-label" for="projectDocReuse">开发约定与复用经验</label><textarea class="text-input" id="projectDocReuse" data-project-doc="reuse" rows="4" maxlength="12000" placeholder="关键约定、常见问题，以及后续项目可以复用的实现"></textarea></div>
+          </div>
+          <section class="project-doc-links">
+            <div class="project-doc-links-head"><div><h3 class="field-label">相关文档与链接</h3><p>关联仓库、部署面板、设计稿或外部文档。</p></div><button class="button compact-button ghost-button" id="addProjectDocLink" type="button"><i data-lucide="plus"></i>添加链接</button></div>
+            <div id="projectDocLinks" class="project-doc-link-list"></div>
+          </section>
+          <div class="project-docs-footer"><span id="projectDocsUpdated" aria-live="polite"></span><div class="modal-actions"><button class="button ghost-button" id="cancelProjectDocs" type="button">取消</button><button class="button primary-button" type="submit"><i data-lucide="save"></i>保存项目文档</button></div></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js?v=20261101-project-docs"></script>
+  </body>
+</html>

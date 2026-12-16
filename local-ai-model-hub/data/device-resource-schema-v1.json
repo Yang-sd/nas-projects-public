@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "Device": {"required": ["deviceId", "kind", "architecture", "memoryBytes", "supportedBackends", "status"], "status": ["ready", "draining", "offline", "quarantined"]},
+    "ResourceSnapshot": {"required": ["snapshotId", "deviceId", "capturedAt", "cpuPercent", "memoryUsedBytes", "memoryAvailableBytes", "diskAvailableBytes", "temperatureC", "backendMetrics"]},
+    "WorkerLease": {"required": ["leaseId", "jobId", "workerId", "tokenHash", "issuedAt", "expiresAt", "heartbeatAt", "status"], "status": ["active", "expired", "released", "reclaimed"]},
+    "ModelResidency": {"required": ["residencyId", "deviceId", "modelVersionId", "loadedAt", "lastUsedAt", "memoryBytes", "pinned", "status"], "status": ["loading", "resident", "evicting", "evicted", "failed"]}
+  },
+  "rules": [
+    "ResourceSnapshot is observational and never grants capacity by itself.",
+    "WorkerLease token is stored as a hash; expiry or missing heartbeat makes the lease reclaimable.",
+    "ModelResidency is keyed by immutable ModelVersion and device; a model upgrade creates a new residency.",
+    "Do not schedule a job when the latest snapshot lacks configured headroom.",
+    "A worker cannot claim jobs while its Device is draining, offline or quarantined."
+  ],
+  "status": "contract"
+}

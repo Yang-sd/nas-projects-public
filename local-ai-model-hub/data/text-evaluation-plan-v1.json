@@ -1,0 +1,14 @@
+{
+  "evaluationVersion": 1,
+  "asOf": "2026-08-22",
+  "modelVersionId": null,
+  "suites": {
+    "chinese_novel": {"cases": 30, "metrics": ["coherence", "continuity", "styleFollowing", "lengthControl"], "scores": null},
+    "structured_output": {"cases": 30, "metrics": ["jsonValidity", "schemaCompliance", "fieldRecall", "constraintFollowing"], "scores": null},
+    "embedding": {"cases": 40, "metrics": ["retrievalRecallAtK", "ndcg", "dimensionConsistency", "normalizationConsistency"], "scores": null}
+  },
+  "fixedConditions": ["samePromptSet", "sameModelVersion", "sameRuntime", "sameDecodingParameters", "sameEmbeddingNormalization"],
+  "artifacts": ["rawOutputs", "perCaseScores", "aggregateReport", "failureTaxonomy"],
+  "promotionRule": "No model becomes preferred without suite scores, raw outputs and reviewer/benchmark provenance.",
+  "status": "plan_only"
+}

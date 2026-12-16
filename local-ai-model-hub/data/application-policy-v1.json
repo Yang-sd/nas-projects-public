@@ -1,0 +1,24 @@
+{
+  "contractVersion": 1,
+  "identity": ["applicationId", "displayName", "owner"],
+  "capabilities": {
+    "allowList": "explicit list of capability values; empty means no dispatch permission",
+    "modelAllowList": "optional model IDs; still subject to license and rollout gates",
+    "modes": ["auto", "quality", "speed", "privacy", "cost"]
+  },
+  "limits": {
+    "maxConcurrentJobs": {"minimum": 1, "scope": "application"},
+    "maxDailyJobs": {"minimum": 1, "scope": "UTC day"},
+    "maxInputBytes": {"minimum": 1, "scope": "one request"},
+    "maxOutputBytes": {"minimum": 1, "scope": "one result artifact"},
+    "maxArtifactBytes": {"minimum": 1, "scope": "application retained artifacts"},
+    "defaultTimeoutSeconds": {"minimum": 1, "maximum": 86400},
+    "maxAttempts": {"minimum": 1, "maximum": 10}
+  },
+  "scheduling": {
+    "priority": {"values": ["low", "normal", "high"], "default": "normal"},
+    "fairness": "priority cannot starve another application; scheduler records the decision",
+    "overLimit": "reject with a stable quota error; do not silently downgrade or queue without a bound"
+  },
+  "audit": ["applicationId", "jobId", "limit", "observed", "decision", "at"]
+}

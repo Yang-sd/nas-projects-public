@@ -1,0 +1,12 @@
+{
+  "contractVersion": 1,
+  "environments": {
+    "development": {"authDefault": false, "dataPath": "local", "secretSource": "developer-managed .env with chmod 600", "externalServices": "optional"},
+    "test": {"authDefault": true, "dataPath": "temporary fixture", "secretSource": "CI secret store", "externalServices": "ephemeral or mocked"},
+    "staging": {"authDefault": true, "dataPath": "dedicated volume", "secretSource": "deployment secret manager", "externalServices": "isolated dependencies"},
+    "production": {"authDefault": true, "dataPath": "operator backup volume", "secretSource": "deployment secret manager; never repository", "externalServices": "reviewed and monitored"}
+  },
+  "requiredVariables": ["HUB_ENV", "HUB_HOST", "HUB_PORT", "HUB_DATA_PATH", "HUB_LOG_LEVEL", "HUB_REQUIRE_AUTH", "HUB_MAX_BODY_BYTES"],
+  "secretVariables": ["HUB_POSTGRES_PASSWORD", "HUB_OBJECT_ACCESS_KEY", "HUB_OBJECT_SECRET_KEY", "HUB_API_SIGNING_SECRET"],
+  "rules": ["Never log secret values", "Never commit .env or private keys", "Production auth cannot be disabled by default", "Rotate secrets without changing application data"]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ideas.example.com/schemas/visual-review-v1.schema.json",
+  "title": "Ideas 2.0 Visual Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "uiImpact", "screenshots", "scorecard", "issues", "fixes"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "uiImpact": {"enum": ["none", "low", "medium", "high"]},
+    "previousReviewId": {"type": "string", "format": "uuid"},
+    "fixes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["viewport", "theme", "state", "moment", "url", "capturedAt", "consoleErrors", "horizontalOverflow", "accessibilityViolations"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "viewport": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["width", "height"],
+            "properties": {
+              "width": {"type": "integer", "minimum": 1},
+              "height": {"type": "integer", "minimum": 1}
+            }
+          },
+          "theme": {"enum": ["light", "dark", "system"]},
+          "state": {"type": "string", "minLength": 1},
+          "moment": {"enum": ["before", "after"]},
+          "url": {"type": "string", "minLength": 1},
+          "capturedAt": {"type": "string", "format": "date-time"},
+          "consoleErrors": {"$ref": "#/$defs/nonEmptyStrings"},
+          "horizontalOverflow": {"type": "boolean"},
+          "accessibilityViolations": {"$ref": "#/$defs/nonEmptyStrings"}
+        }
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hierarchy", "layout", "typography", "colorContrast", "consistency", "responsive", "accessibility", "interactionStates", "polish"],
+      "properties": {
+        "hierarchy": {"$ref": "#/$defs/score"},
+        "layout": {"$ref": "#/$defs/score"},
+        "typography": {"$ref": "#/$defs/score"},
+        "colorContrast": {"$ref": "#/$defs/score"},
+        "consistency": {"$ref": "#/$defs/score"},
+        "responsive": {"$ref": "#/$defs/score"},
+        "accessibility": {"$ref": "#/$defs/score"},
+        "interactionStates": {"$ref": "#/$defs/score"},
+        "polish": {"$ref": "#/$defs/score"}
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "severity", "title", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "category": {"enum": ["layout", "typography", "color_contrast", "consistency", "responsive", "accessibility", "interaction", "content", "performance"]},
+          "severity": {"enum": ["critical", "major", "minor"]},
+          "title": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1},
+          "screenshotId": {"type": ["string", "null"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "score": {"type": "number", "minimum": 0, "maximum": 10},
+    "nonEmptyStrings": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

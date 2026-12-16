@@ -1,0 +1,15 @@
+{
+  "budgetVersion": 1,
+  "asOf": "2026-08-22",
+  "status": "design_only",
+  "profiles": {
+    "single_job": {"concurrency": 1, "queueP95Seconds": 5, "successRateMinimum": 0.99, "peakMemoryHeadroomPercent": 20},
+    "warm": {"warmupRuns": 3, "loadP95Seconds": null, "firstTokenP95Seconds": null, "imageSecondsP95": null, "musicRealtimeFactorMaximum": null},
+    "cold_start": {"loadP95Seconds": null, "firstResultP95Seconds": null, "cleanupP95Seconds": null},
+    "mixed_concurrency": {"concurrency": 3, "fairnessMaxClaimDelta": 1, "queueP95Seconds": null, "errorRateMaximum": 0.01},
+    "long_stability": {"durationHours": 8, "memoryGrowthPercentMaximum": 5, "failureRateMaximum": 0.01, "stuckJobsMaximum": 0}
+  },
+  "measurement": ["sameModelVersion", "sameHardware", "fixedPromptOrAudioSet", "warmupSeparated", "rawEventsRetained"],
+  "promotionRule": "A runtime profile is promotable only when every applicable budget has measured evidence and no blocking incident.",
+  "statusNote": "Numeric latency and real-time budgets remain null until license-approved weights and target hardware are available."
+}

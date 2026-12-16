@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-08-21T19:53:11.992436Z",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "architecture": "arm64",
+  "modelIdentifier": "example-mac",
+  "chip": "Apple M1 Max",
+  "memoryBytes": 34359738368,
+  "memoryGiB": 32.0,
+  "cpuCount": 10,
+  "metalSupport": "Metal 4",
+  "disk": {
+    "mount": "/Users/exampleuser",
+    "totalBytes": 994662584320,
+    "usedBytes": 178001399808,
+    "availableBytes": 816661184512
+  },
+  "privacy": "serial number, UUID and user-identifying fields intentionally omitted",
+  "limitations": [
+    "Unified-memory pressure and per-process Metal allocation require a workload benchmark.",
+    "This probe does not claim model throughput or safe concurrent residency."
+  ]
+}

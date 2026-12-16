@@ -1,0 +1,28 @@
+{
+  "contractVersion": 1,
+  "modes": {
+    "sync_light": {
+      "useFor": "small, bounded local work whose result fits one response",
+      "response": "200 application/json",
+      "maxDurationSeconds": 30,
+      "capabilities": ["embedding"],
+      "cancellation": "request timeout or client disconnect"
+    },
+    "stream_text": {
+      "useFor": "incremental text generation where partial tokens are useful",
+      "response": "200 text/event-stream",
+      "capabilities": ["text"],
+      "events": ["job.started", "text.delta", "job.progress", "job.completed", "job.failed"],
+      "reconnect": "Last-Event-ID resumes from the last durable event; duplicate events are ignored by event ID",
+      "cancellation": "client sends the job cancel operation; worker stops cooperatively"
+    },
+    "async_heavy": {
+      "useFor": "long-running or artifact-producing work",
+      "response": "202 application/json with job ID",
+      "capabilities": ["text", "image", "music", "embedding"],
+      "poll": "GET /v1/jobs/{id}; clients may also subscribe to future event delivery",
+      "cancellation": "POST /v1/jobs/{id}/cancel"
+    }
+  },
+  "selection": "The client declares a mode; the server rejects a capability/mode mismatch instead of silently changing transport."
+}

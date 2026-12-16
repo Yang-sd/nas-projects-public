@@ -1,0 +1,36 @@
+{
+  "capturedAt": "2026-08-21T19:56:01.274509Z",
+  "host": "appuser@nas.example.net",
+  "filesystem": {
+    "path": "/var/services/homes/appuser/project",
+    "totalBytes": 15349525921792,
+    "usedBytes": 2801082634240,
+    "availableBytes": 12548443287552
+  },
+  "network": {
+    "interface": "eth1",
+    "speed": "1000Mb/s",
+    "duplex": "Full",
+    "linkDetected": true
+  },
+  "snapshots": {
+    "observedPaths": [],
+    "authoritativeCapability": "unknown",
+    "note": "A directory name containing snapshot is not evidence of Synology snapshot availability."
+  },
+  "gpu": {
+    "status": "not_detected",
+    "tools": [],
+    "usableForInference": false
+  },
+  "throughput": {
+    "bytes": 16777216,
+    "seconds": 0.868,
+    "mebibytesPerSecond": 18.432,
+    "exitCode": 0
+  },
+  "limitations": [
+    "The NAS is storage/control-plane only until a GPU is separately verified.",
+    "A single small SSH transfer is not a model-weight or sustained network benchmark."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "profileVersion": 1,
+  "profileId": "ace-step-xl",
+  "status": "planning_only",
+  "minimumMemoryGiB": 24,
+  "preferredDevices": ["cuda", "mlx"],
+  "fallbackDevices": ["cpu"],
+  "offload": {"cpu": true, "disk": false},
+  "limits": {"maxDurationSeconds": 300, "maxBatchSize": 1},
+  "gates": ["license_allowed", "weights_hash_verified", "device_memory_headroom", "temperature_budget", "audio_quality_benchmark"]
+}

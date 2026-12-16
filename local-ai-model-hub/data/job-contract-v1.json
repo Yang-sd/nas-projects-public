@@ -1,0 +1,52 @@
+{
+  "contractVersion": 1,
+  "request": {
+    "required": ["capability", "input"],
+    "optional": ["mode", "modelId", "requiredDevice", "timeoutSeconds", "maxAttempts", "idempotencyKey"],
+    "idempotency": "same key + same normalized request reuses the original job; changed payload is a conflict"
+  },
+  "statuses": {
+    "queued": {"terminal": false, "canCancel": true},
+    "loading": {"terminal": false, "canCancel": true},
+    "running": {"terminal": false, "canCancel": true},
+    "saving": {"terminal": false, "canCancel": true},
+    "completed": {"terminal": true, "canCancel": false},
+    "failed": {"terminal": true, "canCancel": false},
+    "cancelled": {"terminal": true, "canCancel": false},
+    "dead_letter": {"terminal": true, "canCancel": false}
+  },
+  "progress": {
+    "fields": ["percent", "phase", "message", "etaSeconds", "updatedAt"],
+    "percent": {"minimum": 0, "maximum": 100},
+    "etaSeconds": "optional non-negative integer; null when unknown",
+    "monotonic": "percent does not decrease within one attempt"
+  },
+  "cancellation": {
+    "endpoint": "POST /v1/jobs/{id}/cancel",
+    "acceptedFrom": ["queued", "loading", "running", "saving"],
+    "result": "cancelled",
+    "workerSignal": "best_effort_cooperative; lease is cleared immediately"
+  },
+  "errors": [
+    {"code": "invalid_input", "retryable": false},
+    {"code": "policy_blocked", "retryable": false},
+    {"code": "model_unavailable", "retryable": true},
+    {"code": "resource_exhausted", "retryable": true},
+    {"code": "worker_crash", "retryable": true},
+    {"code": "lease_expired", "retryable": true},
+    {"code": "timeout", "retryable": true},
+    {"code": "cancelled", "retryable": false}
+  ],
+  "retry": {
+    "retryable": "increment attempt and return to queued while attempt < maxAttempts",
+    "exhausted": "dead_letter with deadLetteredAt and lastError",
+    "resultCommit": "requires worker lease and a result idempotency key"
+  },
+  "taskProfiles": {
+    "text": {"phases": ["queued", "loading", "running", "saving"], "streaming": true},
+    "image": {"phases": ["queued", "loading", "running", "saving"], "streaming": false},
+    "music": {"phases": ["queued", "loading", "running", "saving"], "streaming": false},
+    "embedding": {"phases": ["queued", "loading", "running", "saving"], "streaming": false},
+    "export": {"phases": ["queued", "saving"], "streaming": false}
+  }
+}

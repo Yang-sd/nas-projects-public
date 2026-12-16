@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ideas.example.com/schemas/ai-brief-v1.schema.json",
+  "title": "Ideas 2.0 AI Brief payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "featureId", "facts", "policies"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "featureId": {"type": "string", "format": "uuid"},
+    "facts": {"type": "object"},
+    "policies": {"type": "object"}
+  }
+}

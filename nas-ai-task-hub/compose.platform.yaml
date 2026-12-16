@@ -1,0 +1,28 @@
+# Production overlay for the shared NAS business platform.
+# Apply only after platform-infra is healthy and the migration has passed.
+services:
+  worker:
+    environment:
+      AI_HUB_DATABASE_URL: ${AI_HUB_DATABASE_URL:?set AI_HUB_DATABASE_URL after migration}
+      AI_HUB_DATABASE_BACKEND: postgresql
+      AI_HUB_REDIS_URL: ${AI_HUB_REDIS_URL:?set AI_HUB_REDIS_URL after migration}
+    networks:
+      - runtime_internal
+      - agent_egress
+      - platform_internal
+
+  ai-news:
+    environment:
+      AI_NEWS_DATABASE_URL: ${AI_NEWS_DATABASE_URL:?set AI_NEWS_DATABASE_URL after migration}
+      AI_NEWS_REDIS_URL: ${AI_NEWS_REDIS_URL:?set AI_NEWS_REDIS_URL after migration}
+      PGOPTIONS: "-c search_path=news,public"
+    networks:
+      - client_access
+      - news_egress
+      - news_internal
+      - platform_internal
+
+networks:
+  platform_internal:
+    external: true
+    name: nas-platform-internal

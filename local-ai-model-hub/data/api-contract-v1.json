@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Local AI Model Hub API",
+    "version": "0.1.0",
+    "description": "Draft contract for the local-first control plane; provider execution is explicit."
+  },
+  "servers": [{"url": "http://127.0.0.1:8130"}],
+  "paths": {
+    "/healthz": {"get": {"responses": {"200": {"description": "healthy"}}}},
+    "/v1/contracts/jobs": {"get": {"responses": {"200": {"description": "job contract"}}}},
+    "/v1/models": {"get": {"responses": {"200": {"description": "model list"}}}, "post": {"responses": {"201": {"description": "model registered"}, "422": {"description": "validation error"}}}},
+    "/v1/router/dispatch": {"post": {"responses": {"202": {"description": "job created"}, "200": {"description": "idempotent reuse"}, "422": {"description": "route rejected"}}}},
+    "/v1/jobs/claim": {"post": {"responses": {"200": {"description": "claimed job or null"}}}},
+    "/v1/jobs/{id}": {"get": {"responses": {"200": {"description": "job state"}, "404": {"description": "not found"}}}},
+    "/v1/jobs/{id}/lease": {"post": {"responses": {"200": {"description": "lease renewed"}, "422": {"description": "lease rejected"}}}},
+    "/v1/jobs/{id}/result": {"post": {"responses": {"201": {"description": "result committed"}, "200": {"description": "duplicate result"}, "422": {"description": "result rejected"}}}},
+    "/v1/jobs/{id}/cancel": {"post": {"responses": {"202": {"description": "cancelled"}}}}
+  },
+  "events": {
+    "job": ["job.started", "job.progress", "job.lease_expired", "job.retrying", "job.completed", "job.failed", "job.cancelled"],
+    "result": ["result.accepted", "result.duplicate", "result.rejected"],
+    "required": ["eventId", "eventType", "jobId", "at"],
+    "ordering": "eventId is unique per job; clients deduplicate and persist the last seen ID"
+  },
+  "errors": [
+    {"code": "invalid_input", "http": 422, "retryable": false},
+    {"code": "idempotency_conflict", "http": 422, "retryable": false},
+    {"code": "model_not_found", "http": 422, "retryable": false},
+    {"code": "model_license_not_reviewed", "http": 422, "retryable": false},
+    {"code": "privacy_requires_local_model", "http": 422, "retryable": false},
+    {"code": "lease_mismatch", "http": 422, "retryable": true},
+    {"code": "lease_expired", "http": 422, "retryable": true},
+    {"code": "result_already_submitted", "http": 422, "retryable": false},
+    {"code": "quota_exceeded", "http": 429, "retryable": true}
+  ],
+  "sdkExamples": {
+    "python": "requests.post(base + '/v1/router/dispatch', json=payload, timeout=10)",
+    "typescript": "await fetch(base + '/v1/router/dispatch', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(payload)})"
+  }
+}

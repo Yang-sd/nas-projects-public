@@ -1,0 +1,14 @@
+{
+  "architectureVersion": 1,
+  "documents": ["architecture-boundaries-v1.json", "model-registry-schema-v1.json", "job-artifact-schema-v1.json", "device-resource-schema-v1.json", "postgres-schema-v1.json", "redis-queue-contract-v1.json", "storage-path-contract-v1.json"],
+  "requestSequence": ["Gateway authenticates and validates", "Control Plane selects model and creates Job", "Queue exposes claim", "Worker leases and executes", "Data Plane stores result", "Control Plane commits event/result", "Gateway returns/polls status"],
+  "failureBoundaries": [
+    {"failure": "gateway_restart", "impact": "in-flight Job state remains in control-plane store", "recovery": "client retries with idempotency key"},
+    {"failure": "worker_crash", "impact": "lease expires", "recovery": "reclaim and retry/dead-letter"},
+    {"failure": "storage_copy_error", "impact": "artifact remains hot or migration failed", "recovery": "hash-verified bounded retry"},
+    {"failure": "model_license_revoked", "impact": "version quarantined", "recovery": "stop new claims and rollback to reviewed version"},
+    {"failure": "database_unavailable", "impact": "dispatch/commit rejected closed", "recovery": "health gate and operator restore"}
+  ],
+  "dataOwnership": {"controlPlane": ["registry", "routing", "jobs", "events", "leases"], "client": ["prompts", "novel/image/music business documents"], "operator": ["artifacts", "datasets", "backups"]},
+  "status": "architecture_baseline"
+}

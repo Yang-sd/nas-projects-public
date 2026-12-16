@@ -1,0 +1,23 @@
+{
+  "governanceVersion": 1,
+  "decisionRecord": {
+    "owner": "operator",
+    "scope": "local-ai-model-hub capability registry",
+    "selectionFile": "data/model-selection-decision-v1.json",
+    "currentDecision": "no production defaults selected",
+    "reason": "candidate licenses, weight evidence and target-device benchmarks are incomplete"
+  },
+  "risks": [
+    {"id": "license-unknown", "severity": "high", "status": "open", "mitigation": "LicenseGate blocks download and registration until code/weights/use evidence is complete."},
+    {"id": "weight-integrity-missing", "severity": "high", "status": "open", "mitigation": "Require pinned weight SHA-256 and file manifest before verification."},
+    {"id": "quality-unmeasured", "severity": "medium", "status": "open", "mitigation": "Run representative capability benchmark before selecting preferred/backup."},
+    {"id": "hardware-capacity-unmeasured", "severity": "medium", "status": "open", "mitigation": "Measure target-device latency, memory and cold-start behavior."},
+    {"id": "voice-and-training-rights", "severity": "high", "status": "open", "mitigation": "Require separate voice, training-data and derivative-use review for speech/music models."}
+  ],
+  "quarterlyReview": {
+    "cadence": "quarterly",
+    "checks": ["sourceVersion", "licenseAndUseTerms", "weightHash", "qualityBenchmark", "hardwareMatrix", "securityIncidents", "rollbackCandidate"],
+    "evidenceRequired": ["reviewer", "reviewedAt", "decisionDiff", "benchmarkReport", "riskChanges"],
+    "nextReview": "2026-10-01"
+  }
+}

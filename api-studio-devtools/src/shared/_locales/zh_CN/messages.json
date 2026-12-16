@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "API Studio - 接口请求模拟器"
+  },
+  "extensionDescription": {
+    "message": "在 DevTools 中调试 API 请求并生成稳定的 Selenium 元素定位"
+  }
+}

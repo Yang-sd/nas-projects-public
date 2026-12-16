@@ -1,0 +1,5 @@
+{"type":"system","subtype":"init","sessionId":"11111111-2222-4333-8444-555555555555","cwd":"__WORKSPACE__/project","timestamp":"2026-10-30T10:00:00.000Z"}
+{"type":"user","uuid":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa","sessionId":"11111111-2222-4333-8444-555555555555","cwd":"__WORKSPACE__/project","timestamp":"2026-10-30T10:00:01.000Z","message":{"role":"user","content":"Summarize this project"}}
+not-json-partial-line
+{"type":"assistant","uuid":"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb","sessionId":"11111111-2222-4333-8444-555555555555","cwd":"__WORKSPACE__/project","timestamp":"2026-10-30T10:00:02.000Z","message":{"role":"assistant","model":"claude-sonnet-4-5","content":[{"type":"thinking","thinking":"private reasoning omitted"},{"type":"text","text":"The project contains a web app."},{"type":"tool_use","name":"Read"}]}}
+{"type":"custom-title","customTitle":"Project overview","sessionId":"11111111-2222-4333-8444-555555555555","timestamp":"2026-10-30T10:00:03.000Z"}
